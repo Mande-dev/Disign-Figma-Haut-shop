@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion des Achats et Fournisseurs" />
+    <meta name="keyword" content="gestion, achats, fournisseurs, approvisionnements" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Gestion des Achats</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles pour les modals */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+        /* Badges de statut améliorés */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-paye {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-impaye {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-partiel {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        /* Pagination personnalisée */
+        .pagination-custom {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination-custom .page-item .page-link {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+        }
+        .pagination-custom .page-item.disabled .page-link {
+            background-color: #f5f5f5;
+            color: #aaa;
+        }
+        /* Styles pour la navigation */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+        /* Styles pour les lignes de produits */
+        .product-line {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .remove-line {
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .remove-line:hover {
+            color: #bd2130;
+        }
+        /* Styles pour le total */
+        .total-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .grand-total {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3454d1;
+        }
+        /* Styles pour les onglets */
+        .nav-tabs-custom {
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: -2px;
+        }
+        .nav-tabs-custom .nav-link.active {
+            color: #3454d1;
+            background-color: transparent;
+            border-bottom: 2px solid #3454d1;
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active"><a class="nxl-link" href="#" onclick="showPurchasesTab(); return false;">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" onclick="showSuppliersTab(); return false;">Fournisseurs</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addPurchaseModal">Nouvel achat</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <!-- Les 3 barres (hamburger menu) pour réduire/agrandir la navigation -->
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <!-- Bouton pour réduire la navigation (version desktop) -->
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion des Achats</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Paiement en attente</span> - Bralima (2,500 $)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Nouveau fournisseur</span> à valider
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Achat #ACH-008</span> en retard de livraison
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10" id="pageTitle">Gestion des Achats</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPurchaseModal" id="newPurchaseBtn">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouvel Achat</span>
+                            </a>
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSupplierModal" id="newSupplierBtn" style="display: none;">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouveau Fournisseur</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- Onglets Achats / Fournisseurs -->
+            <ul class="nav nav-tabs-custom">
+                <li class="nav-item">
+                    <a class="nav-link active" id="purchasesTabBtn" href="#" onclick="showPurchasesTab(); return false;">Achats</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="suppliersTabBtn" href="#" onclick="showSuppliersTab(); return false;">Fournisseurs</a>
+                </li>
+            </ul>
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content" id="mainContent">
+                <!-- Section Achats -->
+                <div id="purchasesSection">
+                    <!-- Statistiques des achats -->
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="9" cy="21" r="1"></circle>
+                                                    <circle cx="20" cy="21" r="1"></circle>
+                                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalPurchases">18</div>
+                                                <h3 class="fs-13 fw-semibold">Total Achats</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12 text-muted">Ce mois-ci</span>
+                                        <span class="fs-12 text-dark fw-semibold" id="purchasesThisMonth">5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalAmount">12,450 $</div>
+                                                <h3 class="fs-13 fw-semibold">Montant total</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="pendingAmount">3,250 $</div>
+                                                <h3 class="fs-13 fw-semibold">Impayés</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"></path>
+                                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="suppliersCount">8</div>
+                                                <h3 class="fs-13 fw-semibold">Fournisseurs</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des achats avec pagination -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Historique des achats</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportPurchases()">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printPurchases()">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                                            <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                            <input type="text" class="form-control" placeholder="Rechercher un achat..." id="searchInput" onkeyup="handleSearch()" />
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <div class="dropdown filter-dropdown" id="purchasesFilter" style="display: block;">
+                                                <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                    <i class="feather-filter me-2"></i>
+                                                    <span>Filtrer</span>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('all')">Tous les achats</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('paye')">Payés</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('impaye')">Impayés</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('partiel')">Paiement partiel</a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('mois')">Ce mois-ci</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterPurchases('trimestre')">Ce trimestre</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="purchasesTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Référence</th>
+                                                    <th>Date</th>
+                                                    <th>Fournisseur</th>
+                                                    <th>Site</th>
+                                                    <th>Montant</th>
+                                                    <th>Statut paiement</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="purchasesTableBody">
+                                                <!-- Les achats seront chargés ici dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="purchasesPaginationInfo">Affichage 1-5 sur 18 achats</p>
+                                        <ul class="pagination pagination-custom mb-0" id="purchasesPaginationControls">
+                                            <!-- La pagination sera générée ici dynamiquement -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Fournisseurs (initialement cachée) -->
+                <div id="suppliersSection" style="display: none;">
+                    <!-- Statistiques des fournisseurs -->
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="avatar-text avatar-lg bg-primary bg-opacity-10 text-primary">
+                                                <i class="feather-truck"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalSuppliers">8</div>
+                                                <h3 class="fs-13 fw-semibold">Total Fournisseurs</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12 text-muted">Actifs / Inactifs</span>
+                                        <span class="fs-12 text-dark fw-semibold" id="suppliersActifInactif">7 / 1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="avatar-text avatar-lg bg-success bg-opacity-10 text-success">
+                                                <i class="feather-dollar-sign"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalDebt">4,750 $</div>
+                                                <h3 class="fs-13 fw-semibold">Dette totale</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="avatar-text avatar-lg bg-warning bg-opacity-10 text-warning">
+                                                <i class="feather-shopping-cart"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalPurchasesFromSuppliers">18</div>
+                                                <h3 class="fs-13 fw-semibold">Achats totaux</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="avatar-text avatar-lg bg-danger bg-opacity-10 text-danger">
+                                                <i class="feather-calendar"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="newSuppliersThisMonth">2</div>
+                                                <h3 class="fs-13 fw-semibold">Nouveaux (mois)</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des fournisseurs -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Liste des fournisseurs</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportSuppliers()">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printSuppliers()">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                                            <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                            <input type="text" class="form-control" placeholder="Rechercher un fournisseur..." id="suppliersSearchInput" onkeyup="handleSuppliersSearch()" />
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <div class="dropdown filter-dropdown" id="suppliersFilter" style="display: block;">
+                                                <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                    <i class="feather-filter me-2"></i>
+                                                    <span>Filtrer</span>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSuppliers('all')">Tous les fournisseurs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSuppliers('actif')">Actifs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSuppliers('inactif')">Inactifs</a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSuppliers('crediteur')">Avec dettes</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="suppliersTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Fournisseur</th>
+                                                    <th>Contact</th>
+                                                    <th>Téléphone</th>
+                                                    <th>Email</th>
+                                                    <th>Dette</th>
+                                                    <th>Statut</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="suppliersTableBody">
+                                                <!-- Les fournisseurs seront chargés ici dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="suppliersPaginationInfo">Affichage 1-5 sur 8 fournisseurs</p>
+                                        <ul class="pagination pagination-custom mb-0" id="suppliersPaginationControls">
+                                            <!-- La pagination sera générée ici dynamiquement -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+        <!-- [ Footer ] end -->
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS - Achats et Fournisseurs -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER UN ACHAT -->
+    <div class="modal fade" id="addPurchaseModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouvel achat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPurchaseForm">
+                        <!-- Informations générales -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Date de l'achat <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="purchaseDate" value="2024-06-16" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Site de destination <span class="text-danger">*</span></label>
+                                <select class="form-select" id="purchaseSite" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="1">Magasin Centre</option>
+                                    <option value="2">Dépôt Nord</option>
+                                    <option value="3">Bar Plage</option>
+                                    <option value="4">Magasin Ouest</option>
+                                    <option value="5">Boutique Express</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Fournisseur <span class="text-danger">*</span></label>
+                                <select class="form-select" id="purchaseSupplier" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="1">Bralima</option>
+                                    <option value="2">Coca-Cola</option>
+                                    <option value="3">Skhos</option>
+                                    <option value="4">Marsavco</option>
+                                    <option value="5">Agri-Congo</option>
+                                    <option value="6">Brassimmo</option>
+                                    <option value="7">Distribex</option>
+                                    <option value="8">Transit Express</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Référence (Facture/BL)</label>
+                                <input type="text" class="form-control" id="purchaseReference" placeholder="Ex: FAC-2024-001">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Devise <span class="text-danger">*</span></label>
+                                <select class="form-select" id="purchaseCurrency" required onchange="updateTotals()">
+                                    <option value="USD">USD</option>
+                                    <option value="CDF">CDF</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Taux de change (si CDF)</label>
+                                <input type="number" class="form-control" id="purchaseExchangeRate" value="2850" step="1" min="1" onchange="updateTotals()">
+                            </div>
+                        </div>
+                        
+                        <!-- Lignes de produits -->
+                        <h6 class="fw-semibold mb-3">Produits achetés</h6>
+                        <div id="productLines">
+                            <!-- Les lignes de produits seront ajoutées ici -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-light-brand mb-4" onclick="addProductLine()">
+                            <i class="feather-plus me-2"></i>Ajouter un produit
+                        </button>
+                        
+                        <!-- Récapitulatif -->
+                        <div class="total-section">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Remise globale</label>
+                                        <input type="number" class="form-control" id="globalDiscount" value="0" step="0.01" min="0" onchange="updateTotals()">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Frais de transport</label>
+                                        <input type="number" class="form-control" id="shippingCost" value="0" step="0.01" min="0" onchange="updateTotals()">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <div style="width: 300px;">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Sous-total:</span>
+                                        <span class="fw-semibold" id="subtotal">0 USD</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Remise:</span>
+                                        <span class="fw-semibold" id="discountDisplay">0 USD</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Transport:</span>
+                                        <span class="fw-semibold" id="shippingDisplay">0 USD</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold">Total:</span>
+                                        <span class="grand-total" id="grandTotal">0 USD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Informations de paiement -->
+                        <h6 class="fw-semibold mb-3 mt-4">Informations de paiement</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Statut du paiement</label>
+                                <select class="form-select" id="paymentStatus" onchange="togglePaymentFields()">
+                                    <option value="paye">Payé</option>
+                                    <option value="impaye">Impayé</option>
+                                    <option value="partiel">Paiement partiel</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6" id="paymentAmountField" style="display: none;">
+                                <label class="form-label">Montant payé</label>
+                                <input type="number" class="form-control" id="paymentAmount" value="0" step="0.01" min="0">
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3" id="paymentMethodField" style="display: none;">
+                            <div class="col-md-6">
+                                <label class="form-label">Mode de paiement</label>
+                                <select class="form-select" id="paymentMethod">
+                                    <option value="cash">Cash</option>
+                                    <option value="mobile">Mobile Money</option>
+                                    <option value="bank">Virement bancaire</option>
+                                    <option value="check">Chèque</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Caisse concernée</label>
+                                <select class="form-select" id="paymentCash">
+                                    <option value="1">Caisse USD - Magasin Centre</option>
+                                    <option value="2">Caisse CDF - Magasin Centre</option>
+                                    <option value="3">Caisse USD - Dépôt Nord</option>
+                                    <option value="4">Banque USD</option>
+                                    <option value="5">Banque CDF</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="savePurchase()">
+                        <i class="feather-save me-2"></i>Enregistrer l'achat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN ACHAT -->
+    <div class="modal fade" id="viewPurchaseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de l'achat <span id="viewReference"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewDate">15/05/2024</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Fournisseur :</td>
+                                    <td id="viewSupplier">Bralima</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Site :</td>
+                                    <td id="viewSite">Magasin Centre</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Référence :</td>
+                                    <td id="viewRefNumber">FAC-001</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Devise :</td>
+                                    <td id="viewCurrency">USD</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Statut paiement :</td>
+                                    <td id="viewPaymentStatus"><span class="badge-paye">Payé</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Créé par :</td>
+                                    <td id="viewCreatedBy">Admin</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Date création :</td>
+                                    <td id="viewCreatedDate">16/06/2024</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <h6 class="fw-semibold mb-3">Produits</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Quantité</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Remise</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="viewProducts">
+                                <!-- Produits chargés dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <p class="mb-2"><span class="fw-semibold">Sous-total :</span> <span id="viewSubtotal">0 USD</span></p>
+                                <p class="mb-2"><span class="fw-semibold">Remise globale :</span> <span id="viewDiscount">0 USD</span></p>
+                                <p class="mb-2"><span class="fw-semibold">Transport :</span> <span id="viewShipping">0 USD</span></p>
+                                <hr>
+                                <p class="mb-0"><span class="fw-bold">Total :</span> <span class="text-primary fw-bold" id="viewTotal">0 USD</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <p class="mb-2"><span class="fw-semibold">Montant payé :</span> <span id="viewPaid">0 USD</span></p>
+                                <p class="mb-2"><span class="fw-semibold">Reste à payer :</span> <span id="viewRemaining">0 USD</span></p>
+                                <hr>
+                                <p class="mb-2"><span class="fw-semibold">Mode de paiement :</span> <span id="viewPaymentMethod">Cash</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editPurchaseFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="recordPaymentFromView()" id="recordPaymentBtn">
+                        <i class="feather-dollar-sign me-2"></i>Enregistrer paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ENREGISTRER UN PAIEMENT -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enregistrer un paiement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        <input type="hidden" id="paymentPurchaseId">
+                        <div class="mb-3">
+                            <label class="form-label">Montant à payer <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="paymentAmountNew" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date du paiement</label>
+                            <input type="date" class="form-control" id="paymentDate" value="2024-06-16">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mode de paiement</label>
+                            <select class="form-select" id="paymentMethodNew">
+                                <option value="cash">Cash</option>
+                                <option value="mobile">Mobile Money</option>
+                                <option value="bank">Virement bancaire</option>
+                                <option value="check">Chèque</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Caisse</label>
+                            <select class="form-select" id="paymentCashNew">
+                                <option value="1">Caisse USD - Magasin Centre</option>
+                                <option value="2">Caisse CDF - Magasin Centre</option>
+                                <option value="3">Caisse USD - Dépôt Nord</option>
+                                <option value="4">Banque USD</option>
+                                <option value="5">Banque CDF</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="savePayment()">
+                        <i class="feather-check-circle me-2"></i>Confirmer paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJOUTER UN FOURNISSEUR -->
+    <div class="modal fade" id="addSupplierModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouveau fournisseur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSupplierForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du fournisseur <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="supplierName" placeholder="Ex: Bralima" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Personne de contact</label>
+                            <input type="text" class="form-control" id="supplierContact" placeholder="Ex: Jean Kabeya">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Téléphone</label>
+                                <input type="tel" class="form-control" id="supplierPhone" placeholder="+243 XXX XXX XXX">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="supplierEmail" placeholder="contact@fournisseur.cd">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" id="supplierAddress" rows="2" placeholder="Adresse complète"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="supplierCity" placeholder="Ex: Kinshasa">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="supplierDistrict" placeholder="Ex: Gombe">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Conditions de paiement</label>
+                            <select class="form-select" id="supplierPaymentTerms">
+                                <option value="comptant">Comptant</option>
+                                <option value="15j">15 jours</option>
+                                <option value="30j">30 jours</option>
+                                <option value="45j">45 jours</option>
+                                <option value="60j">60 jours</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Devise principale</label>
+                            <select class="form-select" id="supplierCurrency">
+                                <option value="USD">USD</option>
+                                <option value="CDF">CDF</option>
+                                <option value="EUR">EUR</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="supplierActive" checked>
+                                <label class="form-check-label" for="supplierActive">Fournisseur actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSupplier()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN FOURNISSEUR -->
+    <div class="modal fade" id="viewSupplierModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du fournisseur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Nom :</td>
+                                    <td id="viewSupplierName">Bralima</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Contact :</td>
+                                    <td id="viewSupplierContact">Jean Kabeya</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Téléphone :</td>
+                                    <td id="viewSupplierPhone">+243 81 234 5678</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Email :</td>
+                                    <td id="viewSupplierEmail">contact@bralima.cd</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Adresse :</td>
+                                    <td id="viewSupplierAddress">Av. des Usines, 123</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Ville :</td>
+                                    <td id="viewSupplierCity">Kinshasa</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Quartier :</td>
+                                    <td id="viewSupplierDistrict">Gombe</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Statut :</td>
+                                    <td id="viewSupplierStatus"><span class="badge-actif">Actif</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Conditions paiement</span>
+                                <h5 class="mt-2 mb-0" id="viewSupplierTerms">30 jours</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Dette actuelle</span>
+                                <h5 class="mt-2 mb-0" id="viewSupplierDebt">2,500 $</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Achats totaux</span>
+                                <h5 class="mt-2 mb-0" id="viewSupplierTotalPurchases">8,450 $</h5>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h6 class="fw-semibold mt-4 mb-3">Derniers achats</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Référence</th>
+                                    <th>Date</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="viewSupplierPurchases">
+                                <!-- Achats chargés dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editSupplierFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="newPurchaseFromSupplier()">
+                        <i class="feather-plus me-2"></i>Nouvel achat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER UN FOURNISSEUR -->
+    <div class="modal fade" id="editSupplierModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le fournisseur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editSupplierForm">
+                        <input type="hidden" id="editSupplierId">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du fournisseur <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editSupplierName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Personne de contact</label>
+                            <input type="text" class="form-control" id="editSupplierContact">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Téléphone</label>
+                                <input type="tel" class="form-control" id="editSupplierPhone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="editSupplierEmail">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" id="editSupplierAddress" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="editSupplierCity">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="editSupplierDistrict">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Conditions de paiement</label>
+                            <select class="form-select" id="editSupplierPaymentTerms">
+                                <option value="comptant">Comptant</option>
+                                <option value="15j">15 jours</option>
+                                <option value="30j">30 jours</option>
+                                <option value="45j">45 jours</option>
+                                <option value="60j">60 jours</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Devise principale</label>
+                            <select class="form-select" id="editSupplierCurrency">
+                                <option value="USD">USD</option>
+                                <option value="CDF">CDF</option>
+                                <option value="EUR">EUR</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="editSupplierActive">
+                                <label class="form-check-label" for="editSupplierActive">Fournisseur actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateSupplier()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts pour les fonctionnalités -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // DONNÉES EXEMPLES (simulation de base de données)
+        // ================================================
+        
+        // Données des fournisseurs
+        let suppliersData = [
+            { 
+                id: 1, 
+                name: "Bralima", 
+                contact: "Jean Kabeya", 
+                phone: "+243 81 234 5678", 
+                email: "contact@bralima.cd", 
+                address: "Av. des Usines, 123", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                payment_terms: "30j",
+                currency: "USD",
+                status: "actif",
+                debt: 2500,
+                total_purchases: 8450,
+                created_at: "01/01/2024"
+            },
+            { 
+                id: 2, 
+                name: "Coca-Cola", 
+                contact: "Marie Lukusa", 
+                phone: "+243 82 345 6789", 
+                email: "commande@cocacola.cd", 
+                address: "Av. du Commerce, 45", 
+                city: "Kinshasa", 
+                district: "Limete",
+                payment_terms: "comptant",
+                currency: "USD",
+                status: "actif",
+                debt: 0,
+                total_purchases: 3200,
+                created_at: "15/01/2024"
+            },
+            { 
+                id: 3, 
+                name: "Skhos", 
+                contact: "Paul Mbuyi", 
+                phone: "+243 83 456 7890", 
+                email: "info@skhos.cd", 
+                address: "Av. de la Libération", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                payment_terms: "45j",
+                currency: "USD",
+                status: "actif",
+                debt: 1425,
+                total_purchases: 2850,
+                created_at: "03/02/2024"
+            },
+            { 
+                id: 4, 
+                name: "Marsavco", 
+                contact: "Alice Mbuyi", 
+                phone: "+243 84 567 8901", 
+                email: "contact@marsavco.cd", 
+                address: "Av. des Aviateurs", 
+                city: "Kinshasa", 
+                district: "Kalamu",
+                payment_terms: "30j",
+                currency: "USD",
+                status: "actif",
+                debt: 825,
+                total_purchases: 2350,
+                created_at: "20/02/2024"
+            },
+            { 
+                id: 5, 
+                name: "Agri-Congo", 
+                contact: "Pierre Kalala", 
+                phone: "+243 85 678 9012", 
+                email: "contact@agricongo.cd", 
+                address: "Route de Matadi", 
+                city: "Kinshasa", 
+                district: "Mont-Ngafula",
+                payment_terms: "comptant",
+                currency: "CDF",
+                status: "actif",
+                debt: 0,
+                total_purchases: 650,
+                created_at: "10/03/2024"
+            },
+            { 
+                id: 6, 
+                name: "Brassimmo", 
+                contact: "Jeanne Kapinga", 
+                phone: "+243 86 789 0123", 
+                email: "contact@brassimmo.cd", 
+                address: "Av. de l'Université", 
+                city: "Lubumbashi", 
+                district: "Golf",
+                payment_terms: "60j",
+                currency: "USD",
+                status: "actif",
+                debt: 0,
+                total_purchases: 0,
+                created_at: "05/04/2024"
+            },
+            { 
+                id: 7, 
+                name: "Distribex", 
+                contact: "Joseph Kasongo", 
+                phone: "+243 87 890 1234", 
+                email: "info@distribex.cd", 
+                address: "Av. de la Justice", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                payment_terms: "30j",
+                currency: "USD",
+                status: "inactif",
+                debt: 0,
+                total_purchases: 1100,
+                created_at: "18/04/2024"
+            },
+            { 
+                id: 8, 
+                name: "Transit Express", 
+                contact: "Michel Tshibanda", 
+                phone: "+243 88 901 2345", 
+                email: "contact@transitexpress.cd", 
+                address: "Av. du Port", 
+                city: "Matadi", 
+                district: "Mvuzi",
+                payment_terms: "comptant",
+                currency: "USD",
+                status: "actif",
+                debt: 0,
+                total_purchases: 1750,
+                created_at: "22/04/2024"
+            }
+        ];
+
+        // Données des achats (liés aux fournisseurs)
+        let purchasesData = [
+            { 
+                id: 1, 
+                reference: "ACH-001", 
+                date: "2024-05-15", 
+                supplier_id: 1,
+                supplier: "Bralima", 
+                site: "Magasin Centre", 
+                site_id: 1,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 1250.00, 
+                discount: 50.00, 
+                shipping: 100.00, 
+                total: 1300.00,
+                paid: 1300.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "bank",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Primus 72cl", variant: "Casier 24", quantity: 10, unit_price: 120.00, discount: 5.00, total: 1150.00 },
+                    { name: "Mützig 65cl", variant: "Casier 24", quantity: 1, unit_price: 125.00, discount: 0, total: 125.00 }
+                ]
+            },
+            { 
+                id: 2, 
+                reference: "ACH-002", 
+                date: "2024-05-18", 
+                supplier_id: 2,
+                supplier: "Coca-Cola", 
+                site: "Dépôt Nord", 
+                site_id: 2,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 850.00, 
+                discount: 0, 
+                shipping: 50.00, 
+                total: 900.00,
+                paid: 500.00,
+                payment_status: "partiel",
+                payment_status_label: "Paiement partiel",
+                payment_method: "cash",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Coca-Cola 50cl", variant: "Pack 12", quantity: 50, unit_price: 15.00, discount: 0, total: 750.00 },
+                    { name: "Fanta Orange 50cl", variant: "Pack 12", quantity: 20, unit_price: 15.00, discount: 0, total: 300.00 }
+                ]
+            },
+            { 
+                id: 3, 
+                reference: "ACH-003", 
+                date: "2024-05-20", 
+                supplier_id: 3,
+                supplier: "Skhos", 
+                site: "Bar Plage", 
+                site_id: 3,
+                currency: "CDF", 
+                exchange_rate: 2850,
+                subtotal: 2850000, 
+                discount: 0, 
+                shipping: 0, 
+                total: 2850000,
+                paid: 0,
+                payment_status: "impaye",
+                payment_status_label: "Impayé",
+                payment_method: "",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Whisky Skhos", variant: "Bouteille 75cl", quantity: 5, unit_price: 570000, discount: 0, total: 2850000 }
+                ]
+            },
+            { 
+                id: 4, 
+                reference: "ACH-004", 
+                date: "2024-05-22", 
+                supplier_id: 4,
+                supplier: "Marsavco", 
+                site: "Magasin Centre", 
+                site_id: 1,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 2300.00, 
+                discount: 100.00, 
+                shipping: 150.00, 
+                total: 2350.00,
+                paid: 0,
+                payment_status: "impaye",
+                payment_status_label: "Impayé",
+                payment_method: "",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Huile végétale", variant: "Bidon 20L", quantity: 20, unit_price: 100.00, discount: 5.00, total: 1900.00 },
+                    { name: "Riz", variant: "Sac 50kg", quantity: 10, unit_price: 45.00, discount: 0, total: 450.00 }
+                ]
+            },
+            { 
+                id: 5, 
+                reference: "ACH-005", 
+                date: "2024-05-25", 
+                supplier_id: 5,
+                supplier: "Agri-Congo", 
+                site: "Magasin Ouest", 
+                site_id: 4,
+                currency: "CDF", 
+                exchange_rate: 2850,
+                subtotal: 680.00, 
+                discount: 30.00, 
+                shipping: 0, 
+                total: 650.00,
+                paid: 650.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "cash",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Tomates", variant: "Caisse", quantity: 20, unit_price: 15.00, discount: 1.00, total: 280.00 },
+                    { name: "Oignons", variant: "Sac", quantity: 10, unit_price: 20.00, discount: 1.00, total: 190.00 },
+                    { name: "Pommes de terre", variant: "Sac", quantity: 10, unit_price: 22.00, discount: 0, total: 220.00 }
+                ]
+            },
+            { 
+                id: 6, 
+                reference: "ACH-006", 
+                date: "2024-05-28", 
+                supplier_id: 1,
+                supplier: "Bralima", 
+                site: "Bar Plage", 
+                site_id: 3,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 1750.00, 
+                discount: 0, 
+                shipping: 0, 
+                total: 1750.00,
+                paid: 1000.00,
+                payment_status: "partiel",
+                payment_status_label: "Paiement partiel",
+                payment_method: "mobile",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Primus 33cl", variant: "Casier 24", quantity: 15, unit_price: 110.00, discount: 0, total: 1650.00 },
+                    { name: "Turbo King 33cl", variant: "Casier 24", quantity: 1, unit_price: 100.00, discount: 0, total: 100.00 }
+                ]
+            },
+            { 
+                id: 7, 
+                reference: "ACH-007", 
+                date: "2024-06-01", 
+                supplier_id: 2,
+                supplier: "Coca-Cola", 
+                site: "Dépôt Nord", 
+                site_id: 2,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 1120.00, 
+                discount: 20.00, 
+                shipping: 0, 
+                total: 1100.00,
+                paid: 1100.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "bank",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Sprite 50cl", variant: "Pack 12", quantity: 40, unit_price: 14.00, discount: 0.50, total: 540.00 },
+                    { name: "Fanta Orange 33cl", variant: "Pack 24", quantity: 30, unit_price: 20.00, discount: 0, total: 600.00 }
+                ]
+            },
+            { 
+                id: 8, 
+                reference: "ACH-008", 
+                date: "2024-06-03", 
+                supplier_id: 3,
+                supplier: "Skhos", 
+                site: "Bar Plage", 
+                site_id: 3,
+                currency: "CDF", 
+                exchange_rate: 2850,
+                subtotal: 1425000, 
+                discount: 0, 
+                shipping: 0, 
+                total: 1425000,
+                paid: 0,
+                payment_status: "impaye",
+                payment_status_label: "Impayé",
+                payment_method: "",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Gin Skhos", variant: "Bouteille 75cl", quantity: 3, unit_price: 475000, discount: 0, total: 1425000 }
+                ]
+            },
+            { 
+                id: 9, 
+                reference: "ACH-009", 
+                date: "2024-06-10", 
+                supplier_id: 8,
+                supplier: "Transit Express", 
+                site: "Magasin Centre", 
+                site_id: 1,
+                currency: "USD", 
+                exchange_rate: 1,
+                subtotal: 1750.00, 
+                discount: 0, 
+                shipping: 0, 
+                total: 1750.00,
+                paid: 1750.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "bank",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Produits divers", variant: "Lot", quantity: 1, unit_price: 1750.00, discount: 0, total: 1750.00 }
+                ]
+            }
+        ];
+
+        // Données des produits pour le formulaire
+        const productsCatalog = [
+            { id: 1, name: "Primus 72cl", variants: ["Casier 24", "Bouteille"] },
+            { id: 2, name: "Primus 65cl", variants: ["Casier 24", "Bouteille"] },
+            { id: 3, name: "Primus 33cl", variants: ["Casier 24", "Pack 6"] },
+            { id: 4, name: "Mützig 65cl", variants: ["Casier 24", "Bouteille"] },
+            { id: 5, name: "Turbo King 33cl", variants: ["Casier 24", "Bouteille"] },
+            { id: 6, name: "Coca-Cola 50cl", variants: ["Pack 12", "Bouteille"] },
+            { id: 7, name: "Coca-Cola 33cl", variants: ["Pack 24", "Canette"] },
+            { id: 8, name: "Fanta Orange 50cl", variants: ["Pack 12", "Bouteille"] },
+            { id: 9, name: "Sprite 50cl", variants: ["Pack 12", "Bouteille"] },
+            { id: 10, name: "Whisky Skhos", variants: ["Bouteille 75cl"] },
+            { id: 11, name: "Gin Skhos", variants: ["Bouteille 75cl"] },
+            { id: 12, name: "Huile végétale", variants: ["Bidon 20L", "Bidon 5L"] },
+            { id: 13, name: "Riz", variants: ["Sac 50kg", "Sac 25kg"] },
+            { id: 14, name: "Tomates", variants: ["Caisse"] },
+            { id: 15, name: "Oignons", variants: ["Sac"] },
+            { id: 16, name: "Pommes de terre", variants: ["Sac"] }
+        ];
+
+        // Variables globales
+        let currentPurchaseId = null;
+        let currentSupplierId = null;
+        let currentPage = 1;
+        let currentSuppliersPage = 1;
+        let itemsPerPage = 5;
+        let filteredPurchases = [...purchasesData];
+        let filteredSuppliers = [...suppliersData];
+        let currentFilter = 'all';
+        let currentSuppliersFilter = 'all';
+        let productLineCount = 0;
+        let activeTab = 'purchases'; // 'purchases' ou 'suppliers'
+
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION (3 BARRES)
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // GESTION DES ONGLETS
+        // ================================================
+        function showPurchasesTab() {
+            activeTab = 'purchases';
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('purchasesTabBtn').classList.add('active');
+            document.getElementById('suppliersTabBtn').classList.remove('active');
+            
+            // Afficher/masquer les sections
+            document.getElementById('purchasesSection').style.display = 'block';
+            document.getElementById('suppliersSection').style.display = 'none';
+            
+            // Afficher/masquer les boutons
+            document.getElementById('purchasesFilter').style.display = 'block';
+            document.getElementById('suppliersFilter').style.display = 'none';
+            document.getElementById('newPurchaseBtn').style.display = 'inline-block';
+            document.getElementById('newSupplierBtn').style.display = 'none';
+            
+            // Mettre à jour le titre
+            document.getElementById('pageTitle').textContent = 'Gestion des Achats';
+            
+            // Recharger les achats
+            filterPurchases('all');
+        }
+
+        function showSuppliersTab() {
+            activeTab = 'suppliers';
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('suppliersTabBtn').classList.add('active');
+            document.getElementById('purchasesTabBtn').classList.remove('active');
+            
+            // Afficher/masquer les sections
+            document.getElementById('suppliersSection').style.display = 'block';
+            document.getElementById('purchasesSection').style.display = 'none';
+            
+            // Afficher/masquer les boutons
+            document.getElementById('suppliersFilter').style.display = 'block';
+            document.getElementById('purchasesFilter').style.display = 'none';
+            document.getElementById('newSupplierBtn').style.display = 'inline-block';
+            document.getElementById('newPurchaseBtn').style.display = 'none';
+            
+            // Mettre à jour le titre
+            document.getElementById('pageTitle').textContent = 'Gestion des Fournisseurs';
+            
+            // Recharger les fournisseurs
+            filterSuppliers('all');
+        }
+
+        // ================================================
+        // FONCTION DE RECHERCHE GLOBALE
+        // ================================================
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (activeTab === 'purchases') {
+                if (searchTerm === '') {
+                    filterPurchases(currentFilter);
+                } else {
+                    filteredPurchases = purchasesData.filter(p => 
+                        p.reference.toLowerCase().includes(searchTerm) ||
+                        p.supplier.toLowerCase().includes(searchTerm) ||
+                        p.site.toLowerCase().includes(searchTerm)
+                    );
+                    currentPage = 1;
+                    updatePurchaseStats();
+                    renderPurchasesTable();
+                }
+            } else {
+                if (searchTerm === '') {
+                    filterSuppliers(currentSuppliersFilter);
+                } else {
+                    filteredSuppliers = suppliersData.filter(s => 
+                        s.name.toLowerCase().includes(searchTerm) ||
+                        s.contact.toLowerCase().includes(searchTerm) ||
+                        s.city.toLowerCase().includes(searchTerm)
+                    );
+                    currentSuppliersPage = 1;
+                    updateSupplierStats();
+                    renderSuppliersTable();
+                }
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES ACHATS
+        // ================================================
+        
+        function filterPurchases(filterType) {
+            currentFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredPurchases = [...purchasesData];
+            } else if (filterType === 'paye') {
+                filteredPurchases = purchasesData.filter(p => p.payment_status === 'paye');
+            } else if (filterType === 'impaye') {
+                filteredPurchases = purchasesData.filter(p => p.payment_status === 'impaye');
+            } else if (filterType === 'partiel') {
+                filteredPurchases = purchasesData.filter(p => p.payment_status === 'partiel');
+            } else if (filterType === 'mois') {
+                const now = new Date();
+                const currentMonth = now.getMonth() + 1;
+                const currentYear = now.getFullYear();
+                filteredPurchases = purchasesData.filter(p => {
+                    const pDate = new Date(p.date);
+                    return pDate.getMonth() + 1 === currentMonth && pDate.getFullYear() === currentYear;
+                });
+            } else if (filterType === 'trimestre') {
+                const now = new Date();
+                const currentQuarter = Math.floor(now.getMonth() / 3) + 1;
+                const currentYear = now.getFullYear();
+                filteredPurchases = purchasesData.filter(p => {
+                    const pDate = new Date(p.date);
+                    const pQuarter = Math.floor(pDate.getMonth() / 3) + 1;
+                    return pQuarter === currentQuarter && pDate.getFullYear() === currentYear;
+                });
+            }
+            
+            currentPage = 1;
+            updatePurchaseStats();
+            renderPurchasesTable();
+        }
+
+        function updatePurchaseStats() {
+            document.getElementById('totalPurchases').textContent = purchasesData.length;
+            
+            const thisMonth = purchasesData.filter(p => {
+                const pDate = new Date(p.date);
+                const now = new Date();
+                return pDate.getMonth() === now.getMonth() && pDate.getFullYear() === now.getFullYear();
+            }).length;
+            document.getElementById('purchasesThisMonth').textContent = thisMonth;
+            
+            const totalAmount = purchasesData.reduce((sum, p) => {
+                const amount = p.currency === 'USD' ? p.total : p.total / 2850;
+                return sum + amount;
+            }, 0);
+            document.getElementById('totalAmount').textContent = totalAmount.toFixed(2) + ' $';
+            
+            const pendingAmount = purchasesData.reduce((sum, p) => {
+                const remaining = p.total - p.paid;
+                const amount = p.currency === 'USD' ? remaining : remaining / 2850;
+                return sum + amount;
+            }, 0);
+            document.getElementById('pendingAmount').textContent = pendingAmount.toFixed(2) + ' $';
+            
+            document.getElementById('suppliersCount').textContent = suppliersData.length;
+        }
+
+        function renderPurchasesTable() {
+            const tbody = document.getElementById('purchasesTableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedPurchases = filteredPurchases.slice(start, end);
+            
+            if (paginatedPurchases.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucun achat trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginatedPurchases.forEach(purchase => {
+                    let statusClass = '';
+                    let statusText = purchase.payment_status_label;
+                    
+                    switch(purchase.payment_status) {
+                        case 'paye':
+                            statusClass = 'badge-paye';
+                            break;
+                        case 'impaye':
+                            statusClass = 'badge-impaye';
+                            break;
+                        case 'partiel':
+                            statusClass = 'badge-partiel';
+                            break;
+                    }
+                    
+                    // Formater le montant
+                    let amountDisplay = purchase.currency === 'USD' ? 
+                        purchase.total.toFixed(2) + ' USD' : 
+                        (purchase.total / 1000).toFixed(0) + 'k CDF';
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <a href="javascript:void(0);" class="fw-semibold" onclick="viewPurchase(${purchase.id})">${purchase.reference}</a>
+                                <span class="fs-11 text-muted d-block">ID: ${purchase.id.toString().padStart(3, '0')}</span>
+                            </td>
+                            <td>${new Date(purchase.date).toLocaleDateString('fr-FR')}</td>
+                            <td>${purchase.supplier}</td>
+                            <td>${purchase.site}</td>
+                            <td>${amountDisplay}</td>
+                            <td><span class="${statusClass}">${statusText}</span></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewPurchase(${purchase.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editPurchase(${purchase.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        ${purchase.payment_status !== 'paye' ? 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-success" onclick="quickPayment(${purchase.id})">
+                                                <i class="feather-dollar-sign"></i>Paiement
+                                            </a>` : ''
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Mettre à jour les informations de pagination
+            const totalItems = filteredPurchases.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = totalItems > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            
+            document.getElementById('purchasesPaginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${startItem}-${endItem} sur ${totalItems} achats` : 'Aucun achat trouvé';
+            
+            // Générer les contrôles de pagination
+            renderPurchasesPagination(totalPages);
+        }
+
+        function renderPurchasesPagination(totalPages) {
+            const pagination = document.getElementById('purchasesPaginationControls');
+            let html = '';
+            
+            if (totalPages > 0) {
+                // Bouton précédent
+                html += `
+                    <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changePurchasesPage(${currentPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                // Numéros de page
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changePurchasesPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentPage - 2 || i === currentPage + 2) {
+                        html += `
+                            <li class="page-item disabled">
+                                <a class="page-link" href="javascript:void(0);">...</a>
+                            </li>
+                        `;
+                    }
+                }
+                
+                // Bouton suivant
+                html += `
+                    <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changePurchasesPage(${currentPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changePurchasesPage(page) {
+            const totalPages = Math.ceil(filteredPurchases.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderPurchasesTable();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES FOURNISSEURS
+        // ================================================
+        
+        function filterSuppliers(filterType) {
+            currentSuppliersFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredSuppliers = [...suppliersData];
+            } else if (filterType === 'actif') {
+                filteredSuppliers = suppliersData.filter(s => s.status === 'actif');
+            } else if (filterType === 'inactif') {
+                filteredSuppliers = suppliersData.filter(s => s.status === 'inactif');
+            } else if (filterType === 'crediteur') {
+                filteredSuppliers = suppliersData.filter(s => s.debt > 0);
+            }
+            
+            currentSuppliersPage = 1;
+            updateSupplierStats();
+            renderSuppliersTable();
+        }
+
+        function updateSupplierStats() {
+            document.getElementById('totalSuppliers').textContent = suppliersData.length;
+            
+            const actifs = suppliersData.filter(s => s.status === 'actif').length;
+            const inactifs = suppliersData.filter(s => s.status === 'inactif').length;
+            document.getElementById('suppliersActifInactif').textContent = actifs + ' / ' + inactifs;
+            
+            const totalDebt = suppliersData.reduce((sum, s) => sum + s.debt, 0);
+            document.getElementById('totalDebt').textContent = totalDebt.toFixed(2) + ' $';
+            
+            document.getElementById('totalPurchasesFromSuppliers').textContent = purchasesData.length;
+            
+            const thisMonth = suppliersData.filter(s => {
+                const [day, month, year] = s.created_at.split('/');
+                const createdDate = new Date(year, month - 1, day);
+                const now = new Date();
+                return createdDate.getMonth() === now.getMonth() && createdDate.getFullYear() === now.getFullYear();
+            }).length;
+            document.getElementById('newSuppliersThisMonth').textContent = thisMonth;
+        }
+
+        function renderSuppliersTable() {
+            const tbody = document.getElementById('suppliersTableBody');
+            const start = (currentSuppliersPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedSuppliers = filteredSuppliers.slice(start, end);
+            
+            if (paginatedSuppliers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucun fournisseur trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginatedSuppliers.forEach(supplier => {
+                    const statusClass = supplier.status === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    const statusText = supplier.status === 'actif' ? 'Actif' : 'Inactif';
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-text avatar-sm bg-primary bg-opacity-10 text-primary">
+                                        <i class="feather-truck"></i>
+                                    </div>
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewSupplier(${supplier.id})">${supplier.name}</a>
+                                        <span class="fs-11 text-muted d-block">${supplier.contact || 'Aucun contact'}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${supplier.contact || '-'}</td>
+                            <td>${supplier.phone || '-'}</td>
+                            <td>${supplier.email || '-'}</td>
+                            <td class="fw-semibold ${supplier.debt > 0 ? 'text-danger' : 'text-success'}">${supplier.debt.toFixed(2)} ${supplier.currency}</td>
+                            <td><span class="${statusClass}">${statusText}</span></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewSupplier(${supplier.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editSupplier(${supplier.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item text-primary" onclick="newPurchaseFromSupplier(${supplier.id})">
+                                            <i class="feather-plus"></i>Nouvel achat
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Mettre à jour les informations de pagination
+            const totalItems = filteredSuppliers.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = totalItems > 0 ? (currentSuppliersPage - 1) * itemsPerPage + 1 : 0;
+            const endItem = Math.min(currentSuppliersPage * itemsPerPage, totalItems);
+            
+            document.getElementById('suppliersPaginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${startItem}-${endItem} sur ${totalItems} fournisseurs` : 'Aucun fournisseur trouvé';
+            
+            // Générer les contrôles de pagination
+            renderSuppliersPagination(totalPages);
+        }
+
+        function renderSuppliersPagination(totalPages) {
+            const pagination = document.getElementById('suppliersPaginationControls');
+            let html = '';
+            
+            if (totalPages > 0) {
+                // Bouton précédent
+                html += `
+                    <li class="page-item ${currentSuppliersPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeSuppliersPage(${currentSuppliersPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                // Numéros de page
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentSuppliersPage - 1 && i <= currentSuppliersPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentSuppliersPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changeSuppliersPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentSuppliersPage - 2 || i === currentSuppliersPage + 2) {
+                        html += `
+                            <li class="page-item disabled">
+                                <a class="page-link" href="javascript:void(0);">...</a>
+                            </li>
+                        `;
+                    }
+                }
+                
+                // Bouton suivant
+                html += `
+                    <li class="page-item ${currentSuppliersPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeSuppliersPage(${currentSuppliersPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changeSuppliersPage(page) {
+            const totalPages = Math.ceil(filteredSuppliers.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentSuppliersPage = page;
+                renderSuppliersTable();
+            }
+        }
+
+        // ================================================
+        // GESTION DES LIGNES DE PRODUITS
+        // ================================================
+        function addProductLine() {
+            productLineCount++;
+            const container = document.getElementById('productLines');
+            const lineHtml = `
+                <div class="product-line" id="productLine_${productLineCount}">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <label class="form-label">Produit</label>
+                            <select class="form-select product-select" onchange="updateVariants(${productLineCount})" id="product_${productLineCount}">
+                                <option value="">Sélectionner...</option>
+                                ${productsCatalog.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Variante</label>
+                            <select class="form-select" id="variant_${productLineCount}">
+                                <option value="">Choisir</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Qté</label>
+                            <input type="number" class="form-control qty" id="qty_${productLineCount}" value="1" min="1" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Prix unitaire</label>
+                            <input type="number" class="form-control unit-price" id="unitPrice_${productLineCount}" value="0" step="0.01" min="0" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Remise</label>
+                            <input type="number" class="form-control line-discount" id="discount_${productLineCount}" value="0" step="0.01" min="0" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Total</label>
+                            <span class="form-control-plaintext line-total" id="total_${productLineCount}">0</span>
+                        </div>
+                        <div class="col-md-1 text-end">
+                            <i class="feather-trash-2 remove-line" onclick="removeProductLine(${productLineCount})"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', lineHtml);
+        }
+
+        function updateVariants(lineId) {
+            const productSelect = document.getElementById(`product_${lineId}`);
+            const variantSelect = document.getElementById(`variant_${lineId}`);
+            const productId = parseInt(productSelect.value);
+            
+            if (productId) {
+                const product = productsCatalog.find(p => p.id === productId);
+                variantSelect.innerHTML = '<option value="">Choisir</option>';
+                product.variants.forEach(v => {
+                    variantSelect.innerHTML += `<option value="${v}">${v}</option>`;
+                });
+            } else {
+                variantSelect.innerHTML = '<option value="">Choisir</option>';
+            }
+        }
+
+        function calculateLineTotal(lineId) {
+            const qty = parseFloat(document.getElementById(`qty_${lineId}`).value) || 0;
+            const price = parseFloat(document.getElementById(`unitPrice_${lineId}`).value) || 0;
+            const discount = parseFloat(document.getElementById(`discount_${lineId}`).value) || 0;
+            
+            const total = (qty * price) - discount;
+            document.getElementById(`total_${lineId}`).textContent = total.toFixed(2);
+            
+            updateTotals();
+        }
+
+        function removeProductLine(lineId) {
+            document.getElementById(`productLine_${lineId}`).remove();
+            updateTotals();
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+            const lineTotals = document.querySelectorAll('.line-total');
+            lineTotals.forEach(el => {
+                subtotal += parseFloat(el.textContent) || 0;
+            });
+            
+            const discount = parseFloat(document.getElementById('globalDiscount').value) || 0;
+            const shipping = parseFloat(document.getElementById('shippingCost').value) || 0;
+            const currency = document.getElementById('purchaseCurrency').value;
+            
+            const grandTotal = subtotal - discount + shipping;
+            
+            document.getElementById('subtotal').textContent = `${subtotal.toFixed(2)} ${currency}`;
+            document.getElementById('discountDisplay').textContent = `${discount.toFixed(2)} ${currency}`;
+            document.getElementById('shippingDisplay').textContent = `${shipping.toFixed(2)} ${currency}`;
+            document.getElementById('grandTotal').textContent = `${grandTotal.toFixed(2)} ${currency}`;
+        }
+
+        function togglePaymentFields() {
+            const status = document.getElementById('paymentStatus').value;
+            const paymentAmountField = document.getElementById('paymentAmountField');
+            const paymentMethodField = document.getElementById('paymentMethodField');
+            
+            if (status === 'paye') {
+                paymentAmountField.style.display = 'block';
+                paymentMethodField.style.display = 'block';
+                const grandTotalText = document.getElementById('grandTotal').textContent;
+                const grandTotal = parseFloat(grandTotalText) || 0;
+                document.getElementById('paymentAmount').value = grandTotal;
+            } else if (status === 'partiel') {
+                paymentAmountField.style.display = 'block';
+                paymentMethodField.style.display = 'block';
+                document.getElementById('paymentAmount').value = 0;
+            } else {
+                paymentAmountField.style.display = 'none';
+                paymentMethodField.style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // FONCTIONS CRUD POUR LES ACHATS
+        // ================================================
+
+        function savePurchase() {
+            // Récupérer les données du formulaire
+            const date = document.getElementById('purchaseDate').value;
+            const siteSelect = document.getElementById('purchaseSite');
+            const site = siteSelect.options[siteSelect.selectedIndex]?.text || '';
+            const siteId = siteSelect.value;
+            const supplierSelect = document.getElementById('purchaseSupplier');
+            const supplier = supplierSelect.options[supplierSelect.selectedIndex]?.text || '';
+            const supplierId = supplierSelect.value;
+            const reference = document.getElementById('purchaseReference').value || `ACH-${(purchasesData.length + 1).toString().padStart(3, '0')}`;
+            const currency = document.getElementById('purchaseCurrency').value;
+            const exchangeRate = parseFloat(document.getElementById('purchaseExchangeRate').value) || 1;
+            const discount = parseFloat(document.getElementById('globalDiscount').value) || 0;
+            const shipping = parseFloat(document.getElementById('shippingCost').value) || 0;
+            const paymentStatus = document.getElementById('paymentStatus').value;
+            const paymentAmount = parseFloat(document.getElementById('paymentAmount').value) || 0;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            // Vérifications de base
+            if (!date || !siteId || !supplierId) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            // Récupérer les produits
+            const products = [];
+            let subtotal = 0;
+            const lines = document.querySelectorAll('.product-line');
+            
+            if (lines.length === 0) {
+                alert('Veuillez ajouter au moins un produit');
+                return;
+            }
+            
+            for (const line of lines) {
+                const lineId = line.id.split('_')[1];
+                const productSelect = document.getElementById(`product_${lineId}`);
+                const productName = productSelect.options[productSelect.selectedIndex]?.text;
+                const variant = document.getElementById(`variant_${lineId}`).value;
+                const qty = parseFloat(document.getElementById(`qty_${lineId}`).value) || 0;
+                const price = parseFloat(document.getElementById(`unitPrice_${lineId}`).value) || 0;
+                const lineDiscount = parseFloat(document.getElementById(`discount_${lineId}`).value) || 0;
+                const total = (qty * price) - lineDiscount;
+                
+                if (!productName || productName === 'Sélectionner...' || !variant || variant === '' || qty <= 0 || price <= 0) {
+                    alert('Veuillez remplir correctement toutes les lignes de produits');
+                    return;
+                }
+                
+                products.push({
+                    name: productName,
+                    variant: variant,
+                    quantity: qty,
+                    unit_price: price,
+                    discount: lineDiscount,
+                    total: total
+                });
+                
+                subtotal += total;
+            }
+            
+            const grandTotal = subtotal - discount + shipping;
+            
+            // Mettre à jour la dette du fournisseur
+            const supplierIndex = suppliersData.findIndex(s => s.id === parseInt(supplierId));
+            if (supplierIndex !== -1) {
+                if (paymentStatus === 'paye') {
+                    // Pas de nouvelle dette
+                } else if (paymentStatus === 'partiel') {
+                    suppliersData[supplierIndex].debt += (grandTotal - paymentAmount);
+                } else {
+                    suppliersData[supplierIndex].debt += grandTotal;
+                }
+                suppliersData[supplierIndex].total_purchases += grandTotal;
+            }
+            
+            // Créer le nouvel achat
+            const newPurchase = {
+                id: purchasesData.length + 1,
+                reference: reference,
+                date: date,
+                supplier_id: parseInt(supplierId),
+                supplier: supplier,
+                site: site,
+                site_id: parseInt(siteId),
+                currency: currency,
+                exchange_rate: exchangeRate,
+                subtotal: subtotal,
+                discount: discount,
+                shipping: shipping,
+                total: grandTotal,
+                paid: paymentStatus === 'paye' ? grandTotal : (paymentStatus === 'partiel' ? paymentAmount : 0),
+                payment_status: paymentStatus,
+                payment_status_label: paymentStatus === 'paye' ? 'Payé' : (paymentStatus === 'impaye' ? 'Impayé' : 'Paiement partiel'),
+                payment_method: paymentMethod,
+                created_by: 'Admin',
+                created_at: new Date().toLocaleDateString('fr-FR'),
+                products: products
+            };
+            
+            // Ajouter aux données
+            purchasesData.push(newPurchase);
+            
+            // Mettre à jour l'affichage
+            filterPurchases(currentFilter);
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addPurchaseModal'));
+            modal.hide();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('addPurchaseForm').reset();
+            document.getElementById('productLines').innerHTML = '';
+            productLineCount = 0;
+            addProductLine(); // Ajouter une ligne par défaut
+            
+            alert('Achat enregistré avec succès !');
+            
+            // Mettre à jour les statistiques des fournisseurs si on est dans l'onglet fournisseurs
+            if (activeTab === 'suppliers') {
+                updateSupplierStats();
+                renderSuppliersTable();
+            }
+        }
+
+        function viewPurchase(id) {
+            currentPurchaseId = id;
+            const purchase = purchasesData.find(p => p.id === id);
+            
+            if (purchase) {
+                document.getElementById('viewReference').textContent = purchase.reference;
+                document.getElementById('viewDate').textContent = new Date(purchase.date).toLocaleDateString('fr-FR');
+                document.getElementById('viewSupplier').textContent = purchase.supplier;
+                document.getElementById('viewSite').textContent = purchase.site;
+                document.getElementById('viewRefNumber').textContent = purchase.reference;
+                document.getElementById('viewCurrency').textContent = purchase.currency;
+                document.getElementById('viewCreatedBy').textContent = purchase.created_by;
+                document.getElementById('viewCreatedDate').textContent = purchase.created_at;
+                
+                const statusSpan = document.getElementById('viewPaymentStatus');
+                let statusClass = '';
+                switch(purchase.payment_status) {
+                    case 'paye': statusClass = 'badge-paye'; break;
+                    case 'impaye': statusClass = 'badge-impaye'; break;
+                    case 'partiel': statusClass = 'badge-partiel'; break;
+                }
+                statusSpan.innerHTML = `<span class="${statusClass}">${purchase.payment_status_label}</span>`;
+                
+                document.getElementById('viewPaymentMethod').textContent = purchase.payment_method || 'Non spécifié';
+                
+                // Afficher les produits
+                let productsHtml = '';
+                purchase.products.forEach(p => {
+                    productsHtml += `
+                        <tr>
+                            <td>${p.name} - ${p.variant}</td>
+                            <td>${p.quantity}</td>
+                            <td>${p.unit_price.toFixed(2)} ${purchase.currency}</td>
+                            <td>${p.discount.toFixed(2)} ${purchase.currency}</td>
+                            <td>${p.total.toFixed(2)} ${purchase.currency}</td>
+                        </tr>
+                    `;
+                });
+                document.getElementById('viewProducts').innerHTML = productsHtml;
+                
+                // Afficher les totaux
+                document.getElementById('viewSubtotal').textContent = `${purchase.subtotal.toFixed(2)} ${purchase.currency}`;
+                document.getElementById('viewDiscount').textContent = `${purchase.discount.toFixed(2)} ${purchase.currency}`;
+                document.getElementById('viewShipping').textContent = `${purchase.shipping.toFixed(2)} ${purchase.currency}`;
+                document.getElementById('viewTotal').textContent = `${purchase.total.toFixed(2)} ${purchase.currency}`;
+                document.getElementById('viewPaid').textContent = `${purchase.paid.toFixed(2)} ${purchase.currency}`;
+                
+                const remaining = purchase.total - purchase.paid;
+                document.getElementById('viewRemaining').textContent = `${remaining.toFixed(2)} ${purchase.currency}`;
+                
+                // Afficher ou cacher le bouton de paiement
+                const paymentBtn = document.getElementById('recordPaymentBtn');
+                if (purchase.payment_status === 'paye') {
+                    paymentBtn.style.display = 'none';
+                } else {
+                    paymentBtn.style.display = 'block';
+                }
+                
+                const modal = new bootstrap.Modal(document.getElementById('viewPurchaseModal'));
+                modal.show();
+            }
+        }
+
+        function quickPayment(id) {
+            currentPurchaseId = id;
+            const purchase = purchasesData.find(p => p.id === id);
+            
+            if (purchase) {
+                document.getElementById('paymentPurchaseId').value = id;
+                document.getElementById('paymentAmountNew').value = (purchase.total - purchase.paid).toFixed(2);
+                
+                const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+                modal.show();
+                
+                // Fermer la vue si ouverte
+                const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewPurchaseModal'));
+                if (viewModal) {
+                    viewModal.hide();
+                }
+            }
+        }
+
+        function recordPaymentFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewPurchaseModal'));
+            viewModal.hide();
+            setTimeout(() => quickPayment(currentPurchaseId), 500);
+        }
+
+        function savePayment() {
+            const id = parseInt(document.getElementById('paymentPurchaseId').value);
+            const amount = parseFloat(document.getElementById('paymentAmountNew').value);
+            
+            if (!amount || amount <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+            
+            const purchaseIndex = purchasesData.findIndex(p => p.id === id);
+            if (purchaseIndex !== -1) {
+                const purchase = purchasesData[purchaseIndex];
+                const newPaid = purchase.paid + amount;
+                
+                if (newPaid > purchase.total + 0.01) { // Tolérance pour les erreurs d'arrondi
+                    alert('Le montant payé ne peut pas dépasser le total de l\'achat');
+                    return;
+                }
+                
+                // Mettre à jour la dette du fournisseur
+                const supplierIndex = suppliersData.findIndex(s => s.id === purchase.supplier_id);
+                if (supplierIndex !== -1) {
+                    suppliersData[supplierIndex].debt -= amount;
+                }
+                
+                purchase.paid = newPaid;
+                
+                if (Math.abs(newPaid - purchase.total) < 0.01) {
+                    purchase.payment_status = 'paye';
+                    purchase.payment_status_label = 'Payé';
+                } else {
+                    purchase.payment_status = 'partiel';
+                    purchase.payment_status_label = 'Paiement partiel';
+                }
+                
+                purchase.payment_method = document.getElementById('paymentMethodNew').value;
+                
+                // Mettre à jour l'affichage
+                filterPurchases(currentFilter);
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+                modal.hide();
+                
+                alert('Paiement enregistré avec succès !');
+                
+                // Mettre à jour les statistiques des fournisseurs si on est dans l'onglet fournisseurs
+                if (activeTab === 'suppliers') {
+                    updateSupplierStats();
+                    renderSuppliersTable();
+                }
+            }
+        }
+
+        function editPurchase(id) {
+            alert('Fonction de modification à implémenter');
+        }
+
+        function editPurchaseFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewPurchaseModal'));
+            viewModal.hide();
+            setTimeout(() => editPurchase(currentPurchaseId), 500);
+        }
+
+        // ================================================
+        // FONCTIONS CRUD POUR LES FOURNISSEURS
+        // ================================================
+
+        function saveSupplier() {
+            const name = document.getElementById('supplierName').value;
+            
+            if (!name) {
+                alert('Veuillez entrer le nom du fournisseur');
+                return;
+            }
+            
+            const newSupplier = {
+                id: suppliersData.length + 1,
+                name: name,
+                contact: document.getElementById('supplierContact').value,
+                phone: document.getElementById('supplierPhone').value,
+                email: document.getElementById('supplierEmail').value,
+                address: document.getElementById('supplierAddress').value,
+                city: document.getElementById('supplierCity').value,
+                district: document.getElementById('supplierDistrict').value,
+                payment_terms: document.getElementById('supplierPaymentTerms').value,
+                currency: document.getElementById('supplierCurrency').value,
+                status: document.getElementById('supplierActive').checked ? 'actif' : 'inactif',
+                debt: 0,
+                total_purchases: 0,
+                created_at: new Date().toLocaleDateString('fr-FR')
+            };
+            
+            suppliersData.push(newSupplier);
+            
+            filterSuppliers(currentSuppliersFilter);
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addSupplierModal'));
+            modal.hide();
+            
+            document.getElementById('addSupplierForm').reset();
+            
+            alert('Fournisseur ajouté avec succès !');
+        }
+
+        function viewSupplier(id) {
+            currentSupplierId = id;
+            const supplier = suppliersData.find(s => s.id === id);
+            
+            if (supplier) {
+                document.getElementById('viewSupplierName').textContent = supplier.name;
+                document.getElementById('viewSupplierContact').textContent = supplier.contact || '-';
+                document.getElementById('viewSupplierPhone').textContent = supplier.phone || '-';
+                document.getElementById('viewSupplierEmail').textContent = supplier.email || '-';
+                document.getElementById('viewSupplierAddress').textContent = supplier.address || '-';
+                document.getElementById('viewSupplierCity').textContent = supplier.city || '-';
+                document.getElementById('viewSupplierDistrict').textContent = supplier.district || '-';
+                
+                let termsText = '';
+                switch(supplier.payment_terms) {
+                    case 'comptant': termsText = 'Comptant'; break;
+                    case '15j': termsText = '15 jours'; break;
+                    case '30j': termsText = '30 jours'; break;
+                    case '45j': termsText = '45 jours'; break;
+                    case '60j': termsText = '60 jours'; break;
+                    default: termsText = supplier.payment_terms;
+                }
+                document.getElementById('viewSupplierTerms').textContent = termsText;
+                
+                document.getElementById('viewSupplierDebt').textContent = supplier.debt.toFixed(2) + ' ' + supplier.currency;
+                document.getElementById('viewSupplierTotalPurchases').textContent = supplier.total_purchases.toFixed(2) + ' ' + supplier.currency;
+                
+                const statusSpan = document.getElementById('viewSupplierStatus');
+                statusSpan.innerHTML = supplier.status === 'actif' ? 
+                    '<span class="badge-actif">Actif</span>' : 
+                    '<span class="badge-inactif">Inactif</span>';
+                
+                // Afficher les derniers achats
+                const supplierPurchases = purchasesData.filter(p => p.supplier_id === supplier.id).slice(0, 5);
+                let purchasesHtml = '';
+                if (supplierPurchases.length === 0) {
+                    purchasesHtml = '<tr><td colspan="4" class="text-center">Aucun achat trouvé</td></tr>';
+                } else {
+                    supplierPurchases.forEach(p => {
+                        let statusClass = '';
+                        switch(p.payment_status) {
+                            case 'paye': statusClass = 'badge-paye'; break;
+                            case 'impaye': statusClass = 'badge-impaye'; break;
+                            case 'partiel': statusClass = 'badge-partiel'; break;
+                        }
+                        
+                        let amountDisplay = p.currency === 'USD' ? 
+                            p.total.toFixed(2) + ' USD' : 
+                            (p.total / 1000).toFixed(0) + 'k CDF';
+                        
+                        purchasesHtml += `
+                            <tr>
+                                <td><a href="javascript:void(0);" onclick="viewPurchase(${p.id})">${p.reference}</a></td>
+                                <td>${new Date(p.date).toLocaleDateString('fr-FR')}</td>
+                                <td>${amountDisplay}</td>
+                                <td><span class="${statusClass}">${p.payment_status_label}</span></td>
+                            </tr>
+                        `;
+                    });
+                }
+                document.getElementById('viewSupplierPurchases').innerHTML = purchasesHtml;
+                
+                const modal = new bootstrap.Modal(document.getElementById('viewSupplierModal'));
+                modal.show();
+            }
+        }
+
+        function editSupplier(id) {
+            const supplier = suppliersData.find(s => s.id === id);
+            
+            if (supplier) {
+                document.getElementById('editSupplierId').value = supplier.id;
+                document.getElementById('editSupplierName').value = supplier.name;
+                document.getElementById('editSupplierContact').value = supplier.contact || '';
+                document.getElementById('editSupplierPhone').value = supplier.phone || '';
+                document.getElementById('editSupplierEmail').value = supplier.email || '';
+                document.getElementById('editSupplierAddress').value = supplier.address || '';
+                document.getElementById('editSupplierCity').value = supplier.city || '';
+                document.getElementById('editSupplierDistrict').value = supplier.district || '';
+                document.getElementById('editSupplierPaymentTerms').value = supplier.payment_terms || 'comptant';
+                document.getElementById('editSupplierCurrency').value = supplier.currency || 'USD';
+                document.getElementById('editSupplierActive').checked = supplier.status === 'actif';
+                
+                const modal = new bootstrap.Modal(document.getElementById('editSupplierModal'));
+                modal.show();
+                
+                // Fermer la vue si ouverte
+                const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSupplierModal'));
+                if (viewModal) {
+                    viewModal.hide();
+                }
+            }
+        }
+
+        function updateSupplier() {
+            const id = parseInt(document.getElementById('editSupplierId').value);
+            const index = suppliersData.findIndex(s => s.id === id);
+            
+            if (index !== -1) {
+                suppliersData[index] = {
+                    ...suppliersData[index],
+                    name: document.getElementById('editSupplierName').value,
+                    contact: document.getElementById('editSupplierContact').value,
+                    phone: document.getElementById('editSupplierPhone').value,
+                    email: document.getElementById('editSupplierEmail').value,
+                    address: document.getElementById('editSupplierAddress').value,
+                    city: document.getElementById('editSupplierCity').value,
+                    district: document.getElementById('editSupplierDistrict').value,
+                    payment_terms: document.getElementById('editSupplierPaymentTerms').value,
+                    currency: document.getElementById('editSupplierCurrency').value,
+                    status: document.getElementById('editSupplierActive').checked ? 'actif' : 'inactif'
+                };
+                
+                filterSuppliers(currentSuppliersFilter);
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editSupplierModal'));
+                modal.hide();
+                
+                alert('Fournisseur modifié avec succès !');
+            }
+        }
+
+        function editSupplierFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSupplierModal'));
+            viewModal.hide();
+            setTimeout(() => editSupplier(currentSupplierId), 500);
+        }
+
+        function newPurchaseFromSupplier(supplierId) {
+            if (supplierId) {
+                currentSupplierId = supplierId;
+            }
+            
+            // Aller dans l'onglet achats et ouvrir le modal d'ajout
+            showPurchasesTab();
+            
+            // Sélectionner le fournisseur dans le formulaire
+            setTimeout(() => {
+                const supplierSelect = document.getElementById('purchaseSupplier');
+                for (let i = 0; i < supplierSelect.options.length; i++) {
+                    if (supplierSelect.options[i].value == currentSupplierId) {
+                        supplierSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }, 500);
+            
+            // Ouvrir le modal
+            setTimeout(() => {
+                const modal = new bootstrap.Modal(document.getElementById('addPurchaseModal'));
+                modal.show();
+            }, 600);
+            
+            // Fermer la vue fournisseur si ouverte
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSupplierModal'));
+            if (viewModal) {
+                viewModal.hide();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS D'EXPORT / IMPORT
+        // ================================================
+
+        function exportPurchases() {
+            alert('Export des achats en cours... (Simulation)');
+        }
+
+        function printPurchases() {
+            alert('Impression de la liste des achats... (Simulation)');
+        }
+
+        function exportSuppliers() {
+            alert('Export des fournisseurs en cours... (Simulation)');
+        }
+
+        function printSuppliers() {
+            alert('Impression de la liste des fournisseurs... (Simulation)');
+        }
+
+        // ================================================
+        // INITIALISATION AU CHARGEMENT DE LA PAGE
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la navigation
+            document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            
+            // Charger l'onglet achats par défaut
+            showPurchasesTab();
+            
+            // Ajouter une première ligne de produit par défaut dans le modal d'ajout
+            setTimeout(() => {
+                addProductLine();
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

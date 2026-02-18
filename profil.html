@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Mon Profil" />
+    <meta name="author" content="Haute Shop" />
+    <title>Haute Shop || Mon Profil</title>
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS (Fonts, Icons, etc.)-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS (Votre thème)-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles personnalisés pour les badges et cards (repris du design) */
+        .badge-actif { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-inactif { background-color: #ffebee; color: #c62828; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-paye { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-impaye { background-color: #fff3e0; color: #ef6c00; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-partiel { background-color: #e3f2fd; color: #1565c0; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        
+        /* Styles pour la navigation mini (repris) */
+        .nxl-navigation.mini-nav { width: 80px; }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card { display: none; }
+        .nxl-navigation .b-brand .logo-lg { display: block; }
+        .nxl-navigation .b-brand .logo-sm { display: none; width: 40px; height: auto; margin: 0 auto; }
+        .nxl-navigation.mini-nav .b-brand .logo-lg { display: none; }
+        .nxl-navigation.mini-nav .b-brand .logo-sm { display: block; }
+        .nxl-navigation.mini-nav .b-brand { display: flex; justify-content: center; padding: 15px 0; }
+        .main-content.expanded { margin-left: 80px; }
+        .nxl-item.active .nxl-link { background-color: rgba(52, 84, 209, 0.1); color: #3454d1; }
+        
+        /* Ajustements pour la page de profil */
+        .profile-avatar { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .info-label { font-size: 0.75rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem; }
+        .info-value { font-weight: 600; font-size: 1rem; color: #212529; }
+        .border-bottom-dashed { border-bottom: 1px dashed #dee2e6; padding-bottom: 0.75rem; margin-bottom: 0.75rem; }
+        
+        /* Timeline pour l'historique */
+        .timeline-item { position: relative; padding-left: 25px; margin-bottom: 1rem; }
+        .timeline-dot { position: absolute; left: 0; top: 0.25rem; width: 10px; height: 10px; border-radius: 50%; background-color: #3454d1; border: 2px solid rgba(52, 84, 209, 0.2); }
+        .timeline-dot-success { background-color: #10b981; border-color: rgba(16, 185, 129, 0.2); }
+        .timeline-dot-warning { background-color: #f59e0b; border-color: rgba(245, 158, 11, 0.2); }
+        .timeline-date { font-size: 0.7rem; color: #6c757d; margin-bottom: 0.2rem; }
+    </style>
+</head>
+<body>
+
+    <!--! ============================================ !-->
+    <!--! [Start] Navigation Manu (identique au design) !-->
+    <!--! ============================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption"><label>Navigation</label></li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ============================================ !-->
+    <!--! [Start] Header (identique au design) !-->
+    <!--! ============================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Mon Profil</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Stock faible</span> - Primus (Stock: 2)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Crédit en retard</span> - Client ABC (250 $)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Nouvel achat</span> reçu chez Bralima
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! [End] Header !-->
+
+    <!--! ============================================ !-->
+    <!--! [Start] Main Content (PROFIL) !-->
+    <!--! ============================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [page-header] start (titre + boutons d'action) -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Mon Profil</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-light-brand" onclick="editProfile()">
+                                <i class="feather-edit me-2"></i>Modifier
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="changePassword()">
+                                <i class="feather-key me-2"></i>Changer mot de passe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [Main Content] start -->
+            <div class="main-content">
+                <!-- Ligne 1: Photo & Infos de base -->
+                <div class="row">
+                    <div class="col-xxl-4">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body text-center">
+                                <img src="assets/images/avatar/1.png" alt="Photo de profil" class="profile-avatar mb-3">
+                                <h4 class="mb-1">Admin Haute Shop</h4>
+                                <p class="text-muted mb-3">Administrateur général</p>
+                                <span class="badge-actif mb-3 d-inline-block">Compte actif</span>
+                                <div class="d-flex justify-content-center gap-3 mt-3">
+                                    <div><span class="info-label">Site principal</span><div class="info-value">Magasin Centre</div></div>
+                                    <div><span class="info-label">Rattaché depuis</span><div class="info-value">15 Jan 2024</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-8">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Informations personnelles</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">Nom complet</div>
+                                        <div class="info-value">Jean-Marc Kabila</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">Adresse email</div>
+                                        <div class="info-value">admin@hauteshop.cd</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">Téléphone</div>
+                                        <div class="info-value">+243 812 345 678</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">Fonction</div>
+                                        <div class="info-value">Directeur général / Administrateur</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">Dernière connexion</div>
+                                        <div class="info-value">17 Fév 2026, 09:45</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="info-label">IP actuelle</div>
+                                        <div class="info-value">197.149.32.184</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ligne 2: Rôles & Permissions + Activité récente -->
+                <div class="row">
+                    <div class="col-xxl-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Rôles & Permissions</h5>
+                                <div class="card-header-action">
+                                    <span class="badge-actif">Super-utilisateur</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-3">En tant qu'administrateur, vous avez accès à l'intégralité des fonctionnalités :</p>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Gestion des sites</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Produits & Stocks</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Achats & Fournisseurs</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Ventes & POS</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-6">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Finances & Caisses</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Personnel</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Crédits & Échéances</li>
+                                            <li class="mb-2"><i class="feather-check-circle text-success me-2"></i>Paramètres & Rapports</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Activité récente</h5>
+                                <div class="card-header-action">
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-light-brand" onclick="voirToutesActivites()">Voir tout</a>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot timeline-dot-success"></div>
+                                    <div class="timeline-date">Aujourd'hui, 10:30</div>
+                                    <div class="fw-semibold">Connexion</div>
+                                    <div class="fs-12 text-muted">Adresse IP : 197.149.32.184</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">Hier, 17:15</div>
+                                    <div class="fw-semibold">Modification du seuil d'alerte</div>
+                                    <div class="fs-12 text-muted">Produit : Primus 72cl (site Magasin Centre)</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">16 Fév 2026, 09:20</div>
+                                    <div class="fw-semibold">Création d'un nouvel utilisateur</div>
+                                    <div class="fs-12 text-muted">Comptable : Martine B.</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot timeline-dot-warning"></div>
+                                    <div class="timeline-date">15 Fév 2026, 14:40</div>
+                                    <div class="fw-semibold">Tentative de connexion échouée</div>
+                                    <div class="fs-12 text-muted">IP : 45.123.67.89 (bloquée)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ligne 3: Statistiques personnelles (actions clés) -->
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Statistiques de votre activité (30 derniers jours)</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-3 mb-3">
+                                        <div class="p-3 border rounded">
+                                            <span class="info-label">Ventes enregistrées</span>
+                                            <div class="info-value fs-3">345</div>
+                                            <span class="badge-actif">+12%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="p-3 border rounded">
+                                            <span class="info-label">Achats saisis</span>
+                                            <div class="info-value fs-3">28</div>
+                                            <span class="badge-paye">4 nouveaux</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="p-3 border rounded">
+                                            <span class="info-label">Paiements crédits</span>
+                                            <div class="info-value fs-3">1 250 $</div>
+                                            <span class="badge-impaye">23 opérations</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="p-3 border rounded">
+                                            <span class="info-label">Connexions</span>
+                                            <div class="info-value fs-3">42</div>
+                                            <span class="badge-partiel">5/h en moyenne</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ligne 4: Préférences & Sécurité -->
+                <div class="row">
+                    <div class="col-xxl-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Préférences générales</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center border-bottom-dashed">
+                                    <div><span class="fw-semibold">Langue de l'interface</span></div>
+                                    <div>Français <i class="feather-chevron-down ms-2 text-muted"></i></div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom-dashed">
+                                    <div><span class="fw-semibold">Notifications par email</span></div>
+                                    <div>Activées <span class="badge-actif ms-2">Oui</span></div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom-dashed">
+                                    <div><span class="fw-semibold">Devise préférée</span></div>
+                                    <div>USD ($) <span class="text-muted ms-2">(CDF secondaire)</span></div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><span class="fw-semibold">Fuseau horaire</span></div>
+                                    <div>Afrique/Lubumbashi (CAT)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Sécurité & Authentification</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center border-bottom-dashed">
+                                    <div><span class="fw-semibold">Double authentification</span><br><small class="text-muted">Protection supplémentaire</small></div>
+                                    <div><span class="badge-inactif">Désactivée</span> <a href="#" class="ms-3">Activer</a></div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom-dashed">
+                                    <div><span class="fw-semibold">Dernière modification mot de passe</span></div>
+                                    <div>10 Jan 2026</div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><span class="fw-semibold">Appareils autorisés</span><br><small class="text-muted">2 sessions actives</small></div>
+                                    <div><a href="#" class="text-danger">Révoquer tout</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [Main Content] end -->
+        </div>
+        <!-- [Footer] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+    </main>
+    <!--! [End] Main Content !-->
+
+    <!-- Scripts -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    
+    <script>
+        // ====================================================
+        // FONCTIONS DE NAVIGATION (identiques au design)
+        // ====================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+            }
+        }
+
+        // ====================================================
+        // FONCTIONS D'INTERACTION POUR LE PROFIL
+        // ====================================================
+        function editProfile() {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Modifier le profil', text: 'Ouverture du formulaire d\'édition...', confirmButtonColor: '#3454d1' });
+            } else { alert("Fonction 'Modifier le profil' - Ouverture du formulaire d'édition."); }
+        }
+
+        function changePassword() {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Changer le mot de passe', text: 'Un email de confirmation vous sera envoyé.', confirmButtonColor: '#3454d1' });
+            } else { alert("Fonction 'Changer le mot de passe'"); }
+        }
+
+        function voirToutesActivites() {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Activités', text: 'Redirection vers l\'historique complet des activités...', confirmButtonColor: '#3454d1' });
+            } else { alert("Redirection vers l'historique complet des activités."); }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoSm = document.querySelector('.b-brand .logo-sm');
+            if (logoSm) logoSm.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

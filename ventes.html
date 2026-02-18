@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion des Ventes et Clients" />
+    <meta name="keyword" content="gestion, ventes, point de vente, clients, POS" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Gestion des Ventes</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles pour les modals (identiques à la page achats) */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+        /* Badges de statut améliorés */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-paye {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-impaye {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-partiel {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        /* Pagination personnalisée */
+        .pagination-custom {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination-custom .page-item .page-link {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+        }
+        .pagination-custom .page-item.disabled .page-link {
+            background-color: #f5f5f5;
+            color: #aaa;
+        }
+        /* Styles pour la navigation */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+        /* Styles pour les lignes de produits (POS) */
+        .product-line {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .remove-line {
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .remove-line:hover {
+            color: #bd2130;
+        }
+        /* Styles pour le total */
+        .total-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .grand-total {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3454d1;
+        }
+        /* Styles pour les onglets */
+        .nav-tabs-custom {
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: -2px;
+        }
+        .nav-tabs-custom .nav-link.active {
+            color: #3454d1;
+            background-color: transparent;
+            border-bottom: 2px solid #3454d1;
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+            <a href="dashboard.html" class="b-brand">
+                <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+            </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addPurchaseModal">Nouvel achat</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active"><a class="nxl-link" href="#" onclick="showSalesTab(); return false;">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" onclick="showCustomersTab(); return false;">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <!-- Les 3 barres (hamburger menu) pour réduire/agrandir la navigation -->
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <!-- Bouton pour réduire la navigation (version desktop) -->
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion des Ventes</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Stock faible</span> - Primus (10 restants)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Paiement en retard</span> - Client Jean K.
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Caisse à inventorier</span> - Magasin Centre
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10" id="pageTitle">Point de vente (POS)</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSaleModal" id="newSaleBtn">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouvelle Vente (POS)</span>
+                            </a>
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal" id="newCustomerBtn" style="display: none;">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouveau Client</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- Onglets Ventes / Clients -->
+            <ul class="nav nav-tabs-custom">
+                <li class="nav-item">
+                    <a class="nav-link active" id="salesTabBtn" href="#" onclick="showSalesTab(); return false;">Ventes (POS)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="customersTabBtn" href="#" onclick="showCustomersTab(); return false;">Clients</a>
+                </li>
+            </ul>
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content" id="mainContent">
+                <!-- Section Ventes (POS) -->
+                <div id="salesSection">
+                    <!-- Statistiques des ventes -->
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalSales">24</div>
+                                                <h3 class="fs-13 fw-semibold">Total Ventes</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12 text-muted">Aujourd'hui</span>
+                                        <span class="fs-12 text-dark fw-semibold" id="salesToday">8</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalRevenue">1,580 $</div>
+                                                <h3 class="fs-13 fw-semibold">Chiffre d'affaires</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="pendingCredit">425 $</div>
+                                                <h3 class="fs-13 fw-semibold">Crédits en cours</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                    <circle cx="9" cy="7" r="4"></circle>
+                                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="customersCount">15</div>
+                                                <h3 class="fs-13 fw-semibold">Clients</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des ventes avec pagination -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Historique des ventes</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportSales()">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printSales()">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                                            <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                            <input type="text" class="form-control" placeholder="Rechercher une vente..." id="searchInput" onkeyup="handleSearch()" />
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <div class="dropdown filter-dropdown" id="salesFilter" style="display: block;">
+                                                <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                    <i class="feather-filter me-2"></i>
+                                                    <span>Filtrer</span>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSales('all')">Toutes les ventes</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSales('paye')">Payées</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSales('credit')">À crédit</a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSales('aujourdhui')">Aujourd'hui</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterSales('mois')">Ce mois-ci</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="salesTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Référence</th>
+                                                    <th>Date</th>
+                                                    <th>Client</th>
+                                                    <th>Site</th>
+                                                    <th>Montant</th>
+                                                    <th>Statut</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="salesTableBody">
+                                                <!-- Les ventes seront chargées ici dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="salesPaginationInfo">Affichage 1-5 sur 24 ventes</p>
+                                        <ul class="pagination pagination-custom mb-0" id="salesPaginationControls">
+                                            <!-- La pagination sera générée ici dynamiquement -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Clients (initialement cachée) -->
+                <div id="customersSection" style="display: none;">
+                    <!-- Statistiques des clients -->
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                    <circle cx="9" cy="7" r="4"></circle>
+                                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalCustomers">15</div>
+                                                <h3 class="fs-13 fw-semibold">Total Clients</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12 text-muted">Actifs / Inactifs</span>
+                                        <span class="fs-12 text-dark fw-semibold" id="customersActifInactif">14 / 1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalCredit">425 $</div>
+                                                <h3 class="fs-13 fw-semibold">Crédit total</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M3 3h18l-1.5 9H4.5L3 3z"></path>
+                                                    <circle cx="9" cy="20" r="1.5"></circle>
+                                                    <circle cx="18" cy="20" r="1.5"></circle>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalSalesFromCustomers">24</div>
+                                                <h3 class="fs-13 fw-semibold">Ventes totales</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="newCustomersThisMonth">3</div>
+                                                <h3 class="fs-13 fw-semibold">Nouveaux (mois)</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des clients -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Liste des clients</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportCustomers()">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printCustomers()">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                                            <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                            <input type="text" class="form-control" placeholder="Rechercher un client..." id="customersSearchInput" onkeyup="handleCustomersSearch()" />
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <div class="dropdown filter-dropdown" id="customersFilter" style="display: block;">
+                                                <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                    <i class="feather-filter me-2"></i>
+                                                    <span>Filtrer</span>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCustomers('all')">Tous les clients</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCustomers('actif')">Actifs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCustomers('inactif')">Inactifs</a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCustomers('crediteur')">Avec crédit</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="customersTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Client</th>
+                                                    <th>Contact</th>
+                                                    <th>Téléphone</th>
+                                                    <th>Email</th>
+                                                    <th>Crédit</th>
+                                                    <th>Statut</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="customersTableBody">
+                                                <!-- Les clients seront chargés ici dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="customersPaginationInfo">Affichage 1-5 sur 15 clients</p>
+                                        <ul class="pagination pagination-custom mb-0" id="customersPaginationControls">
+                                            <!-- La pagination sera générée ici dynamiquement -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+        <!-- [ Footer ] end -->
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS - Ventes et Clients -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER UNE VENTE (POS) -->
+    <div class="modal fade" id="addSaleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouvelle vente (Point de vente)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSaleForm">
+                        <!-- Informations générales -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Date de la vente <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="saleDate" value="2024-06-16" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Site de vente <span class="text-danger">*</span></label>
+                                <select class="form-select" id="saleSite" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="1">Magasin Centre</option>
+                                    <option value="2">Dépôt Nord</option>
+                                    <option value="3">Bar Plage</option>
+                                    <option value="4">Magasin Ouest</option>
+                                    <option value="5">Boutique Express</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Client</label>
+                                <select class="form-select" id="saleCustomer">
+                                    <option value="0">Client de passage</option>
+                                    <!-- Les clients seront chargés dynamiquement -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Lignes de produits -->
+                        <h6 class="fw-semibold mb-3">Produits vendus</h6>
+                        <div id="productLines">
+                            <!-- Les lignes de produits seront ajoutées ici -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-light-brand mb-4" onclick="addProductLine()">
+                            <i class="feather-plus me-2"></i>Ajouter un produit
+                        </button>
+                        
+                        <!-- Récapitulatif -->
+                        <div class="total-section">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Remise globale</label>
+                                        <input type="number" class="form-control" id="globalDiscount" value="0" step="0.01" min="0" onchange="updateTotals()">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <div style="width: 300px;">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Sous-total:</span>
+                                        <span class="fw-semibold" id="subtotal">0 USD</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Remise:</span>
+                                        <span class="fw-semibold" id="discountDisplay">0 USD</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold">Total:</span>
+                                        <span class="grand-total" id="grandTotal">0 USD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Informations de paiement -->
+                        <h6 class="fw-semibold mb-3 mt-4">Informations de paiement</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Mode de paiement</label>
+                                <select class="form-select" id="paymentMethod" onchange="toggleCreditFields()">
+                                    <option value="cash">Cash</option>
+                                    <option value="mobile">Mobile Money</option>
+                                    <option value="bank">Virement bancaire</option>
+                                    <option value="credit">Crédit client</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6" id="creditLimitField" style="display: none;">
+                                <label class="form-label">Limite de crédit</label>
+                                <input type="text" class="form-control" id="creditLimitDisplay" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3" id="cashFields">
+                            <div class="col-md-6">
+                                <label class="form-label">Caisse de dépôt</label>
+                                <select class="form-select" id="paymentCash">
+                                    <option value="1">Caisse USD - Magasin Centre</option>
+                                    <option value="2">Caisse CDF - Magasin Centre</option>
+                                    <option value="3">Caisse USD - Dépôt Nord</option>
+                                    <option value="4">Banque USD</option>
+                                    <option value="5">Banque CDF</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSale()">
+                        <i class="feather-save me-2"></i>Finaliser la vente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UNE VENTE -->
+    <div class="modal fade" id="viewSaleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de la vente <span id="viewReference"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewDate">16/06/2024</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Client :</td>
+                                    <td id="viewCustomer">Client de passage</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Site :</td>
+                                    <td id="viewSite">Magasin Centre</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Statut paiement :</td>
+                                    <td id="viewPaymentStatus"><span class="badge-paye">Payé</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Vendeur :</td>
+                                    <td id="viewCreatedBy">Admin</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <h6 class="fw-semibold mb-3">Produits</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Quantité</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Remise</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="viewProducts">
+                                <!-- Produits chargés dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <p class="mb-2"><span class="fw-semibold">Sous-total :</span> <span id="viewSubtotal">0 USD</span></p>
+                                <p class="mb-2"><span class="fw-semibold">Remise :</span> <span id="viewDiscount">0 USD</span></p>
+                                <hr>
+                                <p class="mb-0"><span class="fw-bold">Total :</span> <span class="text-primary fw-bold" id="viewTotal">0 USD</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <p class="mb-2"><span class="fw-semibold">Montant payé :</span> <span id="viewPaid">0 USD</span></p>
+                                <p class="mb-2"><span class="fw-semibold">Reste à payer :</span> <span id="viewRemaining">0 USD</span></p>
+                                <hr>
+                                <p class="mb-2"><span class="fw-semibold">Mode de paiement :</span> <span id="viewPaymentMethod">Cash</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editSaleFromView()" id="editSaleBtn">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="recordCreditPaymentFromView()" id="recordCreditPaymentBtn" style="display: none;">
+                        <i class="feather-dollar-sign me-2"></i>Enregistrer paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ENREGISTRER UN PAIEMENT DE CRÉDIT -->
+    <div class="modal fade" id="creditPaymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Paiement de crédit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="creditPaymentForm">
+                        <input type="hidden" id="paymentSaleId">
+                        <div class="mb-3">
+                            <label class="form-label">Montant à payer <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="paymentAmount" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date du paiement</label>
+                            <input type="date" class="form-control" id="paymentDate" value="2024-06-16">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mode de paiement</label>
+                            <select class="form-select" id="paymentMethodNew">
+                                <option value="cash">Cash</option>
+                                <option value="mobile">Mobile Money</option>
+                                <option value="bank">Virement bancaire</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Caisse</label>
+                            <select class="form-select" id="paymentCashNew">
+                                <option value="1">Caisse USD - Magasin Centre</option>
+                                <option value="2">Caisse CDF - Magasin Centre</option>
+                                <option value="3">Caisse USD - Dépôt Nord</option>
+                                <option value="4">Banque USD</option>
+                                <option value="5">Banque CDF</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCreditPayment()">
+                        <i class="feather-check-circle me-2"></i>Confirmer paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJOUTER UN CLIENT -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouveau client</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCustomerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="customerLastName" placeholder="Ex: Kabeya" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" class="form-control" id="customerFirstName" placeholder="Ex: Jean">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone</label>
+                            <input type="tel" class="form-control" id="customerPhone" placeholder="+243 XXX XXX XXX">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="customerEmail" placeholder="client@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" id="customerAddress" rows="2" placeholder="Adresse complète"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="customerCity" placeholder="Ex: Kinshasa">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="customerDistrict" placeholder="Ex: Gombe">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Limite de crédit</label>
+                            <input type="number" class="form-control" id="customerCreditLimit" value="500" step="10" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="customerActive" checked>
+                                <label class="form-check-label" for="customerActive">Client actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCustomer()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN CLIENT -->
+    <div class="modal fade" id="viewCustomerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du client</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Nom :</td>
+                                    <td id="viewCustomerName">Jean Kabeya</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Téléphone :</td>
+                                    <td id="viewCustomerPhone">+243 81 234 5678</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Email :</td>
+                                    <td id="viewCustomerEmail">jean.k@email.com</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Adresse :</td>
+                                    <td id="viewCustomerAddress">Av. de la Libération</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Ville :</td>
+                                    <td id="viewCustomerCity">Kinshasa</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Statut :</td>
+                                    <td id="viewCustomerStatus"><span class="badge-actif">Actif</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Limite de crédit</span>
+                                <h5 class="mt-2 mb-0" id="viewCreditLimit">500 $</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Crédit actuel</span>
+                                <h5 class="mt-2 mb-0" id="viewCurrentCredit">150 $</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Achats totaux</span>
+                                <h5 class="mt-2 mb-0" id="viewTotalPurchases">580 $</h5>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h6 class="fw-semibold mt-4 mb-3">Dernières ventes</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Référence</th>
+                                    <th>Date</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="viewCustomerSales">
+                                <!-- Ventes chargées dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editCustomerFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="newSaleFromCustomer()">
+                        <i class="feather-plus me-2"></i>Nouvelle vente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER UN CLIENT -->
+    <div class="modal fade" id="editCustomerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le client</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editCustomerForm">
+                        <input type="hidden" id="editCustomerId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="editCustomerLastName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" class="form-control" id="editCustomerFirstName">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone</label>
+                            <input type="tel" class="form-control" id="editCustomerPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editCustomerEmail">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" id="editCustomerAddress" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="editCustomerCity">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="editCustomerDistrict">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Limite de crédit</label>
+                            <input type="number" class="form-control" id="editCustomerCreditLimit" step="10" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="editCustomerActive">
+                                <label class="form-check-label" for="editCustomerActive">Client actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateCustomer()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts pour les fonctionnalités -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // DONNÉES EXEMPLES (simulation de base de données)
+        // ================================================
+        
+        // Données des clients
+        let customersData = [
+            { 
+                id: 1, 
+                first_name: "Jean", 
+                last_name: "Kabeya", 
+                full_name: "Jean Kabeya",
+                phone: "+243 81 234 5678", 
+                email: "jean.k@email.com", 
+                address: "Av. de la Libération", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                credit_limit: 500,
+                current_credit: 150,
+                total_purchases: 580,
+                status: "actif",
+                created_at: "10/01/2024"
+            },
+            { 
+                id: 2, 
+                first_name: "Marie", 
+                last_name: "Lukusa", 
+                full_name: "Marie Lukusa",
+                phone: "+243 82 345 6789", 
+                email: "marie.l@email.com", 
+                address: "Av. du Commerce", 
+                city: "Kinshasa", 
+                district: "Limete",
+                credit_limit: 300,
+                current_credit: 0,
+                total_purchases: 230,
+                status: "actif",
+                created_at: "15/02/2024"
+            },
+            { 
+                id: 3, 
+                first_name: "Paul", 
+                last_name: "Mbuyi", 
+                full_name: "Paul Mbuyi",
+                phone: "+243 83 456 7890", 
+                email: "paul.m@email.com", 
+                address: "Av. de l'Université", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                credit_limit: 200,
+                current_credit: 75,
+                total_purchases: 275,
+                status: "actif",
+                created_at: "03/03/2024"
+            },
+            { 
+                id: 4, 
+                first_name: "Alice", 
+                last_name: "Mbuyi", 
+                full_name: "Alice Mbuyi",
+                phone: "+243 84 567 8901", 
+                email: "alice.m@email.com", 
+                address: "Av. des Aviateurs", 
+                city: "Kinshasa", 
+                district: "Kalamu",
+                credit_limit: 400,
+                current_credit: 200,
+                total_purchases: 380,
+                status: "actif",
+                created_at: "20/03/2024"
+            },
+            { 
+                id: 5, 
+                first_name: "Pierre", 
+                last_name: "Kalala", 
+                full_name: "Pierre Kalala",
+                phone: "+243 85 678 9012", 
+                email: "pierre.k@email.com", 
+                address: "Route de Matadi", 
+                city: "Kinshasa", 
+                district: "Mont-Ngafula",
+                credit_limit: 0,
+                current_credit: 0,
+                total_purchases: 95,
+                status: "actif",
+                created_at: "05/04/2024"
+            },
+            { 
+                id: 6, 
+                first_name: "Jeanne", 
+                last_name: "Kapinga", 
+                full_name: "Jeanne Kapinga",
+                phone: "+243 86 789 0123", 
+                email: "jeanne.k@email.com", 
+                address: "Av. du Port", 
+                city: "Matadi", 
+                district: "Mvuzi",
+                credit_limit: 150,
+                current_credit: 0,
+                total_purchases: 0,
+                status: "actif",
+                created_at: "18/04/2024"
+            },
+            { 
+                id: 7, 
+                first_name: "Joseph", 
+                last_name: "Kasongo", 
+                full_name: "Joseph Kasongo",
+                phone: "+243 87 890 1234", 
+                email: "joseph.k@email.com", 
+                address: "Av. de la Justice", 
+                city: "Kinshasa", 
+                district: "Gombe",
+                credit_limit: 0,
+                current_credit: 0,
+                total_purchases: 45,
+                status: "inactif",
+                created_at: "22/04/2024"
+            }
+        ];
+
+        // Données des ventes
+        let salesData = [
+            { 
+                id: 1, 
+                reference: "VEN-001", 
+                date: "2024-06-15", 
+                customer_id: 0,
+                customer: "Client de passage", 
+                site: "Magasin Centre", 
+                site_id: 1,
+                subtotal: 45.00, 
+                discount: 0, 
+                total: 45.00,
+                paid: 45.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "cash",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Primus 65cl", variant: "Bouteille", quantity: 3, unit_price: 15.00, discount: 0, total: 45.00 }
+                ]
+            },
+            { 
+                id: 2, 
+                reference: "VEN-002", 
+                date: "2024-06-15", 
+                customer_id: 1,
+                customer: "Jean Kabeya", 
+                site: "Bar Plage", 
+                site_id: 3,
+                subtotal: 120.00, 
+                discount: 5.00, 
+                total: 115.00,
+                paid: 0,
+                payment_status: "credit",
+                payment_status_label: "À crédit",
+                payment_method: "credit",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Whisky Skhos", variant: "Bouteille 75cl", quantity: 1, unit_price: 80.00, discount: 0, total: 80.00 },
+                    { name: "Coca-Cola 50cl", variant: "Bouteille", quantity: 10, unit_price: 4.00, discount: 5.00, total: 35.00 }
+                ]
+            },
+            { 
+                id: 3, 
+                reference: "VEN-003", 
+                date: "2024-06-16", 
+                customer_id: 3,
+                customer: "Paul Mbuyi", 
+                site: "Magasin Centre", 
+                site_id: 1,
+                subtotal: 85.00, 
+                discount: 5.00, 
+                total: 80.00,
+                paid: 30.00,
+                payment_status: "credit",
+                payment_status_label: "À crédit (Partiel)",
+                payment_method: "credit",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Huile végétale", variant: "Bidon 5L", quantity: 2, unit_price: 25.00, discount: 0, total: 50.00 },
+                    { name: "Riz", variant: "Sac 25kg", quantity: 1, unit_price: 35.00, discount: 5.00, total: 30.00 }
+                ]
+            },
+            { 
+                id: 4, 
+                reference: "VEN-004", 
+                date: "2024-06-16", 
+                customer_id: 4,
+                customer: "Alice Mbuyi", 
+                site: "Magasin Ouest", 
+                site_id: 4,
+                subtotal: 250.00, 
+                discount: 0, 
+                total: 250.00,
+                paid: 250.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "mobile",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Produits divers", variant: "Lot", quantity: 1, unit_price: 250.00, discount: 0, total: 250.00 }
+                ]
+            },
+            { 
+                id: 5, 
+                reference: "VEN-005", 
+                date: "2024-06-16", 
+                customer_id: 2,
+                customer: "Marie Lukusa", 
+                site: "Dépôt Nord", 
+                site_id: 2,
+                subtotal: 1100.00, 
+                discount: 0, 
+                total: 1100.00,
+                paid: 1100.00,
+                payment_status: "paye",
+                payment_status_label: "Payé",
+                payment_method: "bank",
+                created_by: "Admin",
+                created_at: "16/06/2024",
+                products: [
+                    { name: "Ciment", variant: "Sac 50kg", quantity: 20, unit_price: 55.00, discount: 0, total: 1100.00 }
+                ]
+            }
+        ];
+
+        // Données des produits pour le catalogue
+        const productsCatalog = [
+            { id: 1, name: "Primus 72cl", variants: ["Casier 24", "Bouteille"], price: 15.00 },
+            { id: 2, name: "Primus 65cl", variants: ["Casier 24", "Bouteille"], price: 14.00 },
+            { id: 3, name: "Primus 33cl", variants: ["Casier 24", "Pack 6"], price: 12.00 },
+            { id: 4, name: "Mützig 65cl", variants: ["Casier 24", "Bouteille"], price: 14.50 },
+            { id: 5, name: "Turbo King 33cl", variants: ["Casier 24", "Bouteille"], price: 13.00 },
+            { id: 6, name: "Coca-Cola 50cl", variants: ["Pack 12", "Bouteille"], price: 4.00 },
+            { id: 7, name: "Coca-Cola 33cl", variants: ["Pack 24", "Canette"], price: 3.50 },
+            { id: 8, name: "Fanta Orange 50cl", variants: ["Pack 12", "Bouteille"], price: 4.00 },
+            { id: 9, name: "Sprite 50cl", variants: ["Pack 12", "Bouteille"], price: 4.00 },
+            { id: 10, name: "Whisky Skhos", variants: ["Bouteille 75cl"], price: 80.00 },
+            { id: 11, name: "Gin Skhos", variants: ["Bouteille 75cl"], price: 75.00 },
+            { id: 12, name: "Huile végétale", variants: ["Bidon 20L", "Bidon 5L"], price: 25.00 },
+            { id: 13, name: "Riz", variants: ["Sac 50kg", "Sac 25kg"], price: 35.00 },
+            { id: 14, name: "Ciment", variants: ["Sac 50kg"], price: 55.00 }
+        ];
+
+        // Variables globales
+        let currentSaleId = null;
+        let currentCustomerId = null;
+        let currentPage = 1;
+        let currentCustomersPage = 1;
+        let itemsPerPage = 5;
+        let filteredSales = [...salesData];
+        let filteredCustomers = [...customersData];
+        let currentFilter = 'all';
+        let currentCustomersFilter = 'all';
+        let productLineCount = 0;
+        let activeTab = 'sales'; // 'sales' ou 'customers'
+
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION (3 BARRES)
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // GESTION DES ONGLETS
+        // ================================================
+        function showSalesTab() {
+            activeTab = 'sales';
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('salesTabBtn').classList.add('active');
+            document.getElementById('customersTabBtn').classList.remove('active');
+            
+            // Afficher/masquer les sections
+            document.getElementById('salesSection').style.display = 'block';
+            document.getElementById('customersSection').style.display = 'none';
+            
+            // Afficher/masquer les boutons
+            document.getElementById('salesFilter').style.display = 'block';
+            document.getElementById('customersFilter').style.display = 'none';
+            document.getElementById('newSaleBtn').style.display = 'inline-block';
+            document.getElementById('newCustomerBtn').style.display = 'none';
+            
+            // Mettre à jour le titre
+            document.getElementById('pageTitle').textContent = 'Point de vente (POS)';
+            
+            // Recharger les ventes
+            filterSales('all');
+        }
+
+        function showCustomersTab() {
+            activeTab = 'customers';
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('customersTabBtn').classList.add('active');
+            document.getElementById('salesTabBtn').classList.remove('active');
+            
+            // Afficher/masquer les sections
+            document.getElementById('customersSection').style.display = 'block';
+            document.getElementById('salesSection').style.display = 'none';
+            
+            // Afficher/masquer les boutons
+            document.getElementById('customersFilter').style.display = 'block';
+            document.getElementById('salesFilter').style.display = 'none';
+            document.getElementById('newCustomerBtn').style.display = 'inline-block';
+            document.getElementById('newSaleBtn').style.display = 'none';
+            
+            // Mettre à jour le titre
+            document.getElementById('pageTitle').textContent = 'Gestion des Clients';
+            
+            // Recharger les clients
+            filterCustomers('all');
+        }
+
+        // ================================================
+        // FONCTION DE RECHERCHE GLOBALE
+        // ================================================
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (activeTab === 'sales') {
+                if (searchTerm === '') {
+                    filterSales(currentFilter);
+                } else {
+                    filteredSales = salesData.filter(s => 
+                        s.reference.toLowerCase().includes(searchTerm) ||
+                        s.customer.toLowerCase().includes(searchTerm) ||
+                        s.site.toLowerCase().includes(searchTerm)
+                    );
+                    currentPage = 1;
+                    updateSalesStats();
+                    renderSalesTable();
+                }
+            } else {
+                if (searchTerm === '') {
+                    filterCustomers(currentCustomersFilter);
+                } else {
+                    filteredCustomers = customersData.filter(c => 
+                        c.full_name.toLowerCase().includes(searchTerm) ||
+                        c.phone.toLowerCase().includes(searchTerm) ||
+                        c.city.toLowerCase().includes(searchTerm)
+                    );
+                    currentCustomersPage = 1;
+                    updateCustomerStats();
+                    renderCustomersTable();
+                }
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES VENTES
+        // ================================================
+        
+        function filterSales(filterType) {
+            currentFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredSales = [...salesData];
+            } else if (filterType === 'paye') {
+                filteredSales = salesData.filter(s => s.payment_status === 'paye');
+            } else if (filterType === 'credit') {
+                filteredSales = salesData.filter(s => s.payment_status === 'credit');
+            } else if (filterType === 'aujourdhui') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredSales = salesData.filter(s => s.date === today);
+            } else if (filterType === 'mois') {
+                const now = new Date();
+                const currentMonth = now.getMonth() + 1;
+                const currentYear = now.getFullYear();
+                filteredSales = salesData.filter(s => {
+                    const sDate = new Date(s.date);
+                    return sDate.getMonth() + 1 === currentMonth && sDate.getFullYear() === currentYear;
+                });
+            }
+            
+            currentPage = 1;
+            updateSalesStats();
+            renderSalesTable();
+        }
+
+        function updateSalesStats() {
+            document.getElementById('totalSales').textContent = salesData.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            const salesToday = salesData.filter(s => s.date === today).length;
+            document.getElementById('salesToday').textContent = salesToday;
+            
+            const totalRevenue = salesData.reduce((sum, s) => sum + s.total, 0);
+            document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2) + ' $';
+            
+            const pendingCredit = salesData.reduce((sum, s) => {
+                if (s.payment_status === 'credit') {
+                    return sum + (s.total - s.paid);
+                }
+                return sum;
+            }, 0);
+            document.getElementById('pendingCredit').textContent = pendingCredit.toFixed(2) + ' $';
+            
+            document.getElementById('customersCount').textContent = customersData.length;
+        }
+
+        function renderSalesTable() {
+            const tbody = document.getElementById('salesTableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedSales = filteredSales.slice(start, end);
+            
+            if (paginatedSales.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucune vente trouvée</td></tr>';
+            } else {
+                let html = '';
+                paginatedSales.forEach(sale => {
+                    let statusClass = '';
+                    let statusText = sale.payment_status_label;
+                    
+                    switch(sale.payment_status) {
+                        case 'paye':
+                            statusClass = 'badge-paye';
+                            break;
+                        case 'credit':
+                            statusClass = sale.paid === 0 ? 'badge-impaye' : 'badge-partiel';
+                            break;
+                    }
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <a href="javascript:void(0);" class="fw-semibold" onclick="viewSale(${sale.id})">${sale.reference}</a>
+                                <span class="fs-11 text-muted d-block">ID: ${sale.id.toString().padStart(3, '0')}</span>
+                            </td>
+                            <td>${new Date(sale.date).toLocaleDateString('fr-FR')}</td>
+                            <td>${sale.customer}</td>
+                            <td>${sale.site}</td>
+                            <td>${sale.total.toFixed(2)} USD</td>
+                            <td><span class="${statusClass}">${statusText}</span></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewSale(${sale.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editSale(${sale.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        ${sale.payment_status === 'credit' && sale.paid < sale.total ? 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-success" onclick="quickCreditPayment(${sale.id})">
+                                                <i class="feather-dollar-sign"></i>Paiement
+                                            </a>` : ''
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Mettre à jour les informations de pagination
+            const totalItems = filteredSales.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = totalItems > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            
+            document.getElementById('salesPaginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${startItem}-${endItem} sur ${totalItems} ventes` : 'Aucune vente trouvée';
+            
+            // Générer les contrôles de pagination
+            renderSalesPagination(totalPages);
+        }
+
+        function renderSalesPagination(totalPages) {
+            const pagination = document.getElementById('salesPaginationControls');
+            let html = '';
+            
+            if (totalPages > 0) {
+                // Bouton précédent
+                html += `
+                    <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeSalesPage(${currentPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                // Numéros de page
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changeSalesPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentPage - 2 || i === currentPage + 2) {
+                        html += `
+                            <li class="page-item disabled">
+                                <a class="page-link" href="javascript:void(0);">...</a>
+                            </li>
+                        `;
+                    }
+                }
+                
+                // Bouton suivant
+                html += `
+                    <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeSalesPage(${currentPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changeSalesPage(page) {
+            const totalPages = Math.ceil(filteredSales.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderSalesTable();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES CLIENTS
+        // ================================================
+        
+        function filterCustomers(filterType) {
+            currentCustomersFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredCustomers = [...customersData];
+            } else if (filterType === 'actif') {
+                filteredCustomers = customersData.filter(c => c.status === 'actif');
+            } else if (filterType === 'inactif') {
+                filteredCustomers = customersData.filter(c => c.status === 'inactif');
+            } else if (filterType === 'crediteur') {
+                filteredCustomers = customersData.filter(c => c.current_credit > 0);
+            }
+            
+            currentCustomersPage = 1;
+            updateCustomerStats();
+            renderCustomersTable();
+        }
+
+        function updateCustomerStats() {
+            document.getElementById('totalCustomers').textContent = customersData.length;
+            
+            const actifs = customersData.filter(c => c.status === 'actif').length;
+            const inactifs = customersData.filter(c => c.status === 'inactif').length;
+            document.getElementById('customersActifInactif').textContent = actifs + ' / ' + inactifs;
+            
+            const totalCredit = customersData.reduce((sum, c) => sum + c.current_credit, 0);
+            document.getElementById('totalCredit').textContent = totalCredit.toFixed(2) + ' $';
+            
+            document.getElementById('totalSalesFromCustomers').textContent = salesData.length;
+            
+            const thisMonth = customersData.filter(c => {
+                const [day, month, year] = c.created_at.split('/');
+                const createdDate = new Date(year, month - 1, day);
+                const now = new Date();
+                return createdDate.getMonth() === now.getMonth() && createdDate.getFullYear() === now.getFullYear();
+            }).length;
+            document.getElementById('newCustomersThisMonth').textContent = thisMonth;
+        }
+
+        function renderCustomersTable() {
+            const tbody = document.getElementById('customersTableBody');
+            const start = (currentCustomersPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedCustomers = filteredCustomers.slice(start, end);
+            
+            if (paginatedCustomers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucun client trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginatedCustomers.forEach(customer => {
+                    const statusClass = customer.status === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    const statusText = customer.status === 'actif' ? 'Actif' : 'Inactif';
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-text avatar-sm bg-primary bg-opacity-10 text-primary">
+                                        <i class="feather-user"></i>
+                                    </div>
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewCustomer(${customer.id})">${customer.full_name}</a>
+                                        <span class="fs-11 text-muted d-block">${customer.phone}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${customer.phone || '-'}</td>
+                            <td>${customer.phone || '-'}</td>
+                            <td>${customer.email || '-'}</td>
+                            <td class="fw-semibold ${customer.current_credit > 0 ? 'text-danger' : 'text-success'}">${customer.current_credit.toFixed(2)} $</td>
+                            <td><span class="${statusClass}">${statusText}</span></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewCustomer(${customer.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editCustomer(${customer.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item text-primary" onclick="newSaleFromCustomer(${customer.id})">
+                                            <i class="feather-plus"></i>Nouvelle vente
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Mettre à jour les informations de pagination
+            const totalItems = filteredCustomers.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = totalItems > 0 ? (currentCustomersPage - 1) * itemsPerPage + 1 : 0;
+            const endItem = Math.min(currentCustomersPage * itemsPerPage, totalItems);
+            
+            document.getElementById('customersPaginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${startItem}-${endItem} sur ${totalItems} clients` : 'Aucun client trouvé';
+            
+            // Générer les contrôles de pagination
+            renderCustomersPagination(totalPages);
+        }
+
+        function renderCustomersPagination(totalPages) {
+            const pagination = document.getElementById('customersPaginationControls');
+            let html = '';
+            
+            if (totalPages > 0) {
+                // Bouton précédent
+                html += `
+                    <li class="page-item ${currentCustomersPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeCustomersPage(${currentCustomersPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                // Numéros de page
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentCustomersPage - 1 && i <= currentCustomersPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentCustomersPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changeCustomersPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentCustomersPage - 2 || i === currentCustomersPage + 2) {
+                        html += `
+                            <li class="page-item disabled">
+                                <a class="page-link" href="javascript:void(0);">...</a>
+                            </li>
+                        `;
+                    }
+                }
+                
+                // Bouton suivant
+                html += `
+                    <li class="page-item ${currentCustomersPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeCustomersPage(${currentCustomersPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changeCustomersPage(page) {
+            const totalPages = Math.ceil(filteredCustomers.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentCustomersPage = page;
+                renderCustomersTable();
+            }
+        }
+
+        // ================================================
+        // GESTION DES LIGNES DE PRODUITS (POS)
+        // ================================================
+        function addProductLine() {
+            productLineCount++;
+            const container = document.getElementById('productLines');
+            const lineHtml = `
+                <div class="product-line" id="productLine_${productLineCount}">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <label class="form-label">Produit</label>
+                            <select class="form-select product-select" onchange="updateVariants(${productLineCount})" id="product_${productLineCount}">
+                                <option value="">Sélectionner...</option>
+                                ${productsCatalog.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Variante</label>
+                            <select class="form-select" id="variant_${productLineCount}">
+                                <option value="">Choisir</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Qté</label>
+                            <input type="number" class="form-control qty" id="qty_${productLineCount}" value="1" min="1" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Prix unitaire</label>
+                            <input type="number" class="form-control unit-price" id="unitPrice_${productLineCount}" value="0" step="0.01" min="0" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Remise</label>
+                            <input type="number" class="form-control line-discount" id="discount_${productLineCount}" value="0" step="0.01" min="0" onchange="calculateLineTotal(${productLineCount})">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Total</label>
+                            <span class="form-control-plaintext line-total" id="total_${productLineCount}">0</span>
+                        </div>
+                        <div class="col-md-1 text-end">
+                            <i class="feather-trash-2 remove-line" onclick="removeProductLine(${productLineCount})"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', lineHtml);
+        }
+
+        function updateVariants(lineId) {
+            const productSelect = document.getElementById(`product_${lineId}`);
+            const variantSelect = document.getElementById(`variant_${lineId}`);
+            const unitPriceInput = document.getElementById(`unitPrice_${lineId}`);
+            const productId = parseInt(productSelect.value);
+            
+            if (productId) {
+                const product = productsCatalog.find(p => p.id === productId);
+                variantSelect.innerHTML = '<option value="">Choisir</option>';
+                product.variants.forEach(v => {
+                    variantSelect.innerHTML += `<option value="${v}">${v}</option>`;
+                });
+                // Pré-remplir le prix unitaire avec le prix du catalogue
+                unitPriceInput.value = product.price;
+            } else {
+                variantSelect.innerHTML = '<option value="">Choisir</option>';
+                unitPriceInput.value = 0;
+            }
+        }
+
+        function calculateLineTotal(lineId) {
+            const qty = parseFloat(document.getElementById(`qty_${lineId}`).value) || 0;
+            const price = parseFloat(document.getElementById(`unitPrice_${lineId}`).value) || 0;
+            const discount = parseFloat(document.getElementById(`discount_${lineId}`).value) || 0;
+            
+            const total = (qty * price) - discount;
+            document.getElementById(`total_${lineId}`).textContent = total.toFixed(2);
+            
+            updateTotals();
+        }
+
+        function removeProductLine(lineId) {
+            document.getElementById(`productLine_${lineId}`).remove();
+            updateTotals();
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+            const lineTotals = document.querySelectorAll('.line-total');
+            lineTotals.forEach(el => {
+                subtotal += parseFloat(el.textContent) || 0;
+            });
+            
+            const discount = parseFloat(document.getElementById('globalDiscount').value) || 0;
+            const grandTotal = subtotal - discount;
+            
+            document.getElementById('subtotal').textContent = `${subtotal.toFixed(2)} USD`;
+            document.getElementById('discountDisplay').textContent = `${discount.toFixed(2)} USD`;
+            document.getElementById('grandTotal').textContent = `${grandTotal.toFixed(2)} USD`;
+        }
+
+        function toggleCreditFields() {
+            const method = document.getElementById('paymentMethod').value;
+            const creditLimitField = document.getElementById('creditLimitField');
+            const cashFields = document.getElementById('cashFields');
+            
+            if (method === 'credit') {
+                creditLimitField.style.display = 'block';
+                cashFields.style.display = 'none';
+                
+                // Afficher la limite de crédit du client sélectionné
+                const customerSelect = document.getElementById('saleCustomer');
+                const selectedCustomerId = parseInt(customerSelect.value);
+                if (selectedCustomerId > 0) {
+                    const customer = customersData.find(c => c.id === selectedCustomerId);
+                    if (customer) {
+                        const remainingCredit = customer.credit_limit - customer.current_credit;
+                        document.getElementById('creditLimitDisplay').value = 
+                            `Limite: ${customer.credit_limit} $, Restant: ${remainingCredit} $`;
+                    }
+                } else {
+                    document.getElementById('creditLimitDisplay').value = 'Sélectionnez un client';
+                }
+            } else {
+                creditLimitField.style.display = 'none';
+                cashFields.style.display = 'block';
+            }
+        }
+
+        // ================================================
+        // FONCTIONS CRUD POUR LES VENTES
+        // ================================================
+
+        function loadCustomersInSelect() {
+            const select = document.getElementById('saleCustomer');
+            let options = '<option value="0">Client de passage</option>';
+            customersData.filter(c => c.status === 'actif').forEach(c => {
+                options += `<option value="${c.id}">${c.full_name}</option>`;
+            });
+            select.innerHTML = options;
+        }
+
+        function saveSale() {
+            // Récupérer les données du formulaire
+            const date = document.getElementById('saleDate').value;
+            const siteSelect = document.getElementById('saleSite');
+            const site = siteSelect.options[siteSelect.selectedIndex]?.text || '';
+            const siteId = siteSelect.value;
+            const customerSelect = document.getElementById('saleCustomer');
+            const customerId = parseInt(customerSelect.value);
+            const customer = customerId === 0 ? 'Client de passage' : 
+                customersData.find(c => c.id === customerId)?.full_name || 'Client de passage';
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const discount = parseFloat(document.getElementById('globalDiscount').value) || 0;
+            
+            // Vérifications de base
+            if (!date || !siteId) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            // Récupérer les produits
+            const products = [];
+            let subtotal = 0;
+            const lines = document.querySelectorAll('.product-line');
+            
+            if (lines.length === 0) {
+                alert('Veuillez ajouter au moins un produit');
+                return;
+            }
+            
+            for (const line of lines) {
+                const lineId = line.id.split('_')[1];
+                const productSelect = document.getElementById(`product_${lineId}`);
+                const productName = productSelect.options[productSelect.selectedIndex]?.text;
+                const variant = document.getElementById(`variant_${lineId}`).value;
+                const qty = parseFloat(document.getElementById(`qty_${lineId}`).value) || 0;
+                const price = parseFloat(document.getElementById(`unitPrice_${lineId}`).value) || 0;
+                const lineDiscount = parseFloat(document.getElementById(`discount_${lineId}`).value) || 0;
+                const total = (qty * price) - lineDiscount;
+                
+                if (!productName || productName === 'Sélectionner...' || !variant || variant === '' || qty <= 0 || price <= 0) {
+                    alert('Veuillez remplir correctement toutes les lignes de produits');
+                    return;
+                }
+                
+                products.push({
+                    name: productName,
+                    variant: variant,
+                    quantity: qty,
+                    unit_price: price,
+                    discount: lineDiscount,
+                    total: total
+                });
+                
+                subtotal += total;
+            }
+            
+            const grandTotal = subtotal - discount;
+            
+            // Gestion du crédit
+            let paid = grandTotal;
+            let paymentStatus = 'paye';
+            let paymentStatusLabel = 'Payé';
+            
+            if (paymentMethod === 'credit') {
+                if (customerId === 0) {
+                    alert('Veuillez sélectionner un client pour une vente à crédit');
+                    return;
+                }
+                
+                const customerData = customersData.find(c => c.id === customerId);
+                const remainingCredit = customerData.credit_limit - customerData.current_credit;
+                
+                if (grandTotal > remainingCredit) {
+                    alert(`Le montant de la vente (${grandTotal} $) dépasse la limite de crédit restante (${remainingCredit} $)`);
+                    return;
+                }
+                
+                paid = 0;
+                paymentStatus = 'credit';
+                paymentStatusLabel = 'À crédit';
+                
+                // Mettre à jour le crédit du client
+                const customerIndex = customersData.findIndex(c => c.id === customerId);
+                customersData[customerIndex].current_credit += grandTotal;
+                customersData[customerIndex].total_purchases += grandTotal;
+            }
+            
+            // Créer la nouvelle vente
+            const newSale = {
+                id: salesData.length + 1,
+                reference: `VEN-${(salesData.length + 1).toString().padStart(3, '0')}`,
+                date: date,
+                customer_id: customerId,
+                customer: customer,
+                site: site,
+                site_id: parseInt(siteId),
+                subtotal: subtotal,
+                discount: discount,
+                total: grandTotal,
+                paid: paid,
+                payment_status: paymentStatus,
+                payment_status_label: paymentStatusLabel,
+                payment_method: paymentMethod,
+                created_by: 'Admin',
+                created_at: new Date().toLocaleDateString('fr-FR'),
+                products: products
+            };
+            
+            // Ajouter aux données
+            salesData.push(newSale);
+            
+            // Mettre à jour l'affichage
+            filterSales(currentFilter);
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addSaleModal'));
+            modal.hide();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('addSaleForm').reset();
+            document.getElementById('productLines').innerHTML = '';
+            productLineCount = 0;
+            addProductLine(); // Ajouter une ligne par défaut
+            
+            alert('Vente enregistrée avec succès !');
+            
+            // Mettre à jour les statistiques des clients si on est dans l'onglet clients
+            if (activeTab === 'customers') {
+                updateCustomerStats();
+                renderCustomersTable();
+            }
+        }
+
+        function viewSale(id) {
+            currentSaleId = id;
+            const sale = salesData.find(s => s.id === id);
+            
+            if (sale) {
+                document.getElementById('viewReference').textContent = sale.reference;
+                document.getElementById('viewDate').textContent = new Date(sale.date).toLocaleDateString('fr-FR');
+                document.getElementById('viewCustomer').textContent = sale.customer;
+                document.getElementById('viewSite').textContent = sale.site;
+                document.getElementById('viewCreatedBy').textContent = sale.created_by;
+                
+                const statusSpan = document.getElementById('viewPaymentStatus');
+                let statusClass = '';
+                if (sale.payment_status === 'paye') {
+                    statusClass = 'badge-paye';
+                } else if (sale.payment_status === 'credit') {
+                    statusClass = sale.paid === 0 ? 'badge-impaye' : 'badge-partiel';
+                }
+                statusSpan.innerHTML = `<span class="${statusClass}">${sale.payment_status_label}</span>`;
+                
+                document.getElementById('viewPaymentMethod').textContent = 
+                    sale.payment_method === 'credit' ? 'Crédit' : 
+                    (sale.payment_method === 'cash' ? 'Cash' : 
+                    (sale.payment_method === 'mobile' ? 'Mobile Money' : 'Virement'));
+                
+                // Afficher les produits
+                let productsHtml = '';
+                sale.products.forEach(p => {
+                    productsHtml += `
+                        <tr>
+                            <td>${p.name} - ${p.variant}</td>
+                            <td>${p.quantity}</td>
+                            <td>${p.unit_price.toFixed(2)} USD</td>
+                            <td>${p.discount.toFixed(2)} USD</td>
+                            <td>${p.total.toFixed(2)} USD</td>
+                        </tr>
+                    `;
+                });
+                document.getElementById('viewProducts').innerHTML = productsHtml;
+                
+                // Afficher les totaux
+                document.getElementById('viewSubtotal').textContent = `${sale.subtotal.toFixed(2)} USD`;
+                document.getElementById('viewDiscount').textContent = `${sale.discount.toFixed(2)} USD`;
+                document.getElementById('viewTotal').textContent = `${sale.total.toFixed(2)} USD`;
+                document.getElementById('viewPaid').textContent = `${sale.paid.toFixed(2)} USD`;
+                
+                const remaining = sale.total - sale.paid;
+                document.getElementById('viewRemaining').textContent = `${remaining.toFixed(2)} USD`;
+                
+                // Afficher ou cacher le bouton de paiement de crédit
+                const paymentBtn = document.getElementById('recordCreditPaymentBtn');
+                if (sale.payment_status === 'credit' && sale.paid < sale.total) {
+                    paymentBtn.style.display = 'block';
+                } else {
+                    paymentBtn.style.display = 'none';
+                }
+                
+                const modal = new bootstrap.Modal(document.getElementById('viewSaleModal'));
+                modal.show();
+            }
+        }
+
+        function quickCreditPayment(id) {
+            currentSaleId = id;
+            const sale = salesData.find(s => s.id === id);
+            
+            if (sale) {
+                document.getElementById('paymentSaleId').value = id;
+                document.getElementById('paymentAmount').value = (sale.total - sale.paid).toFixed(2);
+                
+                const modal = new bootstrap.Modal(document.getElementById('creditPaymentModal'));
+                modal.show();
+                
+                // Fermer la vue si ouverte
+                const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSaleModal'));
+                if (viewModal) {
+                    viewModal.hide();
+                }
+            }
+        }
+
+        function recordCreditPaymentFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSaleModal'));
+            viewModal.hide();
+            setTimeout(() => quickCreditPayment(currentSaleId), 500);
+        }
+
+        function saveCreditPayment() {
+            const id = parseInt(document.getElementById('paymentSaleId').value);
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            
+            if (!amount || amount <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+            
+            const saleIndex = salesData.findIndex(s => s.id === id);
+            if (saleIndex !== -1) {
+                const sale = salesData[saleIndex];
+                const newPaid = sale.paid + amount;
+                
+                if (newPaid > sale.total + 0.01) { // Tolérance pour les erreurs d'arrondi
+                    alert('Le montant payé ne peut pas dépasser le total de la vente');
+                    return;
+                }
+                
+                // Mettre à jour le crédit du client
+                if (sale.customer_id > 0) {
+                    const customerIndex = customersData.findIndex(c => c.id === sale.customer_id);
+                    if (customerIndex !== -1) {
+                        customersData[customerIndex].current_credit -= amount;
+                    }
+                }
+                
+                sale.paid = newPaid;
+                
+                if (Math.abs(newPaid - sale.total) < 0.01) {
+                    sale.payment_status = 'paye';
+                    sale.payment_status_label = 'Payé';
+                } else {
+                    sale.payment_status = 'credit';
+                    sale.payment_status_label = 'À crédit (Partiel)';
+                }
+                
+                sale.payment_method = document.getElementById('paymentMethodNew').value;
+                
+                // Mettre à jour l'affichage
+                filterSales(currentFilter);
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('creditPaymentModal'));
+                modal.hide();
+                
+                alert('Paiement enregistré avec succès !');
+                
+                // Mettre à jour les statistiques des clients si on est dans l'onglet clients
+                if (activeTab === 'customers') {
+                    updateCustomerStats();
+                    renderCustomersTable();
+                }
+            }
+        }
+
+        function editSale(id) {
+            alert('Fonction de modification à implémenter');
+        }
+
+        function editSaleFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSaleModal'));
+            viewModal.hide();
+            setTimeout(() => editSale(currentSaleId), 500);
+        }
+
+        // ================================================
+        // FONCTIONS CRUD POUR LES CLIENTS
+        // ================================================
+
+        function saveCustomer() {
+            const lastName = document.getElementById('customerLastName').value;
+            
+            if (!lastName) {
+                alert('Veuillez entrer le nom du client');
+                return;
+            }
+            
+            const firstName = document.getElementById('customerFirstName').value;
+            const fullName = firstName ? `${firstName} ${lastName}` : lastName;
+            
+            const newCustomer = {
+                id: customersData.length + 1,
+                first_name: firstName,
+                last_name: lastName,
+                full_name: fullName,
+                phone: document.getElementById('customerPhone').value,
+                email: document.getElementById('customerEmail').value,
+                address: document.getElementById('customerAddress').value,
+                city: document.getElementById('customerCity').value,
+                district: document.getElementById('customerDistrict').value,
+                credit_limit: parseFloat(document.getElementById('customerCreditLimit').value) || 0,
+                current_credit: 0,
+                total_purchases: 0,
+                status: document.getElementById('customerActive').checked ? 'actif' : 'inactif',
+                created_at: new Date().toLocaleDateString('fr-FR')
+            };
+            
+            customersData.push(newCustomer);
+            
+            filterCustomers(currentCustomersFilter);
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCustomerModal'));
+            modal.hide();
+            
+            document.getElementById('addCustomerForm').reset();
+            
+            // Mettre à jour la liste des clients dans le POS
+            loadCustomersInSelect();
+            
+            alert('Client ajouté avec succès !');
+        }
+
+        function viewCustomer(id) {
+            currentCustomerId = id;
+            const customer = customersData.find(c => c.id === id);
+            
+            if (customer) {
+                document.getElementById('viewCustomerName').textContent = customer.full_name;
+                document.getElementById('viewCustomerPhone').textContent = customer.phone || '-';
+                document.getElementById('viewCustomerEmail').textContent = customer.email || '-';
+                document.getElementById('viewCustomerAddress').textContent = customer.address || '-';
+                document.getElementById('viewCustomerCity').textContent = customer.city || '-';
+                
+                document.getElementById('viewCreditLimit').textContent = customer.credit_limit.toFixed(2) + ' $';
+                document.getElementById('viewCurrentCredit').textContent = customer.current_credit.toFixed(2) + ' $';
+                document.getElementById('viewTotalPurchases').textContent = customer.total_purchases.toFixed(2) + ' $';
+                
+                const statusSpan = document.getElementById('viewCustomerStatus');
+                statusSpan.innerHTML = customer.status === 'actif' ? 
+                    '<span class="badge-actif">Actif</span>' : 
+                    '<span class="badge-inactif">Inactif</span>';
+                
+                // Afficher les dernières ventes
+                const customerSales = salesData.filter(s => s.customer_id === customer.id).slice(0, 5);
+                let salesHtml = '';
+                if (customerSales.length === 0) {
+                    salesHtml = '<tr><td colspan="4" class="text-center">Aucune vente trouvée</td></tr>';
+                } else {
+                    customerSales.forEach(s => {
+                        let statusClass = '';
+                        if (s.payment_status === 'paye') {
+                            statusClass = 'badge-paye';
+                        } else if (s.payment_status === 'credit') {
+                            statusClass = s.paid === 0 ? 'badge-impaye' : 'badge-partiel';
+                        }
+                        
+                        salesHtml += `
+                            <tr>
+                                <td><a href="javascript:void(0);" onclick="viewSale(${s.id})">${s.reference}</a></td>
+                                <td>${new Date(s.date).toLocaleDateString('fr-FR')}</td>
+                                <td>${s.total.toFixed(2)} USD</td>
+                                <td><span class="${statusClass}">${s.payment_status_label}</span></td>
+                            </tr>
+                        `;
+                    });
+                }
+                document.getElementById('viewCustomerSales').innerHTML = salesHtml;
+                
+                const modal = new bootstrap.Modal(document.getElementById('viewCustomerModal'));
+                modal.show();
+            }
+        }
+
+        function editCustomer(id) {
+            const customer = customersData.find(c => c.id === id);
+            
+            if (customer) {
+                document.getElementById('editCustomerId').value = customer.id;
+                document.getElementById('editCustomerLastName').value = customer.last_name;
+                document.getElementById('editCustomerFirstName').value = customer.first_name || '';
+                document.getElementById('editCustomerPhone').value = customer.phone || '';
+                document.getElementById('editCustomerEmail').value = customer.email || '';
+                document.getElementById('editCustomerAddress').value = customer.address || '';
+                document.getElementById('editCustomerCity').value = customer.city || '';
+                document.getElementById('editCustomerDistrict').value = customer.district || '';
+                document.getElementById('editCustomerCreditLimit').value = customer.credit_limit;
+                document.getElementById('editCustomerActive').checked = customer.status === 'actif';
+                
+                const modal = new bootstrap.Modal(document.getElementById('editCustomerModal'));
+                modal.show();
+                
+                // Fermer la vue si ouverte
+                const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewCustomerModal'));
+                if (viewModal) {
+                    viewModal.hide();
+                }
+            }
+        }
+
+        function updateCustomer() {
+            const id = parseInt(document.getElementById('editCustomerId').value);
+            const index = customersData.findIndex(c => c.id === id);
+            
+            if (index !== -1) {
+                const lastName = document.getElementById('editCustomerLastName').value;
+                const firstName = document.getElementById('editCustomerFirstName').value;
+                const fullName = firstName ? `${firstName} ${lastName}` : lastName;
+                
+                customersData[index] = {
+                    ...customersData[index],
+                    last_name: lastName,
+                    first_name: firstName,
+                    full_name: fullName,
+                    phone: document.getElementById('editCustomerPhone').value,
+                    email: document.getElementById('editCustomerEmail').value,
+                    address: document.getElementById('editCustomerAddress').value,
+                    city: document.getElementById('editCustomerCity').value,
+                    district: document.getElementById('editCustomerDistrict').value,
+                    credit_limit: parseFloat(document.getElementById('editCustomerCreditLimit').value) || 0,
+                    status: document.getElementById('editCustomerActive').checked ? 'actif' : 'inactif'
+                };
+                
+                filterCustomers(currentCustomersFilter);
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editCustomerModal'));
+                modal.hide();
+                
+                // Mettre à jour la liste des clients dans le POS
+                loadCustomersInSelect();
+                
+                alert('Client modifié avec succès !');
+            }
+        }
+
+        function editCustomerFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewCustomerModal'));
+            viewModal.hide();
+            setTimeout(() => editCustomer(currentCustomerId), 500);
+        }
+
+        function newSaleFromCustomer(customerId) {
+            if (customerId) {
+                currentCustomerId = customerId;
+            }
+            
+            // Aller dans l'onglet ventes et ouvrir le modal d'ajout
+            showSalesTab();
+            
+            // Sélectionner le client dans le formulaire
+            setTimeout(() => {
+                const customerSelect = document.getElementById('saleCustomer');
+                customerSelect.value = currentCustomerId;
+                toggleCreditFields(); // Mettre à jour l'affichage de la limite de crédit
+            }, 500);
+            
+            // Ouvrir le modal
+            setTimeout(() => {
+                const modal = new bootstrap.Modal(document.getElementById('addSaleModal'));
+                modal.show();
+            }, 600);
+            
+            // Fermer la vue client si ouverte
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewCustomerModal'));
+            if (viewModal) {
+                viewModal.hide();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS D'EXPORT / IMPORT
+        // ================================================
+
+        function exportSales() {
+            alert('Export des ventes en cours... (Simulation)');
+        }
+
+        function printSales() {
+            alert('Impression de la liste des ventes... (Simulation)');
+        }
+
+        function exportCustomers() {
+            alert('Export des clients en cours... (Simulation)');
+        }
+
+        function printCustomers() {
+            alert('Impression de la liste des clients... (Simulation)');
+        }
+
+        // ================================================
+        // INITIALISATION AU CHARGEMENT DE LA PAGE
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la navigation
+            document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            
+            // Charger l'onglet ventes par défaut
+            showSalesTab();
+            
+            // Charger les clients dans le select du POS
+            loadCustomersInSelect();
+            
+            // Ajouter une première ligne de produit par défaut dans le modal d'ajout
+            setTimeout(() => {
+                addProductLine();
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute-Shop - La solution de gestion intégrée tout-en-un pour vos stocks, ventes, finances et personnel." />
+    <meta name="author" content="Haute-Shop" />
+    <title>Haute-Shop || Application de Gestion Intégrée</title>
+    <!--! BEGIN: Favicon (simple)-->
+    <link rel="shortcut icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS (FontAwesome pour les icônes)-->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Google Fonts (Inter)-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!--! END: Google Fonts-->
+    <style>
+        /* Style de base inspiré du template Duralux */
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f9fafc;
+            color: #1a1d29;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            color: #1a1d29;
+        }
+        a {
+            text-decoration: none;
+            color: #3454d1;
+            transition: all 0.2s ease;
+        }
+        a:hover {
+            color: #1e3a8a;
+        }
+        .text-primary-custom {
+            color: #3454d1 !important;
+        }
+        .bg-primary-custom {
+            background-color: #3454d1 !important;
+        }
+        .btn-primary-custom {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-primary-custom:hover {
+            background-color: #1e3a8a;
+            border-color: #1e3a8a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(52, 84, 209, 0.4);
+        }
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 1px solid #d0d5dd;
+            color: #344054;
+            font-weight: 500;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-outline-custom:hover {
+            background-color: #f2f4f7;
+            border-color: #98a2b3;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        .bg-soft-light {
+            background-color: #f2f4f7;
+        }
+        .badge-soft-primary {
+            background-color: rgba(52, 84, 209, 0.1);
+            color: #3454d1;
+            font-weight: 500;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .card-feature {
+            border: 1px solid #eaecf0;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            background-color: white;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .card-feature:hover {
+            border-color: #b2ccff;
+            box-shadow: 0 20px 35px -10px rgba(52, 84, 209, 0.15);
+            transform: scale(1.02);
+        }
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            background-color: rgba(52, 84, 209, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3454d1;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .navbar {
+            padding: 20px 0;
+            background-color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        .logo-black {
+            color: #1a1d29;
+        }
+        .logo-blue {
+            color: #3454d1;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #344054;
+            margin: 0 12px;
+        }
+        .nav-link:hover {
+            color: #3454d1;
+        }
+        .hero-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title span {
+            color: #3454d1;
+            background: linear-gradient(145deg, #3454d1, #1e3a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #5d6679;
+            margin-bottom: 2rem;
+        }
+        .dashboard-preview {
+            border-radius: 24px;
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.2);
+            border: 1px solid #eaecf0;
+            max-width: 100%;
+            height: auto;
+        }
+        .testimonial-card {
+            background-color: white;
+            border: 1px solid #eaecf0;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -10px rgba(0,0,0,0.05);
+        }
+        .footer {
+            background-color: #1a1d29;
+            color: #d0d5dd;
+            padding: 60px 0 30px;
+        }
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        .footer a {
+            color: #d0d5dd;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        .footer-logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Bar avec logo texte noir et bleu !-->
+    <!--! ================================================================ !-->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="logo-black">Haute</span><span class="logo-blue">-Shop</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#avantages">Avantages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tarifs">Tarifs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-outline-custom">Connexion</a>
+                    <a href="#" class="btn btn-primary-custom">Essai gratuit</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End] Navigation Bar !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Hero Section !-->
+    <!--! ================================================================ !-->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge-soft-primary mb-4 d-inline-block">✨ La gestion simplifiée</span>
+                    <h1 class="hero-title">Pilotez toute votre activité avec <span>Haute-Shop</span></h1>
+                    <p class="hero-subtitle">L'unique application tout-en-un pour gérer vos stocks, finances, personnel et clients. Fini les carnets et Excel, place à la clarté et à la décision rapide.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#" class="btn btn-primary-custom">Démarrer maintenant <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                        <a href="#" class="btn btn-outline-custom">Voir une démo</a>
+                    </div>
+                    <div class="d-flex gap-4 mt-5">
+                        <div>
+                            <h3 class="fw-bold mb-0">+500</h3>
+                            <p class="text-muted">Entreprises clientes</p>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">4,8/5</h3>
+                            <p class="text-muted">Avis utilisateurs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-preview img-fluid landing-hero-img" style="background: linear-gradient(145deg, #3454d1 0%, #1e3a8a 100%); border-radius: 24px; padding: 1.5rem; box-shadow: 0 30px 60px -15px rgba(52, 84, 209, 0.35);">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none" style="width: 100%; height: auto;">
+                            <rect x="20" y="20" width="260" height="160" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                            <path d="M40 140 L80 100 L140 120 L200 70 L260 90" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+                            <circle cx="40" cy="140" r="4" fill="white"/><circle cx="80" cy="100" r="4" fill="white"/><circle cx="140" cy="120" r="4" fill="white"/><circle cx="200" cy="70" r="4" fill="white"/><circle cx="260" cy="90" r="4" fill="white"/>
+                            <rect x="300" y="20" width="130" height="75" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <rect x="310" y="35" width="50" height="8" rx="4" fill="rgba(255,255,255,0.5)"/><rect x="310" y="50" width="90" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                            <rect x="440" y="20" width="140" height="75" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <rect x="450" y="35" width="55" height="8" rx="4" fill="rgba(255,255,255,0.5)"/><rect x="450" y="50" width="110" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                            <rect x="300" y="110" width="280" height="70" rx="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <circle cx="330" cy="145" r="18" fill="rgba(255,255,255,0.2)"/><rect x="360" y="132" width="100" height="10" rx="5" fill="rgba(255,255,255,0.4)"/><rect x="360" y="148" width="180" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+                            <text x="305" y="195" fill="rgba(255,255,255,0.7)" font-family="Inter, sans-serif" font-size="11" font-weight="600">Tableau de bord</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--! ================================================================ !-->
+    <!--! [End] Hero Section !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Features Section (Fonctionnalités clés) !-->
+    <!--! ================================================================ !-->
+    <section class="section-padding" id="fonctionnalites">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge-soft-primary">Plateforme complète</span>
+                <h2 class="display-6 fw-bold mt-3">Tous les outils pour votre réussite</h2>
+                <p class="text-muted col-lg-8 mx-auto">Du point de vente à la gestion des crédits, en passant par les rapports financiers, Haute-Shop centralise toutes vos données.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-boxes-packing"></i></div>
+                        <h5>Stocks & Produits</h5>
+                        <p class="text-muted">Suivi en temps réel par site, gestion des variantes, alertes de stock minimum et historique des mouvements complet.</p>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-cash-register"></i></div>
+                        <h5>Ventes & Point de vente</h5>
+                        <p class="text-muted">Interface de caisse intuitive, gestion des paiements multiples (cash, mobile money, crédit) et historique détaillé.</p>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-truck"></i></div>
+                        <h5>Achats & Fournisseurs</h5>
+                        <p class="text-muted">Enregistrez vos achats, suivez les dettes fournisseurs et gérez vos approvisionnements en quelques clics.</p>
+                    </div>
+                </div>
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-coins"></i></div>
+                        <h5>Finances & Trésorerie</h5>
+                        <p class="text-muted">Caisses multi-devises, gestion des dépenses, opérations de change et inventaires financiers pour un contrôle total.</p>
+                    </div>
+                </div>
+                <!-- Feature 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-people-group"></i></div>
+                        <h5>Personnel & Rôles</h5>
+                        <p class="text-muted">Créez des comptes avec des droits d'accès personnalisés (admin, gestionnaire, caissier) et tracez toutes les actions.</p>
+                    </div>
+                </div>
+                <!-- Feature 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-feature">
+                        <div class="icon-circle"><i class="fa-solid fa-chart-line"></i></div>
+                        <h5>Rapports & Analyses</h5>
+                        <p class="text-muted">Tableaux de bord personnalisables et rapports détaillés (ventes, stocks, crédits) pour une vision claire de votre activité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--! ================================================================ !-->
+    <!--! [End] Features Section !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Multi-Site Management Section !-->
+    <!--! ================================================================ !-->
+    <section class="section-padding bg-soft-light" id="avantages">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-lg-2">
+                    <span class="badge-soft-primary">Multi-sites</span>
+                    <h2 class="display-6 fw-bold mt-3">Gérez tous vos points de vente depuis un seul endroit</h2>
+                    <p class="text-muted">Magasins, dépôts, bars ou boutiques : visualisez les performances et les stocks de chaque site individuellement ou de manière consolidée. Prenez les meilleures décisions pour chaque emplacement.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-2"><i class="fa-solid fa-circle-check text-primary-custom me-2"></i> Tableau de bord filtré par site</li>
+                        <li class="mb-2"><i class="fa-solid fa-circle-check text-primary-custom me-2"></i> Transferts de stock simplifiés</li>
+                        <li class="mb-2"><i class="fa-solid fa-circle-check text-primary-custom me-2"></i> Rapports comparatifs</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="dashboard-preview img-fluid" style="background: linear-gradient(145deg, #e8ecf8 0%, #d4dcf5 100%); border-radius: 24px; padding: 2rem; box-shadow: 0 20px 40px -15px rgba(52, 84, 209, 0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none" style="width: 100%; height: auto;">
+                            <rect x="40" y="80" width="120" height="160" rx="12" fill="white" stroke="#3454d1" stroke-width="2" opacity="0.95"/>
+                            <rect x="55" y="95" width="90" height="12" rx="4" fill="#3454d1" fill-opacity="0.2"/><rect x="55" y="115" width="70" height="8" rx="3" fill="#3454d1" fill-opacity="0.15"/>
+                            <path d="M100 140 L100 220 M70 180 L130 180" stroke="#3454d1" stroke-width="1.5" stroke-opacity="0.4"/>
+                            <rect x="190" y="60" width="120" height="180" rx="12" fill="white" stroke="#3454d1" stroke-width="2" opacity="0.95"/>
+                            <rect x="205" y="75" width="90" height="12" rx="4" fill="#3454d1" fill-opacity="0.25"/><rect x="205" y="95" width="70" height="8" rx="3" fill="#3454d1" fill-opacity="0.15"/>
+                            <path d="M250 120 L250 220 M220 170 L280 170" stroke="#3454d1" stroke-width="1.5" stroke-opacity="0.4"/>
+                            <rect x="340" y="100" width="120" height="140" rx="12" fill="white" stroke="#3454d1" stroke-width="2" opacity="0.95"/>
+                            <rect x="355" y="115" width="90" height="12" rx="4" fill="#3454d1" fill-opacity="0.2"/><rect x="355" y="135" width="70" height="8" rx="3" fill="#3454d1" fill-opacity="0.15"/>
+                            <path d="M400 155 L400 220 M370 190 L430 190" stroke="#3454d1" stroke-width="1.5" stroke-opacity="0.4"/>
+                            <path d="M160 160 L190 130 M310 150 L340 120 M430 180 L460 150" stroke="#3454d1" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+                            <text x="250" y="280" fill="#3454d1" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Multi-sites • Données centralisées</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--! ================================================================ !-->
+    <!--! [End] Multi-Site Management Section !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Testimonial Section !-->
+    <!--! ================================================================ !-->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge-soft-primary">Ils nous font confiance</span>
+                <h2 class="display-6 fw-bold mt-3">Plus qu'un logiciel, un partenaire de croissance</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-star text-warning mb-3"></i>
+                        <p class="fs-6 fst-italic">"Haute-Shop a révolutionné notre façon de travailler. Nous avons une visibilité en temps réel sur nos stocks et nos ventes dans nos trois magasins. L'interface est simple et efficace."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="landing-avatar rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold" style="width: 50px; height: 50px; background: linear-gradient(135deg, #3454d1, #1e3a8a); font-size: 1rem;">JD</div>
+                            <div>
+                                <h6 class="mb-0">Jean Kabeya</h6>
+                                <p class="text-muted small">Gérant, Distribution M&J</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-star text-warning mb-3"></i>
+                        <p class="fs-6 fst-italic">"Le module de suivi des crédits clients et fournisseurs est exactement ce dont nous avions besoin. Finies les pertes de papiers !"</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="landing-avatar rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold" style="width: 50px; height: 50px; background: linear-gradient(135deg, #3454d1, #1e3a8a); font-size: 1rem;">MT</div>
+                            <div>
+                                <h6 class="mb-0">Marie Tshibola</h6>
+                                <p class="text-muted small">Comptable, Supermarché du Centre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-star text-warning mb-3"></i>
+                        <p class="fs-6 fst-italic">"La gestion des caisses multi-devises et le contrôle par inventaire financier nous ont permis de réduire considérablement les erreurs. Un outil indispensable !"</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="landing-avatar rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold" style="width: 50px; height: 50px; background: linear-gradient(135deg, #3454d1, #1e3a8a); font-size: 1rem;">PM</div>
+                            <div>
+                                <h6 class="mb-0">Paul Mbuyi</h6>
+                                <p class="text-muted small">Directeur, Bar & Restaurant La Plage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--! ================================================================ !-->
+    <!--! [End] Testimonial Section !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Pricing / CTA Section !-->
+    <!--! ================================================================ !-->
+    <section class="section-padding bg-soft-light" id="tarifs">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="badge-soft-primary">Prêt à démarrer ?</span>
+                    <h2 class="display-6 fw-bold mt-3">Un outil pour toutes les tailles d'entreprise</h2>
+                    <p class="text-muted col-lg-10">Des commerces de proximité aux réseaux de plusieurs magasins, Haute-Shop s'adapte à vos besoins. Profitez d'un essai gratuit de 14 jours, sans engagement.</p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-primary-custom me-3">Commencer l'essai gratuit</a>
+                        <a href="#" class="btn btn-outline-custom">Contacter les ventes</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Simple card pricing inspiré du style Duralux -->
+                    <div class="card stretch stretch-full border-0 shadow">
+                        <div class="card-body p-4">
+                            <span class="badge-soft-primary mb-3">Offre de lancement</span>
+                            <h3 class="fw-bold">49 $ <span class="fs-6 text-muted fw-normal">/ mois</span></h3>
+                            <p class="text-muted">Pour une gestion complète de votre activité.</p>
+                            <hr>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fa-solid fa-check-circle text-primary-custom me-2"></i> Utilisateurs illimités</li>
+                                <li class="mb-2"><i class="fa-solid fa-check-circle text-primary-custom me-2"></i> Gestion multi-sites</li>
+                                <li class="mb-2"><i class="fa-solid fa-check-circle text-primary-custom me-2"></i> Support prioritaire</li>
+                                <li class="mb-2"><i class="fa-solid fa-check-circle text-primary-custom me-2"></i> Tous les modules inclus</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary-custom w-100 mt-3">Choisir cette offre</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--! ================================================================ !-->
+    <!--! [End] Pricing / CTA Section !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Footer avec logo texte !-->
+    <!--! ================================================================ !-->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <span style="color: white;">Haute</span><span style="color: #3454d1;">-Shop</span>
+                    </div>
+                    <p class="text-white-50">La solution tout-en-un pour piloter votre entreprise avec sérénité et efficacité.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1">
+                    <h5>Produit</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Fonctionnalités</a></li>
+                        <li class="mb-2"><a href="#">Tarifs</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Entreprise</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">À propos</a></li>
+                        <li class="mb-2"><a href="#">Blog</a></li>
+                        <li class="mb-2"><a href="#">Nous contacter</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fa-regular fa-envelope me-2"></i> contact@hauteshop.cd</li>
+                        <li class="mb-2"><i class="fa-regular fa-building me-2"></i> Kinshasa, RDC</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5">
+            <div class="row pt-4">
+                <div class="col text-center">
+                    <p class="small text-white-50 mb-0">Copyright © <script>document.write(new Date().getFullYear())</script> Haute-Shop. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--! ================================================================ !-->
+    <!--! [End] Footer !-->
+
+    <!--! ================================================================ !-->
+    <!--! Footer Scripts !-->
+    <!--! ================================================================ !-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

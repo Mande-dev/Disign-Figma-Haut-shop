@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Haute-Shop">
+    <title>Haute-Shop || Connexion</title>
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS (FontAwesome)-->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Google Fonts (Inter)-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!--! END: Google Fonts-->
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(145deg, #f9fafc 0%, #edf2f7 100%);
+        }
+        
+        .auth-split-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        /* Côté gauche avec l'image Undraw */
+        .auth-image-side {
+            flex: 1;
+            background: linear-gradient(135deg, #3454d1 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-image-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><text y=".9em" font-size="90">🏪</text></svg>') repeat;
+            opacity: 0.1;
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            from { background-position: 0 0; }
+            to { background-position: 100px 100px; }
+        }
+        
+        .image-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            color: white;
+            text-align: center;
+        }
+        
+        .image-content img {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+        }
+        
+        .image-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .image-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .feature-list {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .feature-item i {
+            color: #3454d1;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            margin-right: 1rem;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        .feature-text h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: white;
+        }
+        
+        .feature-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0;
+        }
+        
+        /* Côté droit avec le formulaire */
+        .auth-form-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-color: #f9fafc;
+        }
+        
+        .form-container {
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        /* Cartes de formulaire */
+        .auth-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3454d1, #1e3a8a);
+        }
+        
+        .auth-card-body {
+            padding: 2.5rem;
+        }
+        
+        .auth-logo {
+            margin-bottom: 2rem;
+        }
+        
+        .auth-logo span {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-black {
+            color: #1a1d29;
+        }
+        
+        .logo-blue {
+            color: #3454d1;
+        }
+        
+        .auth-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a1d29;
+        }
+        
+        .auth-subtitle {
+            color: #5d6679;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #344054;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            border: 1px solid #d0d5dd;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 4px rgba(52, 84, 209, 0.1);
+            outline: none;
+        }
+        
+        .input-group {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        
+        .input-group-text {
+            background-color: white;
+            border: 1px solid #d0d5dd;
+            border-left: none;
+            color: #5d6679;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+        }
+        
+        .btn-auth {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+            font-weight: 600;
+            padding: 0.875rem;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+            border: none;
+        }
+        
+        .btn-auth:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(52, 84, 209, 0.4);
+        }
+        
+        .btn-outline-auth {
+            background-color: transparent;
+            border: 1px solid #d0d5dd;
+            color: #344054;
+            font-weight: 500;
+            padding: 0.75rem;
+            border-radius: 12px;
+            width: 100%;
+            transition: all 0.2s ease;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-outline-auth:hover {
+            background-color: #f2f4f7;
+            border-color: #98a2b3;
+            color: #1a1d29;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #98a2b3;
+            font-size: 0.9rem;
+            margin: 1.5rem 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #eaecf0;
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #5d6679;
+            font-size: 0.9rem;
+        }
+        
+        .auth-footer a {
+            color: #3454d1;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: #5d6679;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .back-link:hover {
+            color: #3454d1;
+        }
+        
+        .back-link i {
+            margin-right: 0.5rem;
+        }
+        
+        .badge-soft-primary {
+            background-color: rgba(52, 84, 209, 0.1);
+            color: #3454d1;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+        
+        .password-checklist {
+            background-color: #f9fafc;
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid #eaecf0;
+        }
+        
+        .checklist-item {
+            font-size: 0.85rem;
+            color: #5d6679;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist-item i {
+            color: #2ecc71;
+            margin-right: 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            .auth-split-container {
+                flex-direction: column;
+            }
+            
+            .auth-image-side {
+                padding: 2rem;
+            }
+            
+            .image-content img {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-split-container">
+        <!-- Côté gauche avec l'image Undraw -->
+        <div class="auth-image-side">
+            <div class="image-content">
+                <!-- Illustration intégrée (s'affiche sans dépendance externe) -->
+                <div class="auth-illustration" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none" class="img-fluid" style="max-width: 320px; height: auto; margin-bottom: 2rem;">
+                        <rect x="40" y="40" width="320" height="200" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                        <path d="M60 200 L100 160 L160 180 L220 120 L280 140 L340 80" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+                        <circle cx="60" cy="200" r="6" fill="white"/>
+                        <circle cx="100" cy="160" r="6" fill="white"/>
+                        <circle cx="160" cy="180" r="6" fill="white"/>
+                        <circle cx="220" cy="120" r="6" fill="white"/>
+                        <circle cx="280" cy="140" r="6" fill="white"/>
+                        <circle cx="340" cy="80" r="6" fill="white"/>
+                        <rect x="60" y="220" width="80" height="12" rx="4" fill="rgba(255,255,255,0.4)"/>
+                        <rect x="160" y="220" width="60" height="12" rx="4" fill="rgba(255,255,255,0.25)"/>
+                        <rect x="240" y="220" width="100" height="12" rx="4" fill="rgba(255,255,255,0.25)"/>
+                    </svg>
+                </div>
+                <h2 class="image-title">Gérez votre entreprise en toute simplicité</h2>
+                <p class="image-description">Une solution complète pour piloter vos stocks, ventes et finances</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div class="feature-text">
+                            <h4>Analyses en temps réel</h4>
+                            <p>Suivez vos performances avec des tableaux de bord dynamiques</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-boxes"></i>
+                        <div class="feature-text">
+                            <h4>Gestion multi-sites</h4>
+                            <p>Centralisez tous vos points de vente en un seul endroit</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-shield"></i>
+                        <div class="feature-text">
+                            <h4>Sécurité renforcée</h4>
+                            <p>Vos données sont protégées et sauvegardées 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Côté droit avec le formulaire -->
+        <div class="auth-form-side">
+            <div class="form-container">
+                <!-- Login Card -->
+                <div class="auth-card" id="loginCard">
+                    <div class="auth-card-body">
+                        <div class="auth-logo">
+                            <span class="logo-black">Haute</span><span class="logo-blue">-Shop</span>
+                        </div>
+                        
+                        <h2 class="auth-title">Bienvenue !</h2>
+                        <p class="auth-subtitle">Connectez-vous pour accéder à votre espace de gestion</p>
+                        
+                        <!-- Formulaire sans validation JS : simple lien vers le dashboard -->
+                        <form action="#" method="post">
+                            <div class="mb-4">
+                                <label for="email" class="form-label">Adresse email</label>
+                                <input type="email" class="form-control" id="email" placeholder="exemple@hauteshop.cd">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="password" class="form-label">Mot de passe</label>
+                                    <a href="#" class="text-primary-custom" style="font-size: 0.85rem; color: #3454d1;" id="forgotPasswordLink">Mot de passe oublié ?</a>
+                                </div>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" placeholder="••••••••">
+                                    <span class="input-group-text" onclick="togglePassword()">
+                                        <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe" style="color: #5d6679;">
+                                        Se souvenir de moi
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Bouton transformé en simple lien vers le dashboard -->
+                            <a href="dashboard.html" class="btn-auth d-block text-center">Se connecter</a>
+                            
+                            <div class="divider">ou</div>
+                            
+                            <a href="#" class="btn-outline-auth">
+                                <i class="fa-brands fa-google me-2"></i>
+                                Continuer avec Google
+                            </a>
+                            
+                            <div class="auth-footer">
+                                Pas encore de compte ? 
+                                <a href="#">Créer un compte</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Forgot Password Card -->
+                <div class="auth-card" id="forgotCard" style="display: none;">
+                    <div class="auth-card-body">
+                        <a href="#" class="back-link" id="backToLogin">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Retour à la connexion
+                        </a>
+                        
+                        <div class="auth-logo">
+                            <span class="logo-black">Haute</span><span class="logo-blue">-Shop</span>
+                        </div>
+                        
+                        <span class="badge-soft-primary mb-3">Récupération</span>
+                        <h2 class="auth-title">Mot de passe oublié ?</h2>
+                        <p class="auth-subtitle">Entrez votre email pour recevoir un lien de réinitialisation</p>
+                        
+                        <form action="#" method="post">
+                            <div class="mb-4">
+                                <label for="resetEmail" class="form-label">Adresse email</label>
+                                <input type="email" class="form-control" id="resetEmail" placeholder="exemple@hauteshop.cd" required>
+                            </div>
+                            
+                            <button type="submit" class="btn-auth" id="sendResetLink">Envoyer le lien</button>
+                            
+                            <div class="divider">ou</div>
+                            
+                            <a href="#" class="btn-outline-auth" id="createAccountFromForgot">
+                                <i class="fa-regular fa-envelope me-2"></i>
+                                Contacter le support
+                            </a>
+                            
+                            <div class="auth-footer mt-4">
+                                <a href="#" id="resetPasswordLink">Vous avez déjà un code ?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reset Password Card -->
+                <div class="auth-card" id="resetCard" style="display: none;">
+                    <div class="auth-card-body">
+                        <a href="#" class="back-link" id="backToForgot">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Retour
+                        </a>
+                        
+                        <div class="auth-logo">
+                            <span class="logo-black">Haute</span><span class="logo-blue">-Shop</span>
+                        </div>
+                        
+                        <span class="badge-soft-primary mb-3">Nouveau mot de passe</span>
+                        <h2 class="auth-title">Réinitialiser</h2>
+                        <p class="auth-subtitle">Créez un nouveau mot de passe sécurisé</p>
+                        
+                        <form action="#" method="post">
+                            <div class="mb-4">
+                                <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="newPassword" placeholder="••••••••" required>
+                                    <span class="input-group-text" onclick="toggleNewPassword()">
+                                        <i class="fa-regular fa-eye" id="toggleNewPasswordIcon"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="password-checklist">
+                                <div class="checklist-item">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Au moins 8 caractères
+                                </div>
+                                <div class="checklist-item">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Une lettre majuscule
+                                </div>
+                                <div class="checklist-item">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Un chiffre ou caractère spécial
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                                    <span class="input-group-text" onclick="toggleConfirmPassword()">
+                                        <i class="fa-regular fa-eye" id="toggleConfirmPasswordIcon"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-auth">Enregistrer</button>
+                            
+                            <div class="auth-footer">
+                                <a href="#" id="backToLoginFromReset">Retour à la connexion</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Email Sent Confirmation -->
+                <div class="auth-card" id="sentCard" style="display: none;">
+                    <div class="auth-card-body text-center">
+                        <div class="auth-logo">
+                            <span class="logo-black">Haute</span><span class="logo-blue">-Shop</span>
+                        </div>
+                        
+                        <div class="my-4">
+                            <div style="width: 80px; height: 80px; background-color: rgba(52, 84, 209, 0.1); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa-regular fa-envelope" style="font-size: 2rem; color: #3454d1;"></i>
+                            </div>
+                        </div>
+                        
+                        <h2 class="auth-title">Vérifiez votre email</h2>
+                        <p class="auth-subtitle">Nous avons envoyé un lien de réinitialisation à <strong>exemple@email.com</strong></p>
+                        
+                        <div class="my-4 p-3" style="background-color: #f9fafc; border-radius: 12px; border: 1px solid #eaecf0;">
+                            <p style="color: #5d6679; font-size: 0.9rem; margin-bottom: 0;">
+                                <i class="fa-regular fa-clock me-2" style="color: #3454d1;"></i>
+                                Le lien expire dans 30 minutes
+                            </p>
+                        </div>
+                        
+                        <a href="#" class="btn-auth" id="backToLoginFromSent">Retour à la connexion</a>
+                        
+                        <div class="auth-footer mt-4">
+                            Vous n'avez pas reçu l'email ? 
+                            <a href="#" id="resendEmail">Renvoyer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation entre les différentes cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginCard = document.getElementById('loginCard');
+            const forgotCard = document.getElementById('forgotCard');
+            const resetCard = document.getElementById('resetCard');
+            const sentCard = document.getElementById('sentCard');
+            
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const backToLogin = document.getElementById('backToLogin');
+            const resetPasswordLink = document.getElementById('resetPasswordLink');
+            const backToForgot = document.getElementById('backToForgot');
+            const backToLoginFromReset = document.getElementById('backToLoginFromReset');
+            const sendResetLink = document.getElementById('sendResetLink');
+            const backToLoginFromSent = document.getElementById('backToLoginFromSent');
+            const resendEmail = document.getElementById('resendEmail');
+            const createAccountFromForgot = document.getElementById('createAccountFromForgot');
+            
+            function hideAllCards() {
+                loginCard.style.display = 'none';
+                forgotCard.style.display = 'none';
+                resetCard.style.display = 'none';
+                sentCard.style.display = 'none';
+            }
+            
+            function showCard(card) {
+                hideAllCards();
+                card.style.display = 'block';
+            }
+            
+            if (forgotPasswordLink) {
+                forgotPasswordLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(forgotCard);
+                });
+            }
+            
+            if (backToLogin) {
+                backToLogin.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(loginCard);
+                });
+            }
+            
+            if (resetPasswordLink) {
+                resetPasswordLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(resetCard);
+                });
+            }
+            
+            if (backToForgot) {
+                backToForgot.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(forgotCard);
+                });
+            }
+            
+            if (backToLoginFromReset) {
+                backToLoginFromReset.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(loginCard);
+                });
+            }
+            
+            if (sendResetLink) {
+                sendResetLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Simuler l'envoi d'email
+                    showCard(sentCard);
+                });
+            }
+            
+            if (backToLoginFromSent) {
+                backToLoginFromSent.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCard(loginCard);
+                });
+            }
+            
+            if (resendEmail) {
+                resendEmail.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Un nouvel email a été envoyé !');
+                });
+            }
+            
+            if (createAccountFromForgot) {
+                createAccountFromForgot.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Redirection vers la page d\'inscription...');
+                });
+            }
+        });
+        
+        // Fonctions pour afficher/masquer les mots de passe
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('togglePasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        function toggleNewPassword() {
+            const passwordInput = document.getElementById('newPassword');
+            const toggleIcon = document.getElementById('toggleNewPasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        function toggleConfirmPassword() {
+            const passwordInput = document.getElementById('confirmPassword');
+            const toggleIcon = document.getElementById('toggleConfirmPasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+
+</html>

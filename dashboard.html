@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Tableau de Bord" />
+    <meta name="author" content="Haute Shop" />
+    <title>Haute Shop || Tableau de Bord</title>
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS (Fonts, Icons, etc.)-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS (Votre thème)-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles personnalisés pour les badges et cards */
+        .badge-actif { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-inactif { background-color: #ffebee; color: #c62828; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-paye { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-impaye { background-color: #fff3e0; color: #ef6c00; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-partiel { background-color: #e3f2fd; color: #1565c0; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-rupture { background-color: #ffebee; color: #b71c1c; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-low-stock { background-color: #fff3e0; color: #e65100; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        
+        .alert-card { border-left: 4px solid #f59e0b; background-color: #fffbeb; padding: 1rem; border-radius: 8px; }
+        .alert-card-danger { border-left: 4px solid #ef4444; background-color: #fef2f2; padding: 1rem; border-radius: 8px; }
+        
+        .progress-bar-success { background: linear-gradient(90deg, #10b981, #34d399); }
+        .progress-bar-warning { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .progress-bar-danger { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+        .stat-card { transition: transform 0.2s; cursor: pointer; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        
+        /* Styles pour la navigation mini */
+        .nxl-navigation.mini-nav { width: 80px; }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card { display: none; }
+        .nxl-navigation.mini-nav .b-brand .logo-lg { display: none; }
+        .nxl-navigation.mini-nav .b-brand .logo-sm { display: block; }
+        .main-content.expanded { margin-left: 80px; }
+        
+        /* État actif pour la navigation */
+        .nxl-item.active .nxl-link { background-color: rgba(52, 84, 209, 0.1); color: #3454d1; }
+    </style>
+</head>
+<body>
+
+    <!--! ============================================ !-->
+    <!--! [Start] Navigation Manu (structure complète) !-->
+    <!--! ============================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption"><label>Navigation</label></li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item" id="nav-dashboard-global"><a class="nxl-link" href="dashboard.html?tab=global">Global</a></li>
+                            <li class="nxl-item" id="nav-dashboard-analytics"><a class="nxl-link" href="dashboard.html?tab=analytics">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span>
+                            <span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ============================================ !-->
+    <!--! [Start] Header (structure complète) !-->
+    <!--! ============================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Tableau de Bord</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Stock faible</span> - Primus (Stock: 2)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Crédit en retard</span> - Client ABC (250 $)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Nouvel achat</span> reçu chez Bralima
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! [End] Header !-->
+
+    <!--! ============================================ !-->
+    <!--! [Start] Main Content (DASHBOARD) !-->
+    <!--! ============================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [page-header] start (avec filtres) -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Tableau de bord</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <!-- Filtre par Site -->
+                            <select class="form-select form-select-sm w-auto" id="siteFilter" onchange="updateDashboard()">
+                                <option value="all">Tous les sites</option>
+                                <option value="Magasin Centre">Magasin Centre</option>
+                                <option value="Dépôt Nord">Dépôt Nord</option>
+                                <option value="Bar Plage">Bar Plage</option>
+                                <option value="Boutique Express">Boutique Express</option>
+                                <option value="Magasin Ouest">Magasin Ouest</option>
+                            </select>
+                            <!-- Filtre par Période -->
+                            <select class="form-select form-select-sm w-auto" id="periodFilter" onchange="updateDashboard()">
+                                <option value="today">Aujourd'hui</option>
+                                <option value="week" selected>Cette semaine</option>
+                                <option value="month">Ce mois</option>
+                                <option value="year">Cette année</option>
+                            </select>
+                            <button class="btn btn-sm btn-primary" onclick="refreshDashboard()">
+                                <i class="feather-refresh-cw me-2"></i>Actualiser
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [Main Content] start -->
+            <div class="main-content">
+                <!-- Ligne 1: Statistiques clés (KPI) -->
+                <div class="row">
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full stat-card" onclick="window.location.href='ventes.html'">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-2">
+                                    <div>
+                                        <span class="fs-12 fw-medium text-muted">Chiffre d'Affaires</span>
+                                        <h3 class="mb-0 fw-bold" id="kpiRevenue">0 $</h3>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-soft-success text-success me-2" id="kpiRevenueTrend">+8%</span>
+                                    <span class="fs-12 text-muted">vs. période préc.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full stat-card" onclick="window.location.href='ventes.html'">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-2">
+                                    <div>
+                                        <span class="fs-12 fw-medium text-muted">Ventes</span>
+                                        <h3 class="mb-0 fw-bold" id="kpiSalesCount">0</h3>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-soft-success text-success me-2" id="kpiSalesTrend">+3%</span>
+                                    <span class="fs-12 text-muted">Nb. de transactions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full stat-card" onclick="window.location.href='finances.html'">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-2">
+                                    <div>
+                                        <span class="fs-12 fw-medium text-muted">Trésorerie (USD)</span>
+                                        <h3 class="mb-0 fw-bold" id="kpiCashUSD">0 $</h3>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-soft-danger text-danger me-2" id="cashUsdTrend">-2%</span>
+                                    <span class="fs-12 text-muted">vs. hier</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full stat-card" onclick="window.location.href='ventes.html'">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-2">
+                                    <div>
+                                        <span class="fs-12 fw-medium text-muted">Crédits Clients</span>
+                                        <h3 class="mb-0 fw-bold" id="kpiClientCredit">0 $</h3>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-soft-danger text-danger me-2" id="clientCreditTrend">+5%</span>
+                                    <span class="fs-12 text-muted">dont <span id="overdueCredit">0</span> $ en retard</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ligne 2: Graphiques et Alertes -->
+                <div class="row">
+                    <!-- Graphique des Ventes -->
+                    <div class="col-xxl-8">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Évolution des Ventes</h5>
+                                <div class="card-header-action">
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                            <i class="feather-more-vertical"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="exportChartData()">
+                                                <i class="feather-download"></i>Exporter
+                                            </a>
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="window.location.href='ventes.html'">
+                                                <i class="feather-bar-chart-2"></i>Voir détails
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="salesChart" style="width:100%; max-height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Alertes et Notifications -->
+                    <div class="col-xxl-4">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Alertes & Suivi</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="vstack gap-3">
+                                    <div class="alert-card d-flex align-items-center gap-3" onclick="window.location.href='auth-404-minimal.html'">
+                                        <i class="feather-alert-triangle text-warning fs-5"></i>
+                                        <div class="flex-grow-1">
+                                            <span class="fw-semibold">Stock faible</span>
+                                            <br><span class="fs-12 text-muted" id="lowStockCount">5 produits sous seuil</span>
+                                        </div>
+                                    </div>
+                                    <div class="alert-card-danger d-flex align-items-center gap-3" onclick="window.location.href='ventes.html?filter=impaye'">
+                                        <i class="feather-clock text-danger fs-5"></i>
+                                        <div class="flex-grow-1">
+                                            <span class="fw-semibold">Crédits en retard</span>
+                                            <br><span class="fs-12 text-muted" id="overdueCount">3 clients (450 $)</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 border border-dashed rounded-2 d-flex align-items-center gap-3" onclick="window.location.href='achats.html?filter=impaye'">
+                                        <i class="feather-shopping-cart text-primary fs-5"></i>
+                                        <div class="flex-grow-1">
+                                            <span class="fw-semibold">Achats impayés</span>
+                                            <br><span class="fs-12 text-muted" id="pendingPaymentCount">2 achats (2,550 $)</span>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div><span class="fs-12 fw-semibold">Mouvements récents</span></div>
+                                    <div class="vstack gap-2 fs-12" id="recentActivitiesList">
+                                        <div class="d-flex justify-content-between">
+                                            <span><i class="feather-arrow-up-circle text-success me-1"></i> Vente #123</span>
+                                            <span class="text-muted">Il y a 5 min</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span><i class="feather-arrow-down-circle text-danger me-1"></i> Achat #456</span>
+                                            <span class="text-muted">Il y a 2h</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span><i class="feather-check-circle text-success me-1"></i> Paiement Client ABC</span>
+                                            <span class="text-muted">Il y a 1j</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ligne 3: Top produits, Stock et Crédits Récents -->
+                <div class="row">
+                    <!-- Top Produits Vendus -->
+                    <div class="col-xxl-4">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Top 5 Produits Vendus</h5>
+                                <div class="card-header-action">
+                                    <a href="products.html" class="btn btn-sm btn-light-brand">Voir tout</a>
+                                </div>
+                            </div>
+                            <div class="card-body custom-card-action p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr class="border-b">
+                                                <th>Produit</th>
+                                                <th>Quantité</th>
+                                                <th>CA (USD)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="topProductsTableBody">
+                                            <tr><td colspan="3" class="text-center p-3">Chargement...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Niveaux de Stocks (Alertes) -->
+                    <div class="col-xxl-4">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Niveaux de Stock (Alertes)</h5>
+                                <div class="card-header-action">
+                                    <a href="auth-404-minimal.html" class="btn btn-sm btn-light-brand">Gérer</a>
+                                </div>
+                            </div>
+                            <div class="card-body custom-card-action p-0" id="stockLevelsList">
+                                <div class="text-center p-3">Chargement...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Crédits Récents -->
+                    <div class="col-xxl-4">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Crédits Clients Récents</h5>
+                                <div class="card-header-action">
+                                    <a href="ventes.html" class="btn btn-sm btn-light-brand">Tous</a>
+                                </div>
+                            </div>
+                            <div class="card-body custom-card-action p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr class="border-b">
+                                                <th>Client</th>
+                                                <th>Montant</th>
+                                                <th>Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentCreditsTableBody">
+                                            <tr><td colspan="3" class="text-center p-3">Chargement...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [Main Content] end -->
+        </div>
+        <!-- [Footer] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+    </main>
+    <!--! [End] Main Content !-->
+
+    <!-- Scripts (Chart.js, vos données et logique) -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    
+    <script>
+        // ====================================================
+        // DONNÉES DE SIMULATION
+        // ====================================================
+        
+        // Données spécifiques au Dashboard
+        let dashboardData = {
+            // Chiffres clés (KPI)
+            kpi: {
+                revenue: 15420.50,
+                revenueTrend: 8,
+                salesCount: 187,
+                salesTrend: 3,
+                cashUSD: 8450.00,
+                cashUsdTrend: -2,
+                clientCredit: 4850.00,
+                clientCreditTrend: 5,
+                overdueCredit: 650.00
+            },
+            // Données pour le graphique des ventes
+            salesChartData: {
+                labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+                values: [1200, 1900, 1500, 2200, 2800, 2100, 1800]
+            },
+            // Alertes
+            alerts: {
+                lowStockCount: 5,
+                overdueCount: 3,
+                overdueAmount: 450,
+                pendingPaymentsCount: 2,
+                pendingPaymentsAmount: 2550
+            },
+            // Top produits
+            topProducts: [
+                { name: 'Primus 72cl', qty: 45, revenue: 5400.00 },
+                { name: 'Coca-Cola 50cl', qty: 38, revenue: 570.00 },
+                { name: 'Mützig 65cl', qty: 22, revenue: 2750.00 },
+                { name: 'Huile végétale 1L', qty: 15, revenue: 1500.00 },
+                { name: 'Riz 50kg', qty: 12, revenue: 540.00 }
+            ],
+            // Niveaux de stock
+            stockLevels: [
+                { name: 'Primus 72cl - Casier 24', stock: 2, min: 5, status: 'rupture' },
+                { name: 'Coca-Cola 50cl - Pack 12', stock: 8, min: 10, status: 'low' },
+                { name: 'Whisky Skhos', stock: 1, min: 2, status: 'low' },
+                { name: 'Turbo King 33cl', stock: 15, min: 5, status: 'good' },
+                { name: 'Farine de maïs 25kg', stock: 3, min: 5, status: 'low' }
+            ],
+            // Crédits récents
+            recentCredits: [
+                { client: 'Jean Kazadi', amount: 250.00, status: 'impaye', dueIn: 5 },
+                { client: 'Marie Lukusa', amount: 120.50, status: 'partiel', dueIn: -2 },
+                { client: 'Paul Mbuyi', amount: 480.00, status: 'impaye', dueIn: -5 },
+                { client: 'Sophie Kabeya', amount: 75.00, status: 'paye', dueIn: 0 }
+            ]
+        };
+
+        // Variables pour les filtres
+        let currentSiteFilter = 'all';
+        let currentPeriodFilter = 'week';
+        let salesChartInstance = null;
+
+        // ====================================================
+        // FONCTIONS DE NAVIGATION
+        // ====================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ====================================================
+        // FONCTIONS DE MISE À JOUR DU DASHBOARD
+        // ====================================================
+
+        // Fonction principale pour mettre à jour tout le dashboard
+        function updateDashboard() {
+            currentSiteFilter = document.getElementById('siteFilter').value;
+            currentPeriodFilter = document.getElementById('periodFilter').value;
+            
+            console.log(`Mise à jour du dashboard pour site: ${currentSiteFilter}, période: ${currentPeriodFilter}`);
+            
+            // Simuler un chargement de données depuis un serveur en fonction des filtres
+            // Dans un cas réel, vous feriez un appel AJAX ici.
+            
+            // Mettre à jour les KPI
+            document.getElementById('kpiRevenue').innerText = dashboardData.kpi.revenue.toFixed(2) + ' $';
+            document.getElementById('kpiRevenueTrend').innerHTML = (dashboardData.kpi.revenueTrend > 0 ? '+' : '') + dashboardData.kpi.revenueTrend + '%';
+            document.getElementById('kpiSalesCount').innerText = dashboardData.kpi.salesCount;
+            document.getElementById('kpiSalesTrend').innerHTML = (dashboardData.kpi.salesTrend > 0 ? '+' : '') + dashboardData.kpi.salesTrend + '%';
+            document.getElementById('kpiCashUSD').innerText = dashboardData.kpi.cashUSD.toFixed(2) + ' $';
+            document.getElementById('cashUsdTrend').innerHTML = (dashboardData.kpi.cashUsdTrend > 0 ? '+' : '') + dashboardData.kpi.cashUsdTrend + '%';
+            document.getElementById('kpiClientCredit').innerText = dashboardData.kpi.clientCredit.toFixed(2) + ' $';
+            document.getElementById('clientCreditTrend').innerHTML = (dashboardData.kpi.clientCreditTrend > 0 ? '+' : '') + dashboardData.kpi.clientCreditTrend + '%';
+            document.getElementById('overdueCredit').innerText = dashboardData.kpi.overdueCredit.toFixed(2);
+
+            // Mettre à jour les alertes
+            document.getElementById('lowStockCount').innerText = dashboardData.alerts.lowStockCount + ' produits sous seuil';
+            document.getElementById('overdueCount').innerText = dashboardData.alerts.overdueCount + ' clients (' + dashboardData.alerts.overdueAmount.toFixed(2) + ' $)';
+            document.getElementById('pendingPaymentCount').innerText = dashboardData.alerts.pendingPaymentsCount + ' achats (' + dashboardData.alerts.pendingPaymentsAmount.toFixed(2) + ' $)';
+
+            // Mettre à jour les tableaux et listes
+            renderTopProducts();
+            renderStockLevels();
+            renderRecentCredits();
+            
+            // Mettre à jour le graphique
+            updateSalesChart();
+        }
+
+        function renderTopProducts() {
+            let html = '';
+            dashboardData.topProducts.forEach(p => {
+                html += `<tr>
+                    <td>${p.name}</td>
+                    <td>${p.qty}</td>
+                    <td>${p.revenue.toFixed(2)} $</td>
+                </tr>`;
+            });
+            document.getElementById('topProductsTableBody').innerHTML = html;
+        }
+
+        function renderStockLevels() {
+            let html = '';
+            dashboardData.stockLevels.forEach(p => {
+                let statusClass = p.status === 'rupture' ? 'badge-rupture' : (p.status === 'low' ? 'badge-low-stock' : 'badge-actif');
+                let statusText = p.status === 'rupture' ? 'Rupture' : (p.status === 'low' ? 'Stock faible' : 'OK');
+                
+                html += `
+                    <div class="d-flex align-items-center justify-content-between p-3 border-bottom">
+                        <div>
+                            <span class="fw-semibold">${p.name}</span>
+                            <br><small class="text-muted">Stock: ${p.stock} / Min: ${p.min}</small>
+                        </div>
+                        <span class="${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('stockLevelsList').innerHTML = html || '<div class="text-center p-3">Aucun stock à afficher</div>';
+        }
+
+        function renderRecentCredits() {
+            let html = '';
+            dashboardData.recentCredits.forEach(c => {
+                let statusClass = 'badge-';
+                let statusText = '';
+                
+                if (c.status === 'paye') {
+                    statusClass += 'paye';
+                    statusText = 'Payé';
+                } else if (c.status === 'impaye') {
+                    statusClass += c.dueIn < 0 ? 'inactif' : 'impaye';
+                    statusText = c.dueIn < 0 ? 'En retard' : 'Impayé';
+                } else if (c.status === 'partiel') {
+                    statusClass += 'partiel';
+                    statusText = 'Partiel';
+                }
+                
+                html += `<tr>
+                    <td>${c.client}</td>
+                    <td>${c.amount.toFixed(2)} $</td>
+                    <td><span class="${statusClass}">${statusText}</span></td>
+                </tr>`;
+            });
+            document.getElementById('recentCreditsTableBody').innerHTML = html;
+        }
+
+        // ====================================================
+        // GRAPHIQUE AVEC CHART.JS
+        // ====================================================
+        function updateSalesChart() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            
+            if (salesChartInstance) {
+                salesChartInstance.destroy();
+            }
+            
+            salesChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dashboardData.salesChartData.labels,
+                    datasets: [{
+                        label: 'Ventes (en USD)',
+                        data: dashboardData.salesChartData.values,
+                        borderColor: '#3454d1',
+                        backgroundColor: 'rgba(52, 84, 209, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        pointBackgroundColor: '#3454d1',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ====================================================
+        // FONCTIONS D'INTERACTION
+        // ====================================================
+        function refreshDashboard() {
+            updateDashboard();
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'success', title: 'Succès', text: 'Données mises à jour avec succès!', confirmButtonColor: '#3454d1' });
+            } else { alert('Données mises à jour avec succès!'); }
+        }
+
+        function exportChartData() {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Export', text: 'Export des données du graphique...', confirmButtonColor: '#3454d1' });
+            } else { alert('Export des données du graphique...'); }
+        }
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+            
+            // Initialiser l'affichage des logos
+            if (document.querySelector('.b-brand .logo-sm')) {
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

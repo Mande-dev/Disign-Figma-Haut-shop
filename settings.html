@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Paramètres de l'application" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Paramètres Généraux</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles pour les modals et autres éléments (repris de votre design) */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+        /* Badges de statut */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+         /* Style pour la navigation mini (repris) */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        /* Style pour les onglets (tabs) */
+        .nav-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+        }
+        .nav-tabs .nav-link.active {
+            color: #3454d1;
+            border-bottom: 2px solid #3454d1;
+            background-color: transparent;
+        }
+        .nav-tabs .nav-link i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu (Identique à votre design) !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active" id="nav-settings-general"><a class="nxl-link" href="settings.html?tab=general">Général</a></li>
+                            <li class="nxl-item" id="nav-settings-users"><a class="nxl-link" href="settings.html?tab=roles">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header (Identique à votre design) !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Paramètres</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Stock faible</span> au Magasin Centre
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Inventaire</span> à valider pour le Dépôt Nord
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [page-header] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Paramètres de l'application</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-primary" onclick="saveAllSettings()">
+                                <i class="feather-save me-2"></i>
+                                <span>Enregistrer les modifications</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [page-header] end -->
+
+            <!-- [Main Content] start -->
+            <div class="main-content">
+                <!-- Onglets de navigation pour les paramètres -->
+                <ul class="nav nav-tabs mb-4" id="settingsTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">
+                            <i class="feather-sliders"></i> Général
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="currency-tab" data-bs-toggle="tab" data-bs-target="#currency" type="button" role="tab" aria-controls="currency" aria-selected="false">
+                            <i class="feather-dollar-sign"></i> Devises & Taux
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="alerts-tab" data-bs-toggle="tab" data-bs-target="#alerts" type="button" role="tab" aria-controls="alerts" aria-selected="false">
+                            <i class="feather-alert-triangle"></i> Seuils d'alerte
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles" type="button" role="tab" aria-controls="roles" aria-selected="false">
+                            <i class="feather-users"></i> Rôles & Permissions
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Contenu des onglets -->
+                <div class="tab-content" id="settingsTabContent">
+                    <!-- ======================================== -->
+                    <!-- ONGLET : GÉNÉRAL -->
+                    <!-- ======================================== -->
+                    <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
+                        <div class="row">
+                            <div class="col-xxl-8 col-lg-10">
+                                <div class="card stretch stretch-full">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Informations générales</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="generalSettingsForm">
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold">Nom de l'entreprise</label>
+                                                <input type="text" class="form-control" value="Haute Shop SARL" placeholder="Ex: Haute Shop">
+                                                <small class="text-muted">Ce nom apparaîtra sur les rapports et factures.</small>
+                                            </div>
+                                            <div class="row mb-4">
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold">Devise principale</label>
+                                                    <select class="form-select">
+                                                        <option value="CDF" selected>Franc Congolais (CDF)</option>
+                                                        <option value="USD">Dollar Américain (USD)</option>
+                                                        <option value="EUR">Euro (EUR)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold">Langue par défaut</label>
+                                                    <select class="form-select">
+                                                        <option value="fr" selected>Français</option>
+                                                        <option value="en">Anglais</option>
+                                                        <option value="ln">Lingala</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold">Format de date</label>
+                                                <select class="form-select">
+                                                    <option value="d/m/Y" selected>31/12/2024 (Jour/Mois/Année)</option>
+                                                    <option value="Y-m-d">2024-12-31 (Année-Mois-Jour)</option>
+                                                    <option value="m/d/Y">12/31/2024 (Mois/Jour/Année)</option>
+                                                </select>
+                                            </div>
+                                            <hr>
+                                            <h6 class="fw-semibold mb-3">Préférences d'affichage</h6>
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="showVAT" checked>
+                                                    <label class="form-check-label" for="showVAT">Afficher les prix TTC sur les factures</label>
+                                                </div>
+                                            </div>
+                                             <div class="mb-3">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="enableNegativeStock" checked>
+                                                    <label class="form-check-label" for="enableNegativeStock">Autoriser les stocks négatifs (déconseillé)</label>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================== -->
+                    <!-- ONGLET : DEVISES & TAUX -->
+                    <!-- ======================================== -->
+                    <div class="tab-pane fade" id="currency" role="tabpanel" aria-labelledby="currency-tab">
+                        <div class="row">
+                            <div class="col-xxl-8 col-lg-10">
+                                <!-- Carte pour le taux de change -->
+                                <div class="card stretch stretch-full">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Taux de change</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="row align-items-end">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fw-semibold">Devise source</label>
+                                                    <select class="form-select" disabled>
+                                                        <option value="USD" selected>Dollar Américain (USD)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fw-semibold">Devise cible</label>
+                                                    <select class="form-select" disabled>
+                                                        <option value="CDF" selected>Franc Congolais (CDF)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fw-semibold">Taux de change</label>
+                                                    <input type="number" step="0.01" class="form-control" value="2850.00" placeholder="Ex: 2850">
+                                                </div>
+                                            </div>
+                                             <small class="text-muted mt-2 d-block">1 USD = 2 850 CDF (Mis à jour le 26/05/2024)</small>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                <!-- Carte pour la liste des devises -->
+                                <div class="card stretch stretch-full">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title mb-0">Devises utilisées</h5>
+                                        <button type="button" class="btn btn-sm btn-light-brand" data-bs-toggle="modal" data-bs-target="#addCurrencyModal">
+                                            <i class="feather-plus me-2"></i>Ajouter une devise
+                                        </button>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Devise</th>
+                                                        <th>Code</th>
+                                                        <th>Symbole</th>
+                                                        <th>Statut</th>
+                                                        <th class="text-end">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Franc Congolais</td>
+                                                        <td>CDF</td>
+                                                        <td>FC</td>
+                                                        <td><span class="badge-actif">Principale</span></td>
+                                                        <td class="text-end">
+                                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                <i class="feather-more-vertical"></i>
+                                                            </a>
+                                                            <div class="dropdown-menu dropdown-menu-end">
+                                                                <a class="dropdown-item" href="#"><i class="feather-edit-2"></i>Modifier</a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Dollar Américain</td>
+                                                        <td>USD</td>
+                                                        <td>$</td>
+                                                        <td><span class="badge-actif">Actif</span></td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="#"><i class="feather-edit-2"></i>Modifier</a>
+                                                                    <a class="dropdown-item text-danger" href="#"><i class="feather-power"></i>Désactiver</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Euro</td>
+                                                        <td>EUR</td>
+                                                        <td>€</td>
+                                                        <td><span class="badge-inactif">Inactif</span></td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="#"><i class="feather-edit-2"></i>Modifier</a>
+                                                                    <a class="dropdown-item text-success" href="#"><i class="feather-check-circle"></i>Activer</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================== -->
+                    <!-- ONGLET : SEUILS D'ALERTE -->
+                    <!-- ======================================== -->
+                    <div class="tab-pane fade" id="alerts" role="tabpanel" aria-labelledby="alerts-tab">
+                        <div class="row">
+                            <div class="col-xxl-8 col-lg-10">
+                                <div class="card stretch stretch-full">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Configuration des alertes</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <h6 class="fw-semibold mb-3">Gestion des stocks</h6>
+                                            <div class="row mb-4">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Seuil de stock minimum (global)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" value="5" min="0">
+                                                        <span class="input-group-text">unités</span>
+                                                    </div>
+                                                    <small class="text-muted">Alerte si le stock d'un produit passe en dessous de cette valeur.</small>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Seuil de rupture</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" value="0" min="0">
+                                                        <span class="input-group-text">unités</span>
+                                                    </div>
+                                                    <small class="text-muted">Considérer le produit comme "en rupture" à ce niveau.</small>
+                                                </div>
+                                            </div>
+                                            
+                                            <hr>
+                                            <h6 class="fw-semibold mb-3">Gestion des crédits</h6>
+                                            <div class="row mb-4">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Plafond de crédit client par défaut</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">$</span>
+                                                        <input type="number" class="form-control" value="500" min="0">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Jours avant échéance pour alerte</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" value="3" min="0">
+                                                        <span class="input-group-text">jours</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="alertOnDueDate" checked>
+                                                    <label class="form-check-label" for="alertOnDueDate">Activer les alertes pour les crédits proches de l'échéance</label>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================== -->
+                    <!-- ONGLET : RÔLES & PERMISSIONS -->
+                    <!-- ======================================== -->
+                    <div class="tab-pane fade" id="roles" role="tabpanel" aria-labelledby="roles-tab">
+                        <div class="row">
+                            <div class="col-xxl-8 col-lg-10">
+                                <div class="card stretch stretch-full">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title mb-0">Liste des rôles</h5>
+                                        <button type="button" class="btn btn-sm btn-light-brand" data-bs-toggle="modal" data-bs-target="#addRoleModal">
+                                            <i class="feather-plus me-2"></i>Nouveau rôle
+                                        </button>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Rôle</th>
+                                                        <th>Description</th>
+                                                        <th>Utilisateurs</th>
+                                                        <th class="text-end">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr id="role-row-1">
+                                                        <td><span class="fw-semibold" id="role-name-1">Administrateur</span></td>
+                                                        <td id="role-desc-1">Accès complet à tous les modules et paramètres.</td>
+                                                        <td id="role-users-1">3</td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="viewRole(1)"><i class="feather-eye"></i>Voir</a>
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="editRole(1)"><i class="feather-edit-2"></i>Modifier</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="role-row-2">
+                                                        <td><span class="fw-semibold" id="role-name-2">Gestionnaire de site</span></td>
+                                                        <td id="role-desc-2">Gère les stocks, les achats et les ventes de son site.</td>
+                                                        <td id="role-users-2">5</td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="viewRole(2)"><i class="feather-eye"></i>Voir</a>
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="editRole(2)"><i class="feather-edit-2"></i>Modifier</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="role-row-3">
+                                                        <td><span class="fw-semibold" id="role-name-3">Caissier / Vendeur</span></td>
+                                                        <td id="role-desc-3">Enregistre les ventes et consulte sa caisse.</td>
+                                                        <td id="role-users-3">12</td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="viewRole(3)"><i class="feather-eye"></i>Voir</a>
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="editRole(3)"><i class="feather-edit-2"></i>Modifier</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="role-row-4">
+                                                        <td><span class="fw-semibold" id="role-name-4">Comptable</span></td>
+                                                        <td id="role-desc-4">Accès aux données financières et aux rapports.</td>
+                                                        <td id="role-users-4">2</td>
+                                                        <td class="text-end">
+                                                            <div class="dropdown">
+                                                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                                    <i class="feather-more-vertical"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu dropdown-menu-end">
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="viewRole(4)"><i class="feather-eye"></i>Voir</a>
+                                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="editRole(4)"><i class="feather-edit-2"></i>Modifier</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [Main Content] end -->
+        </div>
+
+        <!-- [Footer] start (Identique à votre design) -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+        <!-- [Footer] end -->
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS (Adaptés pour les paramètres) -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER UNE DEVISE -->
+    <div class="modal fade" id="addCurrencyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter une nouvelle devise</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCurrencyForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nom de la devise <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ex: Franc Congolais">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Code (ISO) <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ex: CDF" maxlength="3">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Symbole</label>
+                            <input type="text" class="form-control" placeholder="Ex: FC, $, €">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="setAsMain">
+                                <label class="form-check-label" for="setAsMain">Définir comme devise principale</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary">Ajouter la devise</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJOUTER UN RÔLE -->
+    <div class="modal fade" id="addRoleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Créer un nouveau rôle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Nom du rôle <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ex: Superviseur">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="2" placeholder="Décrivez les responsabilités de ce rôle..."></textarea>
+                        </div>
+                        <hr>
+                        <h6 class="fw-semibold mb-3">Permissions</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-2 fw-medium">Gestion des sites</div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_sites_view">
+                                    <label class="form-check-label" for="perm_sites_view">Voir les sites</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_sites_edit">
+                                    <label class="form-check-label" for="perm_sites_edit">Créer/Modifier des sites</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2 fw-medium">Finances</div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_finances_view">
+                                    <label class="form-check-label" for="perm_finances_view">Consulter les caisses</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_finances_depenses">
+                                    <label class="form-check-label" for="perm_finances_depenses">Enregistrer des dépenses</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <div class="mb-2 fw-medium">Produits & Stocks</div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_products_view">
+                                    <label class="form-check-label" for="perm_products_view">Voir le catalogue</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_products_edit">
+                                    <label class="form-check-label" for="perm_products_edit">Gérer le catalogue</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2 fw-medium">Rapports</div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="perm_reports_view">
+                                    <label class="form-check-label" for="perm_reports_view">Accéder à tous les rapports</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary">Créer le rôle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN RÔLE -->
+    <div class="modal fade" id="viewRoleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du rôle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <td class="fw-semibold" style="width: 140px;">Nom du rôle</td>
+                            <td id="viewRoleName">-</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">Description</td>
+                            <td id="viewRoleDescription">-</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">Utilisateurs</td>
+                            <td id="viewRoleUsers">-</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" onclick="editRole(currentRoleId)">
+                        <i class="feather-edit-2 me-2"></i>Modifier ce rôle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER UN RÔLE -->
+    <div class="modal fade" id="editRoleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le rôle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editRoleForm">
+                        <input type="hidden" id="editRoleId">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du rôle <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editRoleNameInput">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="2" id="editRoleDescriptionInput"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre d'utilisateurs (information)</label>
+                            <input type="number" class="form-control" id="editRoleUsersInput" min="0">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRoleChanges()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // FONCTIONNALITÉS SPÉCIFIQUES À LA PAGE PARAMÈTRES
+        // ================================================
+
+        // Fonction de sauvegarde (simulée)
+        function saveAllSettings() {
+            alert('Tous les paramètres ont été enregistrés avec succès (simulation).');
+        }
+
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION (LES 3 BARRES)
+        // (Reprise de votre script pour assurer la cohérence)
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // DONNÉES SIMULÉES : RÔLES
+        // ================================================
+        let currentRoleId = null;
+        let roles = [
+            { id: 1, nom: 'Administrateur', description: 'Accès complet à tous les modules et paramètres.', users: 3 },
+            { id: 2, nom: 'Gestionnaire de site', description: 'Gère les stocks, les achats et les ventes de son site.', users: 5 },
+            { id: 3, nom: 'Caissier / Vendeur', description: 'Enregistre les ventes et consulte sa caisse.', users: 12 },
+            { id: 4, nom: 'Comptable', description: 'Accès aux données financières et aux rapports.', users: 2 }
+        ];
+
+        function getRoleById(id) {
+            return roles.find(r => r.id == id);
+        }
+
+        function refreshRoleRow(id) {
+            const role = getRoleById(id);
+            if (!role) return;
+            const nameEl = document.getElementById('role-name-' + id);
+            const descEl = document.getElementById('role-desc-' + id);
+            const usersEl = document.getElementById('role-users-' + id);
+            if (nameEl) nameEl.textContent = role.nom;
+            if (descEl) descEl.textContent = role.description;
+            if (usersEl) usersEl.textContent = role.users;
+        }
+
+        // ================================================
+        // ACTIONS RÔLES : VOIR / MODIFIER
+        // ================================================
+        function viewRole(id) {
+            const role = getRoleById(id);
+            if (!role) {
+                alert("Rôle introuvable.");
+                return;
+            }
+            currentRoleId = id;
+
+            document.getElementById('viewRoleName').textContent = role.nom;
+            document.getElementById('viewRoleDescription').textContent = role.description || '-';
+            document.getElementById('viewRoleUsers').textContent = role.users != null ? role.users : '-';
+
+            const modalEl = document.getElementById('viewRoleModal');
+            if (window.bootstrap && bootstrap.Modal) {
+                new bootstrap.Modal(modalEl).show();
+            } else {
+                modalEl.style.display = 'block';
+                modalEl.classList.add('show');
+            }
+        }
+
+        function editRole(id) {
+            const role = getRoleById(id);
+            if (!role) {
+                alert("Rôle introuvable.");
+                return;
+            }
+            currentRoleId = id;
+
+            document.getElementById('editRoleId').value = role.id;
+            document.getElementById('editRoleNameInput').value = role.nom;
+            document.getElementById('editRoleDescriptionInput').value = role.description || '';
+            document.getElementById('editRoleUsersInput').value = role.users != null ? role.users : 0;
+
+            const modalEl = document.getElementById('editRoleModal');
+            if (window.bootstrap && bootstrap.Modal) {
+                new bootstrap.Modal(modalEl).show();
+            } else {
+                modalEl.style.display = 'block';
+                modalEl.classList.add('show');
+            }
+        }
+
+        function saveRoleChanges() {
+            const id = parseInt(document.getElementById('editRoleId').value);
+            const role = getRoleById(id);
+            if (!role) {
+                alert("Rôle introuvable.");
+                return;
+            }
+
+            const newName = document.getElementById('editRoleNameInput').value.trim();
+            const newDesc = document.getElementById('editRoleDescriptionInput').value.trim();
+            const newUsers = parseInt(document.getElementById('editRoleUsersInput').value) || 0;
+
+            if (!newName) {
+                alert("Le nom du rôle est obligatoire.");
+                return;
+            }
+
+            role.nom = newName;
+            role.description = newDesc;
+            role.users = newUsers;
+
+            refreshRoleRow(id);
+
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Rôle mis à jour',
+                    text: 'Les informations du rôle ont été modifiées (simulation).',
+                    confirmButtonColor: '#3454d1'
+                });
+            } else {
+                alert('Rôle mis à jour avec succès (simulation).');
+            }
+
+            const modalEl = document.getElementById('editRoleModal');
+            if (window.bootstrap && bootstrap.Modal) {
+                const instance = bootstrap.Modal.getInstance(modalEl);
+                if (instance) instance.hide();
+            } else {
+                modalEl.style.display = 'none';
+                modalEl.classList.remove('show');
+            }
+        }
+
+        // ================================================
+        // GESTION DES ONGLETS PARAMÈTRES
+        // (Synchronisation avec ?tab= et le sous-menu)
+        // ================================================
+        function showSettingsTab(tab) {
+            const validTabs = ['general', 'currency', 'alerts', 'roles'];
+            if (!validTabs.includes(tab)) {
+                tab = 'general';
+            }
+
+            const tabIds = ['general', 'currency', 'alerts', 'roles'];
+            tabIds.forEach(id => {
+                const btn = document.getElementById(id + '-tab');
+                const pane = document.getElementById(id);
+                if (btn && pane) {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                    pane.classList.remove('show', 'active');
+                }
+            });
+
+            const activeBtn = document.getElementById(tab + '-tab');
+            const activePane = document.getElementById(tab);
+            if (activeBtn && activePane) {
+                activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-selected', 'true');
+                activePane.classList.add('show', 'active');
+            }
+
+            // Gérer le sous-menu de la barre latérale
+            const navGeneral = document.getElementById('nav-settings-general');
+            const navUsers = document.getElementById('nav-settings-users');
+            if (navGeneral && navUsers) {
+                navGeneral.classList.remove('active');
+                navUsers.classList.remove('active');
+
+                if (tab === 'roles') {
+                    navUsers.classList.add('active');
+                } else {
+                    navGeneral.classList.add('active');
+                }
+            }
+
+            // Mettre à jour le paramètre ?tab= dans l'URL (sans recharger)
+            const url = new URL(window.location);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url);
+        }
+
+        // Initialisation (cacher le logo réduit au démarrage + lecture ?tab=)
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoSm = document.querySelector('.b-brand .logo-sm');
+            if (logoSm) logoSm.style.display = 'none';
+
+            // Lire l'onglet depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            const initialTab = ['general', 'currency', 'alerts', 'roles'].includes(tabParam) ? tabParam : 'general';
+            showSettingsTab(initialTab);
+
+            // Gérer les clics sur les onglets pour rester synchronisé
+            const generalTabBtn = document.getElementById('general-tab');
+            const currencyTabBtn = document.getElementById('currency-tab');
+            const alertsTabBtn = document.getElementById('alerts-tab');
+            const rolesTabBtn = document.getElementById('roles-tab');
+
+            if (generalTabBtn) {
+                generalTabBtn.addEventListener('click', function () {
+                    showSettingsTab('general');
+                });
+            }
+            if (currencyTabBtn) {
+                currencyTabBtn.addEventListener('click', function () {
+                    showSettingsTab('currency');
+                });
+            }
+            if (alertsTabBtn) {
+                alertsTabBtn.addEventListener('click', function () {
+                    showSettingsTab('alerts');
+                });
+            }
+            if (rolesTabBtn) {
+                rolesTabBtn.addEventListener('click', function () {
+                    showSettingsTab('roles');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

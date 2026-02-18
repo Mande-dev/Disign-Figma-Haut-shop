@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion des Finances" />
+    <meta name="keyword" content="gestion, finances, caisses, dépenses, change" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Gestion des Finances</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <!--! END: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        /* Styles pour les modals */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+        /* Badges de statut améliorés */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-paye {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-impaye {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-partiel {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-warning {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-danger {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-info {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-surplus {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-manquant {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        /* Pagination personnalisée */
+        .pagination-custom {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination-custom .page-item .page-link {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+        }
+        .pagination-custom .page-item.disabled .page-link {
+            background-color: #f5f5f5;
+            color: #aaa;
+        }
+        /* Styles pour la navigation */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+        /* Styles pour les cartes de caisse */
+        .cash-card {
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        .cash-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .cash-card .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem;
+            border-radius: 12px 12px 0 0;
+        }
+        .cash-balance {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3454d1;
+        }
+        /* Styles pour les onglets */
+        .nav-tabs-custom {
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: -2px;
+        }
+        .nav-tabs-custom .nav-link.active {
+            color: #3454d1;
+            background-color: transparent;
+            border-bottom: 2px solid #3454d1;
+        }
+        /* Styles pour le solde */
+        .balance-positive {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        .balance-negative {
+            color: #c62828;
+            font-weight: 600;
+        }
+        /* Styles pour l'inventaire */
+        .ecart-card {
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .ecart-surplus {
+            background-color: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+        }
+        .ecart-manquant {
+            background-color: #ffebee;
+            border-left: 4px solid #c62828;
+        }
+        .ecart-nul {
+            background-color: #f5f5f5;
+            border-left: 4px solid #9e9e9e;
+        }
+        /* Icônes SVG des rapports - style sobre */
+        .report-icon-box {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #f0f4ff;
+            color: #3454d1;
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item" id="nav-caisses"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item" id="nav-depenses"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item" id="nav-change"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item" id="nav-inventaires"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item" id="nav-rapports"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <!-- Les 3 barres (hamburger menu) pour réduire/agrandir la navigation -->
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <!-- Bouton pour réduire la navigation (version desktop) -->
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion des Finances</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">5</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Écart de caisse</span> - Magasin Centre (2,500 CDF)
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Dépense en attente</span> - Loyer à payer
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Solde bas</span> - Caisse USD Dépôt Nord
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Inventaire à faire</span> - Bar Plage
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10" id="pageTitle">Gestion des Finances - Caisses</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="input-group input-group-sm" style="max-width: 220px;">
+                                <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput" onkeyup="handleSearch()" />
+                            </div>
+                            <div class="dropdown filter-dropdown" id="filterDropdown">
+                                <a class="btn btn-md btn-light-brand" data-bs-toggle="dropdown">
+                                    <i class="feather-filter me-2"></i>
+                                    <span>Filtrer</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end" id="filterMenu">
+                                    <!-- Le contenu du filtre changera selon l'onglet -->
+                                </div>
+                            </div>
+                            <a href="javascript:void(0);" class="btn btn-primary" id="actionButton" onclick="openAddModal()">
+                                <i class="feather-plus me-2"></i>
+                                <span id="actionButtonText">Nouvelle opération</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- Sous-onglets pour les finances -->
+            <ul class="nav nav-tabs-custom">
+                <li class="nav-item">
+                    <a class="nav-link active" id="caissesTabBtn" href="#" onclick="showFinancesTab('caisses'); return false;">Caisses</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="depensesTabBtn" href="#" onclick="showFinancesTab('depenses'); return false;">Dépenses</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="changeTabBtn" href="#" onclick="showFinancesTab('change'); return false;">Change</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="inventairesTabBtn" href="#" onclick="showFinancesTab('inventaires'); return false;">Inventaires</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="rapportsTabBtn" href="#" onclick="showFinancesTab('rapports'); return false;">Rapports</a>
+                </li>
+            </ul>
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content" id="mainContent">
+                
+                <!-- SECTION CAISSES -->
+                <div id="caissesSection">
+                    <!-- Résumé des caisses -->
+                    <div class="row mb-4">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalCashUSD">12,450 $</div>
+                                                <h3 class="fs-13 fw-semibold">Total USD</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="totalCashCDF">12,450,000 CDF</div>
+                                                <h3 class="fs-13 fw-semibold">Total CDF</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="todayEntries">1,250 $</div>
+                                                <h3 class="fs-13 fw-semibold">Entrées aujourd'hui</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="12 5 12 12"></polyline>
+                                                    <polyline points="9 9 12 12 15 9"></polyline>
+                                                    <path d="M5 19h14"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="todayExits">450 $</div>
+                                                <h3 class="fs-13 fw-semibold">Sorties aujourd'hui</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des caisses -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Caisses par site</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportData('caisses')">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printData('caisses')">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row" id="caissesList">
+                                        <!-- Les caisses seront chargées ici dynamiquement -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historique des mouvements de caisse -->
+                    <div class="row mt-4">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Derniers mouvements</h5>
+                                    <div class="card-header-action">
+                                        <select class="form-select form-select-sm w-auto" id="caisseFilter" onchange="filterCashMovements()">
+                                            <option value="all">Toutes les caisses</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="cashMovementsTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Date</th>
+                                                    <th>Caisse</th>
+                                                    <th>Opération</th>
+                                                    <th>Description</th>
+                                                    <th>Entrée</th>
+                                                    <th>Sortie</th>
+                                                    <th>Solde après</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="cashMovementsBody">
+                                                <!-- Les mouvements seront chargés ici dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="cashMovementsInfo">Affichage 1-5 sur 0 mouvements</p>
+                                        <ul class="pagination pagination-custom mb-0" id="cashMovementsPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION DÉPENSES -->
+                <div id="depensesSection" style="display: none;">
+                    <!-- Statistiques des dépenses -->
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                                                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark counter" id="totalDepenses">0</div>
+                                                <h3 class="fs-13 fw-semibold">Total dépenses</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12 text-muted">Ce mois-ci</span>
+                                        <span class="fs-12 text-dark fw-semibold" id="depensesThisMonth">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="montantTotalDepenses">0 $</div>
+                                                <h3 class="fs-13 fw-semibold">Montant total</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M21.21 15.89A11.05 11.05 0 0 0 22 12 10 10 0 1 0 4.93 4.93"></path>
+                                                    <path d="M22 4 12 14.01l-3-3"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="categoriePrincipale">-</div>
+                                                <h3 class="fs-13 fw-semibold">Catégorie principale</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start justify-content-between mb-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M3 3v18h18"></path>
+                                                    <path d="M19 9.5c-1.5-1-2.5-1.5-4-1.5-3 0-5 3-8 3-1.5 0-2.5-.5-4-1.5"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fs-4 fw-bold text-dark" id="moyenneMensuelle">0 $</div>
+                                                <h3 class="fs-13 fw-semibold">Moyenne/mois</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Liste des dépenses -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Historique des dépenses</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportData('depenses')">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printData('depenses')">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="depensesTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Date</th>
+                                                    <th>Référence</th>
+                                                    <th>Catégorie</th>
+                                                    <th>Description</th>
+                                                    <th>Site</th>
+                                                    <th>Montant</th>
+                                                    <th>Mode</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="depensesTableBody">
+                                                <!-- Les dépenses seront chargées ici -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="depensesPaginationInfo">Affichage 1-5 sur 0 dépenses</p>
+                                        <ul class="pagination pagination-custom mb-0" id="depensesPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION CHANGE DE DEVISES -->
+                <div id="changeSection" style="display: none;">
+                    <!-- Taux de change actuel -->
+                    <div class="row">
+                        <div class="col-xxl-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Taux de change actuel</h5>
+                                    <div class="card-header-action">
+                                        <a href="javascript:void(0);" class="btn btn-sm btn-light-brand" onclick="openEditRateModal()">
+                                            <i class="feather-edit-2 me-2"></i>Modifier
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6 text-center">
+                                            <div class="display-4 fw-bold text-primary" id="currentExchangeRate">2,850</div>
+                                            <p class="text-muted">1 USD = <span id="currentExchangeRateDisplay">2,850</span> CDF</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="border-start ps-4">
+                                                <p class="mb-2"><i class="feather-info text-primary me-2"></i>Dernière mise à jour: <span id="lastRateUpdate">16/06/2024</span></p>
+                                                <p class="mb-2"><i class="feather-user text-primary me-2"></i>Par: Admin</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Nouvelle opération de change</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="changeForm">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">De (devise source)</label>
+                                                <select class="form-select" id="changeFrom" onchange="updateChangeCalculation()">
+                                                    <option value="USD">USD - Dollars américains</option>
+                                                    <option value="CDF">CDF - Francs congolais</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Vers (devise cible)</label>
+                                                <select class="form-select" id="changeTo" onchange="updateChangeCalculation()">
+                                                    <option value="CDF">CDF - Francs congolais</option>
+                                                    <option value="USD">USD - Dollars américains</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Caisse source</label>
+                                                <select class="form-select" id="changeSourceCash">
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Caisse destination</label>
+                                                <select class="form-select" id="changeDestCash">
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Montant à convertir</label>
+                                                <input type="number" class="form-control" id="changeAmount" value="100" step="0.01" min="0" onkeyup="updateChangeCalculation()">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Taux appliqué</label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" id="changeRate" value="2850" step="1" min="1" onkeyup="updateChangeCalculation()">
+                                                    <span class="input-group-text">CDF/USD</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Montant reçu</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="changeReceivedCurrency">CDF</span>
+                                                    <input type="text" class="form-control" id="changeReceived" value="285,000" readonly>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Date</label>
+                                                <input type="date" class="form-control" id="changeDate" value="2024-06-16">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Description / Motif</label>
+                                            <input type="text" class="form-control" id="changeDescription" placeholder="Ex: Change pour salaires">
+                                        </div>
+                                        <button type="button" class="btn btn-primary w-100" onclick="saveChange()">
+                                            <i class="feather-repeat me-2"></i>Effectuer le change
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historique des changes -->
+                    <div class="row mt-4">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Historique des opérations de change</h5>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="changeTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Date</th>
+                                                    <th>De</th>
+                                                    <th>Vers</th>
+                                                    <th>Montant source</th>
+                                                    <th>Montant reçu</th>
+                                                    <th>Taux</th>
+                                                    <th>Description</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="changeTableBody">
+                                                <!-- Les opérations de change seront chargées ici -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="changePaginationInfo">Affichage 1-5 sur 0 opérations</p>
+                                        <ul class="pagination pagination-custom mb-0" id="changePagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION INVENTAIRES FINANCIERS -->
+                <div id="inventairesSection" style="display: none;">
+                    <!-- Formulaire d'inventaire -->
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Nouvel inventaire de caisse</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="inventaireForm">
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Site <span class="text-danger">*</span></label>
+                                                <select class="form-select" id="inventaireSite" onchange="loadSiteCaisses()">
+                                                    <option value="1">Magasin Centre</option>
+                                                    <option value="2">Dépôt Nord</option>
+                                                    <option value="3">Bar Plage</option>
+                                                    <option value="4">Magasin Ouest</option>
+                                                    <option value="5">Boutique Express</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Caisse <span class="text-danger">*</span></label>
+                                                <select class="form-select" id="inventaireCaisse" onchange="loadCaisseTheorique()">
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Date de l'inventaire</label>
+                                                <input type="date" class="form-control" id="inventaireDate" value="2024-06-16">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Solde théorique (calculé)</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="theoriqueCurrency">USD</span>
+                                                    <input type="text" class="form-control" id="soldeTheorique" value="0.00" readonly>
+                                                </div>
+                                                <small class="text-muted">Basé sur les opérations enregistrées</small>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Solde réel (comptage) <span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="reelCurrency">USD</span>
+                                                    <input type="number" class="form-control" id="soldeReel" value="0" step="0.01" min="0" onkeyup="calculerEcart()">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3 text-center">
+                                                    <span class="fs-12 text-muted">Écart calculé</span>
+                                                    <h3 class="mt-2" id="ecartMontant">0.00 USD</h3>
+                                                    <span class="badge" id="ecartBadge">Équilibre</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Observations</label>
+                                                <textarea class="form-control" id="inventaireObservations" rows="2" placeholder="Notes sur l'inventaire..."></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label class="form-label">Compteurs</label>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <input type="text" class="form-control" id="compteur1" placeholder="Compteur 1 (nom)">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="text" class="form-control" id="compteur2" placeholder="Compteur 2 (nom)">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="text" class="form-control" id="compteur3" placeholder="Compteur 3 (nom)">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button type="button" class="btn btn-primary w-100" onclick="saveInventaire()">
+                                            <i class="feather-check-circle me-2"></i>Valider l'inventaire
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historique des inventaires -->
+                    <div class="row mt-4">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Historique des inventaires</h5>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="inventairesTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Date</th>
+                                                    <th>Site</th>
+                                                    <th>Caisse</th>
+                                                    <th>Théorique</th>
+                                                    <th>Réel</th>
+                                                    <th>Écart</th>
+                                                    <th>Statut</th>
+                                                    <th>Compteurs</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inventairesTableBody">
+                                                <!-- Les inventaires seront chargés ici -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="inventairesPaginationInfo">Affichage 1-5 sur 0 inventaires</p>
+                                        <ul class="pagination pagination-custom mb-0" id="inventairesPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION RAPPORTS FINANCIERS -->
+                <div id="rapportsSection" style="display: none;">
+                    <div class="row">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body text-center">
+                                    <div class="report-icon-box mx-auto mb-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                    </div>
+                                    <h5>Trésorerie</h5>
+                                    <p class="text-muted fs-12">Situation des caisses par site et devise</p>
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-light-brand w-100 mt-3" onclick="generateReport('tresorerie')">
+                                        <i class="feather-eye me-2"></i>Voir rapport
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body text-center">
+                                    <div class="report-icon-box mx-auto mb-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                    </div>
+                                    <h5>Dépenses</h5>
+                                    <p class="text-muted fs-12">Analyse des dépenses par catégorie et période</p>
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-light-brand w-100 mt-3" onclick="generateReport('depenses')">
+                                        <i class="feather-eye me-2"></i>Voir rapport
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body text-center">
+                                    <div class="report-icon-box mx-auto mb-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                                    </div>
+                                    <h5>Opérations de change</h5>
+                                    <p class="text-muted fs-12">Historique et impact sur la trésorerie</p>
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-light-brand w-100 mt-3" onclick="generateReport('change')">
+                                        <i class="feather-eye me-2"></i>Voir rapport
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body text-center">
+                                    <div class="report-icon-box mx-auto mb-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                    </div>
+                                    <h5>Écarts d'inventaire</h5>
+                                    <p class="text-muted fs-12">Suivi des surplus et manquants par caisse</p>
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-light-brand w-100 mt-3" onclick="generateReport('ecarts')">
+                                        <i class="feather-eye me-2"></i>Voir rapport
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rapport personnalisé -->
+                    <div class="row mt-4">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Générer un rapport personnalisé</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3 mb-3">
+                                            <label class="form-label">Type de rapport</label>
+                                            <select class="form-select" id="reportType">
+                                                <option value="tresorerie">Trésorerie</option>
+                                                <option value="depenses">Dépenses</option>
+                                                <option value="mouvements">Mouvements de caisse</option>
+                                                <option value="ecarts">Écarts d'inventaire</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 mb-3">
+                                            <label class="form-label">Période du</label>
+                                            <input type="date" class="form-control" id="reportDateFrom" value="2024-06-01">
+                                        </div>
+                                        <div class="col-md-2 mb-3">
+                                            <label class="form-label">Au</label>
+                                            <input type="date" class="form-control" id="reportDateTo" value="2024-06-16">
+                                        </div>
+                                        <div class="col-md-2 mb-3">
+                                            <label class="form-label">Site</label>
+                                            <select class="form-select" id="reportSite">
+                                                <option value="all">Tous les sites</option>
+                                                <option value="1">Magasin Centre</option>
+                                                <option value="2">Dépôt Nord</option>
+                                                <option value="3">Bar Plage</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 d-flex align-items-end">
+                                            <button class="btn btn-primary w-100" onclick="generateCustomReport()">
+                                                <i class="feather-file-text me-2"></i>Générer le rapport
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+        <!-- [ Footer ] end -->
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS - Finances -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER OPÉRATION DE CAISSE -->
+    <div class="modal fade" id="addCashModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouvelle opération de caisse</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCashOperationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Type d'opération <span class="text-danger">*</span></label>
+                            <select class="form-select" id="cashOperationType" onchange="toggleCashOperationFields()">
+                                <option value="entree">Entrée (dépôt, vente, etc.)</option>
+                                <option value="sortie">Sortie (retrait, paiement, etc.)</option>
+                                <option value="transfert">Transfert entre caisses</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Caisse concernée <span class="text-danger">*</span></label>
+                            <select class="form-select" id="cashOperationCash">
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3" id="destinationCashField" style="display: none;">
+                            <label class="form-label">Caisse destination <span class="text-danger">*</span></label>
+                            <select class="form-select" id="destinationCash">
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Montant <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="cashOperationAmount" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date de l'opération</label>
+                            <input type="date" class="form-control" id="cashOperationDate" value="2024-06-16">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie</label>
+                            <select class="form-select" id="cashOperationCategory">
+                                <option value="vente">Vente</option>
+                                <option value="depot">Dépôt / Apport</option>
+                                <option value="retrait">Retrait</option>
+                                <option value="paiement_fournisseur">Paiement fournisseur</option>
+                                <option value="salaire">Salaire</option>
+                                <option value="loyer">Loyer</option>
+                                <option value="transport">Transport</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description / Motif</label>
+                            <input type="text" class="form-control" id="cashOperationDescription" placeholder="Ex: Dépôt quotidien">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Référence</label>
+                            <input type="text" class="form-control" id="cashOperationReference" placeholder="Ex: BON-001">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCashOperation()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER OPÉRATION DE CAISSE -->
+    <div class="modal fade" id="editCashModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier opération</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editCashOperationForm">
+                        <input type="hidden" id="editCashOperationId">
+                        <div class="mb-3">
+                            <label class="form-label">Type d'opération</label>
+                            <select class="form-select" id="editCashOperationType" disabled>
+                                <option value="entree">Entrée (dépôt, vente, etc.)</option>
+                                <option value="sortie">Sortie (retrait, paiement, etc.)</option>
+                                <option value="transfert">Transfert entre caisses</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Caisse</label>
+                            <input type="text" class="form-control" id="editCashOperationCash" readonly>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Montant</label>
+                            <input type="number" class="form-control" id="editCashOperationAmount" step="0.01" min="0" readonly>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="editCashOperationDate" value="2024-06-16">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <input type="text" class="form-control" id="editCashOperationDescription">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateCashOperation()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR OPÉRATION DE CAISSE -->
+    <div class="modal fade" id="viewCashModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de l'opération</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Référence :</td>
+                                    <td id="viewCashRef"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewCashDate"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Type :</td>
+                                    <td id="viewCashType"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Caisse :</td>
+                                    <td id="viewCashCaisse"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Montant :</td>
+                                    <td id="viewCashMontant"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Catégorie :</td>
+                                    <td id="viewCashCategorie"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Solde après :</td>
+                                    <td id="viewCashSolde"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Enregistré par :</td>
+                                    <td id="viewCashPar">Admin</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded p-3 mt-3">
+                        <p class="fw-semibold mb-2">Description :</p>
+                        <p id="viewCashDescription"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJOUTER DÉPENSE -->
+    <div class="modal fade" id="addDepenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouvelle dépense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addDepenseForm">
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie <span class="text-danger">*</span></label>
+                            <select class="form-select" id="depenseCategorie" required>
+                                <option value="loyer">Loyer</option>
+                                <option value="salaire">Salaires</option>
+                                <option value="electricite">Électricité</option>
+                                <option value="eau">Eau</option>
+                                <option value="transport">Transport / Carburant</option>
+                                <option value="communication">Communication / Internet</option>
+                                <option value="frais_bancaires">Frais bancaires</option>
+                                <option value="fournitures">Fournitures de bureau</option>
+                                <option value="entretien">Entretien / Réparation</option>
+                                <option value="marketing">Marketing / Publicité</option>
+                                <option value="taxe">Taxes / Impôts</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Site concerné <span class="text-danger">*</span></label>
+                            <select class="form-select" id="depenseSite" required>
+                                <option value="1">Magasin Centre</option>
+                                <option value="2">Dépôt Nord</option>
+                                <option value="3">Bar Plage</option>
+                                <option value="4">Magasin Ouest</option>
+                                <option value="5">Boutique Express</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Mode de paiement <span class="text-danger">*</span></label>
+                            <select class="form-select" id="depenseMode" required>
+                                <option value="caisse_usd">Caisse USD</option>
+                                <option value="caisse_cdf">Caisse CDF</option>
+                                <option value="banque_usd">Banque USD</option>
+                                <option value="banque_cdf">Banque CDF</option>
+                                <option value="mobile">Mobile Money</option>
+                                <option value="especes">Espèces</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Montant <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="depenseMontant" step="0.01" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Devise</label>
+                                <select class="form-select" id="depenseDevise">
+                                    <option value="USD">USD</option>
+                                    <option value="CDF">CDF</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date de la dépense</label>
+                            <input type="date" class="form-control" id="depenseDate" value="2024-06-16">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Bénéficiaire</label>
+                            <input type="text" class="form-control" id="depenseBeneficiaire" placeholder="Ex: SNEL, REGIDESO, etc.">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description / Motif <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="depenseDescription" rows="2" placeholder="Détail de la dépense..." required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Référence / Facture</label>
+                            <input type="text" class="form-control" id="depenseReference" placeholder="Ex: FAC-2024-001">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDepense()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER DÉPENSE -->
+    <div class="modal fade" id="editDepenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier la dépense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDepenseForm">
+                        <input type="hidden" id="editDepenseId">
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie</label>
+                            <select class="form-select" id="editDepenseCategorie">
+                                <option value="loyer">Loyer</option>
+                                <option value="salaire">Salaires</option>
+                                <option value="electricite">Électricité</option>
+                                <option value="eau">Eau</option>
+                                <option value="transport">Transport / Carburant</option>
+                                <option value="communication">Communication / Internet</option>
+                                <option value="frais_bancaires">Frais bancaires</option>
+                                <option value="fournitures">Fournitures de bureau</option>
+                                <option value="entretien">Entretien / Réparation</option>
+                                <option value="marketing">Marketing / Publicité</option>
+                                <option value="taxe">Taxes / Impôts</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Site</label>
+                            <select class="form-select" id="editDepenseSite">
+                                <option value="1">Magasin Centre</option>
+                                <option value="2">Dépôt Nord</option>
+                                <option value="3">Bar Plage</option>
+                                <option value="4">Magasin Ouest</option>
+                                <option value="5">Boutique Express</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Montant</label>
+                                <input type="number" class="form-control" id="editDepenseMontant" step="0.01" min="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Devise</label>
+                                <select class="form-select" id="editDepenseDevise">
+                                    <option value="USD">USD</option>
+                                    <option value="CDF">CDF</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="editDepenseDate">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Bénéficiaire</label>
+                            <input type="text" class="form-control" id="editDepenseBeneficiaire">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="editDepenseDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateDepense()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR DÉPENSE -->
+    <div class="modal fade" id="viewDepenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de la dépense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Référence :</td>
+                                    <td id="viewDepenseRef"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewDepenseDate"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Catégorie :</td>
+                                    <td id="viewDepenseCategorie"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Site :</td>
+                                    <td id="viewDepenseSite"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Montant :</td>
+                                    <td id="viewDepenseMontant"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Mode :</td>
+                                    <td id="viewDepenseMode"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Bénéficiaire :</td>
+                                    <td id="viewDepenseBeneficiaire"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Enregistré par :</td>
+                                    <td id="viewDepensePar"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded p-3 mt-3">
+                        <p class="fw-semibold mb-2">Description :</p>
+                        <p id="viewDepenseDescription"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editDepenseFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER TAUX DE CHANGE -->
+    <div class="modal fade" id="editRateModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le taux de change</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editRateForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nouveau taux (1 USD en CDF)</label>
+                            <input type="number" class="form-control" id="newRate" value="2850" step="1" min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date d'effet</label>
+                            <input type="date" class="form-control" id="rateDate" value="2024-06-16">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Motif du changement</label>
+                            <textarea class="form-control" id="rateReason" rows="2" placeholder="Ex: Mise à jour marché..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateExchangeRate()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR OPÉRATION DE CHANGE -->
+    <div class="modal fade" id="viewChangeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de l'opération de change</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewChangeDate"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Devise source :</td>
+                                    <td id="viewChangeFrom"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Montant source :</td>
+                                    <td id="viewChangeMontantSource"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Devise cible :</td>
+                                    <td id="viewChangeTo"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Montant reçu :</td>
+                                    <td id="viewChangeMontantRecu"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Taux appliqué :</td>
+                                    <td id="viewChangeTaux"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded p-3 mt-3">
+                        <p class="fw-semibold mb-2">Description :</p>
+                        <p id="viewChangeDescription"></p>
+                        <p class="fw-semibold mb-2 mt-3">Caisses concernées :</p>
+                        <p id="viewChangeCaisses"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR INVENTAIRE -->
+    <div class="modal fade" id="viewInventaireModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de l'inventaire</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Date :</td>
+                                    <td id="viewInventaireDate"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Site :</td>
+                                    <td id="viewInventaireSite"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Caisse :</td>
+                                    <td id="viewInventaireCaisse"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Solde théorique :</td>
+                                    <td id="viewInventaireTheorique"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Solde réel :</td>
+                                    <td id="viewInventaireReel"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Écart :</td>
+                                    <td id="viewInventaireEcart"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded p-3 mt-3">
+                        <p class="fw-semibold mb-2">Observations :</p>
+                        <p id="viewInventaireObservations"></p>
+                        <p class="fw-semibold mb-2 mt-3">Compteurs :</p>
+                        <p id="viewInventaireCompteurs"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts pour les fonctionnalités -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // DONNÉES EXEMPLES (simulation de base de données)
+        // ================================================
+        
+        // Configuration générale
+        let config = {
+            exchangeRate: 2850,
+            lastRateUpdate: "2024-06-16",
+            rateUpdatedBy: "Admin",
+            currencies: ["USD", "CDF"]
+        };
+
+        // Données des caisses
+        let caissesData = [
+            { id: 1, site_id: 1, site: "Magasin Centre", devise: "USD", solde: 3250.00, responsable: "Jean" },
+            { id: 2, site_id: 1, site: "Magasin Centre", devise: "CDF", solde: 1250000.00, responsable: "Jean" },
+            { id: 3, site_id: 2, site: "Dépôt Nord", devise: "USD", solde: 1800.00, responsable: "Marie" },
+            { id: 4, site_id: 2, site: "Dépôt Nord", devise: "CDF", solde: 850000.00, responsable: "Marie" },
+            { id: 5, site_id: 3, site: "Bar Plage", devise: "USD", solde: 980.00, responsable: "Pierre" },
+            { id: 6, site_id: 3, site: "Bar Plage", devise: "CDF", solde: 450000.00, responsable: "Pierre" },
+            { id: 7, site_id: 4, site: "Magasin Ouest", devise: "USD", solde: 1250.00, responsable: "Paul" },
+            { id: 8, site_id: 5, site: "Boutique Express", devise: "USD", solde: 520.00, responsable: "Lucie" },
+            { id: 9, site_id: 0, site: "Banque", devise: "USD", solde: 8450.00, responsable: "Comptable" },
+            { id: 10, site_id: 0, site: "Banque", devise: "CDF", solde: 5200000.00, responsable: "Comptable" }
+        ];
+
+        // Données des mouvements de caisse
+        let cashMovementsData = [
+            { id: 1, date: "2024-06-16", caisse_id: 1, caisse: "Caisse USD - Magasin Centre", type: "entree", category: "vente", description: "Ventes du jour", montant: 1250.00, solde_apres: 3250.00, reference: "VENTE-001", created_by: "Admin" },
+            { id: 2, date: "2024-06-15", caisse_id: 2, caisse: "Caisse CDF - Magasin Centre", type: "sortie", category: "paiement_fournisseur", description: "Paiement Bralima", montant: 450000.00, solde_apres: 1250000.00, reference: "ACH-001", created_by: "Admin" },
+            { id: 3, date: "2024-06-15", caisse_id: 3, caisse: "Caisse USD - Dépôt Nord", type: "entree", category: "depot", description: "Dépôt hebdomadaire", montant: 800.00, solde_apres: 1800.00, reference: "DEP-001", created_by: "Marie" },
+            { id: 4, date: "2024-06-14", caisse_id: 5, caisse: "Caisse USD - Bar Plage", type: "sortie", category: "transfert", description: "Transfert vers banque", montant: 500.00, solde_apres: 980.00, destination: "Banque USD", reference: "TRF-001", created_by: "Pierre" },
+            { id: 5, date: "2024-06-14", caisse_id: 9, caisse: "Banque USD", type: "entree", category: "transfert", description: "Transfert depuis Bar Plage", montant: 500.00, solde_apres: 8450.00, reference: "TRF-001", created_by: "Comptable" },
+            { id: 6, date: "2024-06-13", caisse_id: 7, caisse: "Caisse USD - Magasin Ouest", type: "sortie", category: "salaire", description: "Salaire employés", montant: 450.00, solde_apres: 1250.00, reference: "SAL-001", created_by: "Paul" },
+            { id: 7, date: "2024-06-12", caisse_id: 8, caisse: "Caisse USD - Boutique Express", type: "sortie", category: "loyer", description: "Paiement loyer local", montant: 300.00, solde_apres: 520.00, reference: "LOY-001", created_by: "Lucie" }
+        ];
+
+        // Données des dépenses
+        let depensesData = [
+            { id: 1, date: "2024-06-16", reference: "DEP-001", categorie: "loyer", categorie_label: "Loyer", description: "Loyer magasin centre - juin 2024", site: "Magasin Centre", site_id: 1, montant: 1500.00, devise: "USD", mode: "banque_usd", beneficiaire: "Propriétaire", created_by: "Admin" },
+            { id: 2, date: "2024-06-15", reference: "DEP-002", categorie: "electricite", categorie_label: "Électricité", description: "Facture SNEL mai 2024", site: "Dépôt Nord", site_id: 2, montant: 350.00, devise: "USD", mode: "caisse_usd", beneficiaire: "SNEL", created_by: "Marie" },
+            { id: 3, date: "2024-06-14", reference: "DEP-003", categorie: "transport", categorie_label: "Transport", description: "Carburant véhicule livraison", site: "Magasin Centre", site_id: 1, montant: 120.00, devise: "USD", mode: "caisse_usd", beneficiaire: "Station Total", created_by: "Jean" },
+            { id: 4, date: "2024-06-13", reference: "DEP-004", categorie: "eau", categorie_label: "Eau", description: "Facture REGIDESO", site: "Bar Plage", site_id: 3, montant: 85000.00, devise: "CDF", mode: "caisse_cdf", beneficiaire: "REGIDESO", created_by: "Pierre" },
+            { id: 5, date: "2024-06-12", reference: "DEP-005", categorie: "communication", categorie_label: "Communication", description: "Forfait internet et téléphone", site: "Magasin Centre", site_id: 1, montant: 150.00, devise: "USD", mode: "banque_usd", beneficiaire: "Orange", created_by: "Admin" },
+            { id: 6, date: "2024-06-10", reference: "DEP-006", categorie: "fournitures", categorie_label: "Fournitures", description: "Achat fournitures de bureau", site: "Dépôt Nord", site_id: 2, montant: 75.00, devise: "USD", mode: "caisse_usd", beneficiaire: "Papeterie", created_by: "Marie" },
+            { id: 7, date: "2024-06-08", reference: "DEP-007", categorie: "entretien", categorie_label: "Entretien", description: "Réparation climatisation", site: "Magasin Centre", site_id: 1, montant: 200.00, devise: "USD", mode: "caisse_usd", beneficiaire: "Technicien", created_by: "Jean" }
+        ];
+
+        // Données des opérations de change
+        let changeData = [
+            { id: 1, date: "2024-06-15", from: "USD", to: "CDF", montant_source: 500.00, montant_recu: 1425000.00, taux: 2850, description: "Change pour salaires", source_caisse: "Caisse USD Magasin Centre", dest_caisse: "Caisse CDF Magasin Centre", created_by: "Admin" },
+            { id: 2, date: "2024-06-10", from: "USD", to: "CDF", montant_source: 300.00, montant_recu: 855000.00, taux: 2850, description: "Change pour dépenses", source_caisse: "Caisse USD Dépôt Nord", dest_caisse: "Caisse CDF Dépôt Nord", created_by: "Marie" },
+            { id: 3, date: "2024-06-05", from: "CDF", to: "USD", montant_source: 1425000.00, montant_recu: 500.00, taux: 2850, description: "Reconversion USD", source_caisse: "Caisse CDF Bar Plage", dest_caisse: "Caisse USD Bar Plage", created_by: "Pierre" }
+        ];
+
+        // Données des inventaires
+        let inventairesData = [
+            { id: 1, date: "2024-06-15", site: "Magasin Centre", caisse_id: 1, caisse: "Caisse USD - Magasin Centre", theorique: 3250.00, reel: 3250.00, ecart: 0.00, statut: "ok", compteurs: "Jean, Marie", observations: "OK" },
+            { id: 2, date: "2024-06-14", site: "Dépôt Nord", caisse_id: 3, caisse: "Caisse USD - Dépôt Nord", theorique: 1780.00, reel: 1800.00, ecart: 20.00, statut: "surplus", compteurs: "Marie, Paul", observations: "Petit surplus non expliqué" },
+            { id: 3, date: "2024-06-13", site: "Bar Plage", caisse_id: 6, caisse: "Caisse CDF - Bar Plage", theorique: 455000.00, reel: 450000.00, ecart: -5000.00, statut: "manquant", compteurs: "Pierre, Lucie", observations: "Manquant à investiguer" }
+        ];
+
+        // Variables globales
+        let currentFinanceTab = 'caisses';
+        let currentCashPage = 1;
+        let currentDepensesPage = 1;
+        let currentChangePage = 1;
+        let currentInventairesPage = 1;
+        let itemsPerPage = 5;
+        let filteredCashMovements = [...cashMovementsData];
+        let filteredDepenses = [...depensesData];
+        let filteredChange = [...changeData];
+        let filteredInventaires = [...inventairesData];
+        let currentCashMovementId = null;
+        let currentDepenseId = null;
+        let currentChangeId = null;
+        let currentInventaireId = null;
+
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION (3 BARRES)
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // GESTION DES ONGLETS
+        // ================================================
+        function showFinancesTab(tab) {
+            currentFinanceTab = tab;
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('caissesTabBtn').classList.remove('active');
+            document.getElementById('depensesTabBtn').classList.remove('active');
+            document.getElementById('changeTabBtn').classList.remove('active');
+            document.getElementById('inventairesTabBtn').classList.remove('active');
+            document.getElementById('rapportsTabBtn').classList.remove('active');
+            
+            document.getElementById(tab + 'TabBtn').classList.add('active');
+            
+            // Afficher/masquer les sections
+            document.getElementById('caissesSection').style.display = 'none';
+            document.getElementById('depensesSection').style.display = 'none';
+            document.getElementById('changeSection').style.display = 'none';
+            document.getElementById('inventairesSection').style.display = 'none';
+            document.getElementById('rapportsSection').style.display = 'none';
+            
+            document.getElementById(tab + 'Section').style.display = 'block';
+            
+            // Mettre à jour le titre
+            let title = '';
+            switch(tab) {
+                case 'caisses': title = 'Gestion des Finances - Caisses'; break;
+                case 'depenses': title = 'Gestion des Finances - Dépenses'; break;
+                case 'change': title = 'Gestion des Finances - Change'; break;
+                case 'inventaires': title = 'Gestion des Finances - Inventaires'; break;
+                case 'rapports': title = 'Gestion des Finances - Rapports'; break;
+            }
+            document.getElementById('pageTitle').textContent = title;
+            
+            // Mettre à jour le bouton d'action
+            const actionBtn = document.getElementById('actionButton');
+            const actionBtnText = document.getElementById('actionButtonText');
+            
+            if (tab === 'caisses') {
+                actionBtn.style.display = 'inline-block';
+                actionBtnText.textContent = 'Nouvelle opération';
+            } else if (tab === 'depenses') {
+                actionBtn.style.display = 'inline-block';
+                actionBtnText.textContent = 'Nouvelle dépense';
+            } else {
+                actionBtn.style.display = 'none';
+            }
+            
+            // Mettre à jour le filtre
+            updateFilterMenu(tab);
+            
+            // Mettre à jour la nav (sous-menu actif)
+            document.querySelectorAll('#nav-caisses, #nav-depenses, #nav-change, #nav-inventaires, #nav-rapports').forEach(el => {
+                el.classList.remove('active');
+            });
+            const navEl = document.getElementById('nav-' + tab);
+            if (navEl) navEl.classList.add('active');
+            
+            // Mettre à jour l'URL sans recharger
+            const url = new URL(window.location);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url);
+            
+            // Charger les données selon l'onglet
+            if (tab === 'caisses') {
+                loadCaisseSelects();
+                renderCaisses();
+                renderCashMovements();
+            } else if (tab === 'depenses') {
+                renderDepenses();
+            } else if (tab === 'change') {
+                loadChangeSelects();
+                renderChangeTable();
+            } else if (tab === 'inventaires') {
+                loadInventaireSelects();
+                renderInventaires();
+            }
+        }
+
+        function updateFilterMenu(tab) {
+            const filterMenu = document.getElementById('filterMenu');
+            let html = '';
+            
+            if (tab === 'caisses') {
+                html = `
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('all')">Toutes les opérations</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('entree')">Entrées uniquement</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('sortie')">Sorties uniquement</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('transfert')">Transferts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('today')">Aujourd'hui</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterCash('week')">Cette semaine</a>
+                `;
+            } else if (tab === 'depenses') {
+                html = `
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterDepenses('all')">Toutes les dépenses</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterDepenses('loyer')">Loyer</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterDepenses('salaire')">Salaires</a>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterDepenses('electricite')">Électricité</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterDepenses('mois')">Ce mois-ci</a>
+                `;
+            }
+            
+            filterMenu.innerHTML = html;
+        }
+
+        function openAddModal() {
+            if (currentFinanceTab === 'caisses') {
+                const modal = new bootstrap.Modal(document.getElementById('addCashModal'));
+                modal.show();
+            } else if (currentFinanceTab === 'depenses') {
+                const modal = new bootstrap.Modal(document.getElementById('addDepenseModal'));
+                modal.show();
+            }
+        }
+
+        // ================================================
+        // FONCTION DE RECHERCHE GLOBALE
+        // ================================================
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (currentFinanceTab === 'caisses') {
+                if (searchTerm === '') {
+                    filteredCashMovements = [...cashMovementsData];
+                } else {
+                    filteredCashMovements = cashMovementsData.filter(m => 
+                        m.caisse.toLowerCase().includes(searchTerm) ||
+                        m.description.toLowerCase().includes(searchTerm) ||
+                        m.reference.toLowerCase().includes(searchTerm)
+                    );
+                }
+                currentCashPage = 1;
+                renderCashMovements();
+            } else if (currentFinanceTab === 'depenses') {
+                if (searchTerm === '') {
+                    filteredDepenses = [...depensesData];
+                } else {
+                    filteredDepenses = depensesData.filter(d => 
+                        d.description.toLowerCase().includes(searchTerm) ||
+                        d.categorie_label.toLowerCase().includes(searchTerm) ||
+                        d.site.toLowerCase().includes(searchTerm) ||
+                        (d.beneficiaire && d.beneficiaire.toLowerCase().includes(searchTerm))
+                    );
+                }
+                currentDepensesPage = 1;
+                renderDepenses();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES CAISSES
+        // ================================================
+        
+        function loadCaisseSelects() {
+            // Charger le select du filtre de caisse
+            const caisseFilter = document.getElementById('caisseFilter');
+            caisseFilter.innerHTML = '<option value="all">Toutes les caisses</option>';
+            
+            // Charger le select de la caisse dans le modal d'ajout
+            const cashSelect = document.getElementById('cashOperationCash');
+            cashSelect.innerHTML = '';
+            
+            // Charger le select de destination
+            const destSelect = document.getElementById('destinationCash');
+            destSelect.innerHTML = '';
+            
+            caissesData.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.site} - ${c.devise === 'USD' ? 'USD' : 'CDF'} (Solde: ${c.devise === 'USD' ? c.solde.toFixed(2) : c.solde.toLocaleString()})`;
+                caisseFilter.appendChild(option.cloneNode(true));
+                cashSelect.appendChild(option.cloneNode(true));
+                destSelect.appendChild(option.cloneNode(true));
+            });
+        }
+
+        function filterCash(filterType) {
+            if (filterType === 'all') {
+                filteredCashMovements = [...cashMovementsData];
+            } else if (filterType === 'entree') {
+                filteredCashMovements = cashMovementsData.filter(m => m.type === 'entree');
+            } else if (filterType === 'sortie') {
+                filteredCashMovements = cashMovementsData.filter(m => m.type === 'sortie');
+            } else if (filterType === 'transfert') {
+                filteredCashMovements = cashMovementsData.filter(m => m.type === 'transfert' || m.category === 'transfert');
+            } else if (filterType === 'today') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredCashMovements = cashMovementsData.filter(m => m.date === today);
+            } else if (filterType === 'week') {
+                const today = new Date();
+                const weekAgo = new Date(today.setDate(today.getDate() - 7)).toISOString().split('T')[0];
+                filteredCashMovements = cashMovementsData.filter(m => m.date >= weekAgo);
+            }
+            
+            currentCashPage = 1;
+            updateCashStats();
+            renderCashMovements();
+        }
+
+        function filterCashMovements() {
+            const caisseId = document.getElementById('caisseFilter').value;
+            if (caisseId === 'all') {
+                filteredCashMovements = [...cashMovementsData];
+            } else {
+                filteredCashMovements = cashMovementsData.filter(m => m.caisse_id == caisseId);
+            }
+            currentCashPage = 1;
+            renderCashMovements();
+        }
+
+        function updateCashStats() {
+            // Calculer totaux par devise
+            const totalUSD = caissesData.filter(c => c.devise === 'USD').reduce((sum, c) => sum + c.solde, 0);
+            const totalCDF = caissesData.filter(c => c.devise === 'CDF').reduce((sum, c) => sum + c.solde, 0);
+            
+            document.getElementById('totalCashUSD').textContent = totalUSD.toFixed(2) + ' $';
+            document.getElementById('totalCashCDF').textContent = totalCDF.toLocaleString() + ' CDF';
+            
+            // Calculer entrées/sorties aujourd'hui
+            const today = new Date().toISOString().split('T')[0];
+            const todayEntries = cashMovementsData.filter(m => m.date === today && (m.type === 'entree')).reduce((sum, m) => sum + m.montant, 0);
+            const todayExits = cashMovementsData.filter(m => m.date === today && (m.type === 'sortie')).reduce((sum, m) => sum + m.montant, 0);
+            
+            document.getElementById('todayEntries').textContent = todayEntries.toFixed(2) + ' $';
+            document.getElementById('todayExits').textContent = todayExits.toFixed(2) + ' $';
+        }
+
+        function renderCaisses() {
+            const container = document.getElementById('caissesList');
+            let html = '';
+            
+            // Grouper par site
+            const sites = [...new Set(caissesData.map(c => c.site))];
+            
+            sites.forEach(site => {
+                const siteCaisses = caissesData.filter(c => c.site === site);
+                
+                html += `<div class="col-xxl-12 mb-3"><h6 class="fw-semibold">${site}</h6></div>`;
+                
+                siteCaisses.forEach(caisse => {
+                    html += `
+                        <div class="col-xxl-4 col-md-6 mb-3">
+                            <div class="cash-card card stretch stretch-full">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">${caisse.devise === 'USD' ? '💵' : '🇨🇩'} ${caisse.devise === 'USD' ? 'Caisse USD' : 'Caisse CDF'}</h6>
+                                    <span class="badge-actif">${caisse.responsable}</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="cash-balance text-center">${caisse.devise === 'USD' ? caisse.solde.toFixed(2) + ' USD' : caisse.solde.toLocaleString() + ' CDF'}</div>
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <button class="btn btn-sm btn-light-brand" onclick="viewCashDetails(${caisse.id})">
+                                            <i class="feather-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-light-brand" onclick="showCashOperations(${caisse.id})">
+                                            <i class="feather-list"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-primary" onclick="quickOperation(${caisse.id})">
+                                            <i class="feather-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+            
+            container.innerHTML = html;
+            updateCashStats();
+        }
+
+        function renderCashMovements() {
+            const tbody = document.getElementById('cashMovementsBody');
+            const start = (currentCashPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filteredCashMovements.slice(start, end);
+            
+            if (paginated.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center p-4">Aucun mouvement trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginated.forEach(m => {
+                    let typeBadge = '';
+                    if (m.type === 'entree') typeBadge = '<span class="badge-success">Entrée</span>';
+                    else if (m.type === 'sortie') typeBadge = '<span class="badge-danger">Sortie</span>';
+                    else typeBadge = '<span class="badge-info">Transfert</span>';
+                    
+                    const devise = m.caisse.includes('USD') ? 'USD' : 'CDF';
+                    
+                    html += `
+                        <tr>
+                            <td>${new Date(m.date).toLocaleDateString('fr-FR')}</td>
+                            <td>${m.caisse}</td>
+                            <td>${typeBadge}</td>
+                            <td>${m.description}</td>
+                            <td class="text-success fw-semibold">${m.type === 'entree' ? m.montant.toFixed(2) + ' ' + devise : '-'}</td>
+                            <td class="text-danger fw-semibold">${m.type === 'sortie' ? m.montant.toFixed(2) + ' ' + devise : '-'}</td>
+                            <td>${m.solde_apres.toFixed(2)} ${devise}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewCashMovement(${m.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editCashMovement(${m.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item text-danger" onclick="deleteCashMovement(${m.id})">
+                                            <i class="feather-trash-2"></i>Supprimer
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Pagination
+            const totalItems = filteredCashMovements.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            document.getElementById('cashMovementsInfo').textContent = 
+                totalItems > 0 ? `Affichage ${start+1}-${Math.min(end, totalItems)} sur ${totalItems} mouvements` : 'Aucun mouvement';
+            
+            renderCashPagination(totalPages);
+        }
+
+        function renderCashPagination(totalPages) {
+            const pagination = document.getElementById('cashMovementsPagination');
+            let html = '';
+            
+            if (totalPages > 0) {
+                html += `
+                    <li class="page-item ${currentCashPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeCashPage(${currentCashPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentCashPage - 1 && i <= currentCashPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentCashPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changeCashPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentCashPage - 2 || i === currentCashPage + 2) {
+                        html += `<li class="page-item disabled"><a class="page-link">...</a></li>`;
+                    }
+                }
+                
+                html += `
+                    <li class="page-item ${currentCashPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeCashPage(${currentCashPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changeCashPage(page) {
+            const totalPages = Math.ceil(filteredCashMovements.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentCashPage = page;
+                renderCashMovements();
+            }
+        }
+
+        function toggleCashOperationFields() {
+            const type = document.getElementById('cashOperationType').value;
+            const destField = document.getElementById('destinationCashField');
+            
+            if (type === 'transfert') {
+                destField.style.display = 'block';
+            } else {
+                destField.style.display = 'none';
+            }
+        }
+
+        function saveCashOperation() {
+            const type = document.getElementById('cashOperationType').value;
+            const caisseId = parseInt(document.getElementById('cashOperationCash').value);
+            const montant = parseFloat(document.getElementById('cashOperationAmount').value);
+            const date = document.getElementById('cashOperationDate').value;
+            const category = document.getElementById('cashOperationCategory').value;
+            const description = document.getElementById('cashOperationDescription').value;
+            const reference = document.getElementById('cashOperationReference').value || `OP-${cashMovementsData.length + 1}`;
+            
+            if (!montant || montant <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+            
+            // Trouver la caisse concernée
+            const caisse = caissesData.find(c => c.id == caisseId);
+            if (!caisse) return;
+            
+            if (type === 'transfert') {
+                const destId = parseInt(document.getElementById('destinationCash').value);
+                const destCaisse = caissesData.find(c => c.id == destId);
+                
+                if (!destCaisse) return;
+                
+                if (caisse.solde < montant) {
+                    alert('Solde insuffisant dans la caisse source');
+                    return;
+                }
+                
+                // Débiter la source
+                caisse.solde -= montant;
+                
+                // Créditer la destination
+                destCaisse.solde += montant;
+                
+                // Mouvement pour la source (sortie)
+                cashMovementsData.push({
+                    id: cashMovementsData.length + 1,
+                    date: date,
+                    caisse_id: caisse.id,
+                    caisse: caisse.site + ' - ' + (caisse.devise === 'USD' ? 'USD' : 'CDF'),
+                    type: 'sortie',
+                    category: 'transfert',
+                    description: `Transfert vers ${destCaisse.site} - ${description}`,
+                    montant: montant,
+                    solde_apres: caisse.solde,
+                    reference: reference,
+                    destination: destCaisse.site,
+                    created_by: "Admin"
+                });
+                
+                // Mouvement pour la destination (entrée)
+                cashMovementsData.push({
+                    id: cashMovementsData.length + 1,
+                    date: date,
+                    caisse_id: destCaisse.id,
+                    caisse: destCaisse.site + ' - ' + (destCaisse.devise === 'USD' ? 'USD' : 'CDF'),
+                    type: 'entree',
+                    category: 'transfert',
+                    description: `Transfert depuis ${caisse.site} - ${description}`,
+                    montant: montant,
+                    solde_apres: destCaisse.solde,
+                    reference: reference,
+                    source: caisse.site,
+                    created_by: "Admin"
+                });
+                
+                alert('Transfert effectué avec succès !');
+            } else {
+                // Entrée ou sortie simple
+                if (type === 'sortie' && caisse.solde < montant) {
+                    alert('Solde insuffisant dans cette caisse');
+                    return;
+                }
+                
+                const newMovement = {
+                    id: cashMovementsData.length + 1,
+                    date: date,
+                    caisse_id: caisse.id,
+                    caisse: caisse.site + ' - ' + (caisse.devise === 'USD' ? 'USD' : 'CDF'),
+                    type: type,
+                    category: category,
+                    description: description,
+                    montant: montant,
+                    solde_apres: type === 'entree' ? caisse.solde + montant : caisse.solde - montant,
+                    reference: reference,
+                    created_by: "Admin"
+                };
+                
+                if (type === 'entree') {
+                    caisse.solde += montant;
+                } else {
+                    caisse.solde -= montant;
+                }
+                
+                cashMovementsData.push(newMovement);
+                alert('Opération enregistrée avec succès !');
+            }
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCashModal'));
+            modal.hide();
+            
+            // Rafraîchir
+            loadCaisseSelects();
+            renderCaisses();
+            renderCashMovements();
+        }
+
+        function viewCashMovement(id) {
+            currentCashMovementId = id;
+            const movement = cashMovementsData.find(m => m.id === id);
+            if (!movement) return;
+            
+            document.getElementById('viewCashRef').textContent = movement.reference;
+            document.getElementById('viewCashDate').textContent = new Date(movement.date).toLocaleDateString('fr-FR');
+            
+            let typeText = '';
+            if (movement.type === 'entree') typeText = '<span class="badge-success">Entrée</span>';
+            else if (movement.type === 'sortie') typeText = '<span class="badge-danger">Sortie</span>';
+            else typeText = '<span class="badge-info">Transfert</span>';
+            document.getElementById('viewCashType').innerHTML = typeText;
+            
+            document.getElementById('viewCashCaisse').textContent = movement.caisse;
+            
+            const devise = movement.caisse.includes('USD') ? 'USD' : 'CDF';
+            document.getElementById('viewCashMontant').textContent = movement.montant.toFixed(2) + ' ' + devise;
+            
+            let catText = '';
+            switch(movement.category) {
+                case 'vente': catText = 'Vente'; break;
+                case 'depot': catText = 'Dépôt'; break;
+                case 'retrait': catText = 'Retrait'; break;
+                case 'paiement_fournisseur': catText = 'Paiement fournisseur'; break;
+                case 'salaire': catText = 'Salaire'; break;
+                case 'loyer': catText = 'Loyer'; break;
+                case 'transport': catText = 'Transport'; break;
+                case 'transfert': catText = 'Transfert'; break;
+                default: catText = movement.category;
+            }
+            document.getElementById('viewCashCategorie').textContent = catText;
+            
+            document.getElementById('viewCashSolde').textContent = movement.solde_apres.toFixed(2) + ' ' + devise;
+            document.getElementById('viewCashDescription').textContent = movement.description;
+            document.getElementById('viewCashPar').textContent = movement.created_by;
+            
+            const modal = new bootstrap.Modal(document.getElementById('viewCashModal'));
+            modal.show();
+        }
+
+        function editCashMovement(id) {
+            const movement = cashMovementsData.find(m => m.id === id);
+            if (!movement) return;
+            
+            document.getElementById('editCashOperationId').value = movement.id;
+            document.getElementById('editCashOperationType').value = movement.type;
+            document.getElementById('editCashOperationCash').value = movement.caisse;
+            document.getElementById('editCashOperationAmount').value = movement.montant;
+            document.getElementById('editCashOperationDate').value = movement.date;
+            document.getElementById('editCashOperationDescription').value = movement.description;
+            
+            const modal = new bootstrap.Modal(document.getElementById('editCashModal'));
+            modal.show();
+        }
+
+        function updateCashOperation() {
+            const id = parseInt(document.getElementById('editCashOperationId').value);
+            const index = cashMovementsData.findIndex(m => m.id === id);
+            
+            if (index !== -1) {
+                const oldMovement = cashMovementsData[index];
+                const oldMontant = oldMovement.montant;
+                const newMontant = parseFloat(document.getElementById('editCashOperationAmount').value);
+                const newDate = document.getElementById('editCashOperationDate').value;
+                const newDescription = document.getElementById('editCashOperationDescription').value;
+                
+                // Ajuster le solde de la caisse
+                const caisse = caissesData.find(c => c.id === oldMovement.caisse_id);
+                if (caisse) {
+                    if (oldMovement.type === 'entree') {
+                        caisse.solde = caisse.solde - oldMontant + newMontant;
+                    } else if (oldMovement.type === 'sortie') {
+                        caisse.solde = caisse.solde + oldMontant - newMontant;
+                    }
+                }
+                
+                // Mettre à jour le mouvement
+                cashMovementsData[index] = {
+                    ...oldMovement,
+                    montant: newMontant,
+                    date: newDate,
+                    description: newDescription,
+                    solde_apres: caisse ? caisse.solde : oldMovement.solde_apres
+                };
+                
+                alert('Opération mise à jour avec succès !');
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editCashModal'));
+                modal.hide();
+                
+                // Rafraîchir
+                renderCaisses();
+                renderCashMovements();
+            }
+        }
+
+        function deleteCashMovement(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette opération ?')) {
+                const index = cashMovementsData.findIndex(m => m.id === id);
+                if (index !== -1) {
+                    const movement = cashMovementsData[index];
+                    
+                    // Inverser l'effet sur la caisse
+                    const caisse = caissesData.find(c => c.id === movement.caisse_id);
+                    if (caisse) {
+                        if (movement.type === 'entree') {
+                            caisse.solde -= movement.montant;
+                        } else if (movement.type === 'sortie') {
+                            caisse.solde += movement.montant;
+                        }
+                    }
+                    
+                    cashMovementsData.splice(index, 1);
+                    
+                    alert('Opération supprimée avec succès !');
+                    
+                    // Rafraîchir
+                    renderCaisses();
+                    renderCashMovements();
+                }
+            }
+        }
+
+        function viewCashDetails(id) {
+            const caisse = caissesData.find(c => c.id === id);
+            if (caisse) {
+                alert(`Détails de la caisse ${caisse.site} - ${caisse.devise}\nSolde: ${caisse.devise === 'USD' ? caisse.solde.toFixed(2) + ' USD' : caisse.solde.toLocaleString() + ' CDF'}\nResponsable: ${caisse.responsable}`);
+            }
+        }
+
+        function showCashOperations(id) {
+            document.getElementById('caisseFilter').value = id;
+            filterCashMovements();
+        }
+
+        function quickOperation(id) {
+            document.getElementById('cashOperationCash').value = id;
+            const modal = new bootstrap.Modal(document.getElementById('addCashModal'));
+            modal.show();
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES DÉPENSES
+        // ================================================
+        
+        function filterDepenses(filterType) {
+            if (filterType === 'all') {
+                filteredDepenses = [...depensesData];
+            } else if (filterType === 'mois') {
+                const now = new Date();
+                const currentMonth = now.getMonth() + 1;
+                const currentYear = now.getFullYear();
+                filteredDepenses = depensesData.filter(d => {
+                    const dDate = new Date(d.date);
+                    return dDate.getMonth() + 1 === currentMonth && dDate.getFullYear() === currentYear;
+                });
+            } else {
+                filteredDepenses = depensesData.filter(d => d.categorie === filterType);
+            }
+            
+            currentDepensesPage = 1;
+            updateDepensesStats();
+            renderDepenses();
+        }
+
+        function updateDepensesStats() {
+            document.getElementById('totalDepenses').textContent = depensesData.length;
+            
+            const thisMonth = depensesData.filter(d => {
+                const dDate = new Date(d.date);
+                const now = new Date();
+                return dDate.getMonth() === now.getMonth() && dDate.getFullYear() === now.getFullYear();
+            }).length;
+            document.getElementById('depensesThisMonth').textContent = thisMonth;
+            
+            const totalMontantUSD = depensesData.reduce((sum, d) => {
+                return sum + (d.devise === 'USD' ? d.montant : d.montant / config.exchangeRate);
+            }, 0);
+            document.getElementById('montantTotalDepenses').textContent = totalMontantUSD.toFixed(2) + ' $';
+            
+            // Trouver la catégorie principale
+            const categories = {};
+            depensesData.forEach(d => {
+                categories[d.categorie] = (categories[d.categorie] || 0) + 1;
+            });
+            let mainCat = 'Loyer';
+            let maxCount = 0;
+            for (let cat in categories) {
+                if (categories[cat] > maxCount) {
+                    maxCount = categories[cat];
+                    mainCat = cat === 'loyer' ? 'Loyer' : 
+                             cat === 'salaire' ? 'Salaires' : 
+                             cat === 'electricite' ? 'Électricité' : 
+                             cat === 'eau' ? 'Eau' : cat;
+                }
+            }
+            document.getElementById('categoriePrincipale').textContent = mainCat;
+            
+            const moyenne = totalMontantUSD / 4; // Approximation sur 4 mois
+            document.getElementById('moyenneMensuelle').textContent = moyenne.toFixed(2) + ' $';
+        }
+
+        function renderDepenses() {
+            const tbody = document.getElementById('depensesTableBody');
+            const start = (currentDepensesPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filteredDepenses.slice(start, end);
+            
+            if (paginated.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center p-4">Aucune dépense trouvée</td></tr>';
+            } else {
+                let html = '';
+                paginated.forEach(d => {
+                    let modeLabel = '';
+                    switch(d.mode) {
+                        case 'caisse_usd': modeLabel = 'Caisse USD'; break;
+                        case 'caisse_cdf': modeLabel = 'Caisse CDF'; break;
+                        case 'banque_usd': modeLabel = 'Banque USD'; break;
+                        case 'banque_cdf': modeLabel = 'Banque CDF'; break;
+                        case 'mobile': modeLabel = 'Mobile Money'; break;
+                        default: modeLabel = d.mode;
+                    }
+                    
+                    html += `
+                        <tr>
+                            <td>${new Date(d.date).toLocaleDateString('fr-FR')}</td>
+                            <td><a href="javascript:void(0);" onclick="viewDepense(${d.id})">${d.reference}</a></td>
+                            <td>${d.categorie_label}</td>
+                            <td>${d.description}</td>
+                            <td>${d.site}</td>
+                            <td class="fw-semibold text-danger">${d.devise === 'USD' ? d.montant.toFixed(2) + ' USD' : d.montant.toLocaleString() + ' CDF'}</td>
+                            <td>${modeLabel}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewDepense(${d.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editDepense(${d.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item text-danger" onclick="deleteDepense(${d.id})">
+                                            <i class="feather-trash-2"></i>Supprimer
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Pagination
+            const totalItems = filteredDepenses.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            document.getElementById('depensesPaginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${start+1}-${Math.min(end, totalItems)} sur ${totalItems} dépenses` : 'Aucune dépense';
+            
+            renderDepensesPagination(totalPages);
+        }
+
+        function renderDepensesPagination(totalPages) {
+            const pagination = document.getElementById('depensesPagination');
+            let html = '';
+            
+            if (totalPages > 0) {
+                html += `
+                    <li class="page-item ${currentDepensesPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeDepensesPage(${currentDepensesPage - 1})">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentDepensesPage - 1 && i <= currentDepensesPage + 1)) {
+                        html += `
+                            <li class="page-item ${i === currentDepensesPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changeDepensesPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === currentDepensesPage - 2 || i === currentDepensesPage + 2) {
+                        html += `<li class="page-item disabled"><a class="page-link">...</a></li>`;
+                    }
+                }
+                
+                html += `
+                    <li class="page-item ${currentDepensesPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changeDepensesPage(${currentDepensesPage + 1})">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changeDepensesPage(page) {
+            const totalPages = Math.ceil(filteredDepenses.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentDepensesPage = page;
+                renderDepenses();
+            }
+        }
+
+        function saveDepense() {
+            const categorie = document.getElementById('depenseCategorie').value;
+            const siteId = parseInt(document.getElementById('depenseSite').value);
+            const mode = document.getElementById('depenseMode').value;
+            const montant = parseFloat(document.getElementById('depenseMontant').value);
+            const devise = document.getElementById('depenseDevise').value;
+            const date = document.getElementById('depenseDate').value;
+            const beneficiaire = document.getElementById('depenseBeneficiaire').value;
+            const description = document.getElementById('depenseDescription').value;
+            const reference = document.getElementById('depenseReference').value || `DEP-${depensesData.length + 1}`;
+            
+            if (!montant || montant <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+            
+            if (!description) {
+                alert('Veuillez entrer une description');
+                return;
+            }
+            
+            // Trouver le site
+            const siteMap = {
+                1: "Magasin Centre",
+                2: "Dépôt Nord",
+                3: "Bar Plage",
+                4: "Magasin Ouest",
+                5: "Boutique Express"
+            };
+            
+            // Mapper la catégorie
+            const categorieMap = {
+                'loyer': 'Loyer',
+                'salaire': 'Salaires',
+                'electricite': 'Électricité',
+                'eau': 'Eau',
+                'transport': 'Transport',
+                'communication': 'Communication',
+                'frais_bancaires': 'Frais bancaires',
+                'fournitures': 'Fournitures',
+                'entretien': 'Entretien',
+                'marketing': 'Marketing',
+                'taxe': 'Taxes',
+                'autre': 'Autre'
+            };
+            
+            const newDepense = {
+                id: depensesData.length + 1,
+                date: date,
+                reference: reference,
+                categorie: categorie,
+                categorie_label: categorieMap[categorie],
+                description: description,
+                site: siteMap[siteId],
+                site_id: siteId,
+                montant: montant,
+                devise: devise,
+                mode: mode,
+                beneficiaire: beneficiaire,
+                created_by: "Admin"
+            };
+            
+            depensesData.push(newDepense);
+            
+            // Mettre à jour la caisse concernée
+            if (mode === 'caisse_usd' && devise === 'USD') {
+                const caisse = caissesData.find(c => c.site === siteMap[siteId] && c.devise === 'USD');
+                if (caisse) {
+                    caisse.solde -= montant;
+                    
+                    // Ajouter un mouvement de caisse
+                    cashMovementsData.push({
+                        id: cashMovementsData.length + 1,
+                        date: date,
+                        caisse_id: caisse.id,
+                        caisse: caisse.site + ' - USD',
+                        type: 'sortie',
+                        category: categorie,
+                        description: description,
+                        montant: montant,
+                        solde_apres: caisse.solde,
+                        reference: reference,
+                        created_by: "Admin"
+                    });
+                }
+            } else if (mode === 'caisse_cdf' && devise === 'CDF') {
+                const caisse = caissesData.find(c => c.site === siteMap[siteId] && c.devise === 'CDF');
+                if (caisse) {
+                    caisse.solde -= montant;
+                    
+                    cashMovementsData.push({
+                        id: cashMovementsData.length + 1,
+                        date: date,
+                        caisse_id: caisse.id,
+                        caisse: caisse.site + ' - CDF',
+                        type: 'sortie',
+                        category: categorie,
+                        description: description,
+                        montant: montant,
+                        solde_apres: caisse.solde,
+                        reference: reference,
+                        created_by: "Admin"
+                    });
+                }
+            } else if (mode === 'banque_usd' && devise === 'USD') {
+                const banque = caissesData.find(c => c.site === 'Banque' && c.devise === 'USD');
+                if (banque) {
+                    banque.solde -= montant;
+                    
+                    cashMovementsData.push({
+                        id: cashMovementsData.length + 1,
+                        date: date,
+                        caisse_id: banque.id,
+                        caisse: 'Banque USD',
+                        type: 'sortie',
+                        category: categorie,
+                        description: description,
+                        montant: montant,
+                        solde_apres: banque.solde,
+                        reference: reference,
+                        created_by: "Admin"
+                    });
+                }
+            } else if (mode === 'banque_cdf' && devise === 'CDF') {
+                const banque = caissesData.find(c => c.site === 'Banque' && c.devise === 'CDF');
+                if (banque) {
+                    banque.solde -= montant;
+                    
+                    cashMovementsData.push({
+                        id: cashMovementsData.length + 1,
+                        date: date,
+                        caisse_id: banque.id,
+                        caisse: 'Banque CDF',
+                        type: 'sortie',
+                        category: categorie,
+                        description: description,
+                        montant: montant,
+                        solde_apres: banque.solde,
+                        reference: reference,
+                        created_by: "Admin"
+                    });
+                }
+            }
+            
+            alert('Dépense enregistrée avec succès !');
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addDepenseModal'));
+            modal.hide();
+            
+            // Rafraîchir
+            filterDepenses('all');
+            renderCaisses();
+            renderDepenses();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('addDepenseForm').reset();
+        }
+
+        function viewDepense(id) {
+            currentDepenseId = id;
+            const depense = depensesData.find(d => d.id === id);
+            if (!depense) return;
+            
+            document.getElementById('viewDepenseRef').textContent = depense.reference;
+            document.getElementById('viewDepenseDate').textContent = new Date(depense.date).toLocaleDateString('fr-FR');
+            document.getElementById('viewDepenseCategorie').textContent = depense.categorie_label;
+            document.getElementById('viewDepenseSite').textContent = depense.site;
+            document.getElementById('viewDepenseMontant').textContent = (depense.devise === 'USD' ? depense.montant.toFixed(2) + ' USD' : depense.montant.toLocaleString() + ' CDF');
+            
+            let modeLabel = '';
+            switch(depense.mode) {
+                case 'caisse_usd': modeLabel = 'Caisse USD'; break;
+                case 'caisse_cdf': modeLabel = 'Caisse CDF'; break;
+                case 'banque_usd': modeLabel = 'Banque USD'; break;
+                case 'banque_cdf': modeLabel = 'Banque CDF'; break;
+                case 'mobile': modeLabel = 'Mobile Money'; break;
+                default: modeLabel = depense.mode;
+            }
+            document.getElementById('viewDepenseMode').textContent = modeLabel;
+            document.getElementById('viewDepenseBeneficiaire').textContent = depense.beneficiaire || '-';
+            document.getElementById('viewDepensePar').textContent = depense.created_by;
+            document.getElementById('viewDepenseDescription').textContent = depense.description;
+            
+            const modal = new bootstrap.Modal(document.getElementById('viewDepenseModal'));
+            modal.show();
+        }
+
+        function editDepense(id) {
+            currentDepenseId = id;
+            const depense = depensesData.find(d => d.id === id);
+            if (!depense) return;
+            
+            document.getElementById('editDepenseId').value = depense.id;
+            document.getElementById('editDepenseCategorie').value = depense.categorie;
+            document.getElementById('editDepenseSite').value = depense.site_id;
+            document.getElementById('editDepenseMontant').value = depense.montant;
+            document.getElementById('editDepenseDevise').value = depense.devise;
+            document.getElementById('editDepenseDate').value = depense.date;
+            document.getElementById('editDepenseBeneficiaire').value = depense.beneficiaire || '';
+            document.getElementById('editDepenseDescription').value = depense.description;
+            
+            const modal = new bootstrap.Modal(document.getElementById('editDepenseModal'));
+            modal.show();
+            
+            // Fermer la vue si ouverte
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewDepenseModal'));
+            if (viewModal) {
+                viewModal.hide();
+            }
+        }
+
+        function editDepenseFromView() {
+            editDepense(currentDepenseId);
+        }
+
+        function updateDepense() {
+            const id = parseInt(document.getElementById('editDepenseId').value);
+            const index = depensesData.findIndex(d => d.id === id);
+            
+            if (index !== -1) {
+                const oldDepense = depensesData[index];
+                const newMontant = parseFloat(document.getElementById('editDepenseMontant').value);
+                const newCategorie = document.getElementById('editDepenseCategorie').value;
+                const newSiteId = parseInt(document.getElementById('editDepenseSite').value);
+                const newDate = document.getElementById('editDepenseDate').value;
+                const newDevise = document.getElementById('editDepenseDevise').value;
+                const newBeneficiaire = document.getElementById('editDepenseBeneficiaire').value;
+                const newDescription = document.getElementById('editDepenseDescription').value;
+                
+                const siteMap = {
+                    1: "Magasin Centre",
+                    2: "Dépôt Nord",
+                    3: "Bar Plage",
+                    4: "Magasin Ouest",
+                    5: "Boutique Express"
+                };
+                
+                const categorieMap = {
+                    'loyer': 'Loyer',
+                    'salaire': 'Salaires',
+                    'electricite': 'Électricité',
+                    'eau': 'Eau',
+                    'transport': 'Transport',
+                    'communication': 'Communication',
+                    'frais_bancaires': 'Frais bancaires',
+                    'fournitures': 'Fournitures',
+                    'entretien': 'Entretien',
+                    'marketing': 'Marketing',
+                    'taxe': 'Taxes',
+                    'autre': 'Autre'
+                };
+                
+                // Mettre à jour la dépense
+                depensesData[index] = {
+                    ...oldDepense,
+                    categorie: newCategorie,
+                    categorie_label: categorieMap[newCategorie],
+                    site_id: newSiteId,
+                    site: siteMap[newSiteId],
+                    montant: newMontant,
+                    devise: newDevise,
+                    date: newDate,
+                    beneficiaire: newBeneficiaire,
+                    description: newDescription
+                };
+                
+                alert('Dépense mise à jour avec succès !');
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editDepenseModal'));
+                modal.hide();
+                
+                // Rafraîchir
+                renderDepenses();
+            }
+        }
+
+        function deleteDepense(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette dépense ?')) {
+                const index = depensesData.findIndex(d => d.id === id);
+                if (index !== -1) {
+                    depensesData.splice(index, 1);
+                    alert('Dépense supprimée avec succès !');
+                    renderDepenses();
+                }
+            }
+        }
+
+        // ================================================
+        // FONCTIONS POUR LE CHANGE
+        // ================================================
+        
+        function loadChangeSelects() {
+            const sourceSelect = document.getElementById('changeSourceCash');
+            const destSelect = document.getElementById('changeDestCash');
+            
+            sourceSelect.innerHTML = '';
+            destSelect.innerHTML = '';
+            
+            caissesData.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.site} - ${c.devise === 'USD' ? 'USD' : 'CDF'} (Solde: ${c.devise === 'USD' ? c.solde.toFixed(2) : c.solde.toLocaleString()})`;
+                sourceSelect.appendChild(option.cloneNode(true));
+                destSelect.appendChild(option.cloneNode(true));
+            });
+        }
+        
+        function updateChangeCalculation() {
+            const from = document.getElementById('changeFrom').value;
+            const to = document.getElementById('changeTo').value;
+            const amount = parseFloat(document.getElementById('changeAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('changeRate').value) || config.exchangeRate;
+            
+            const receivedCurrency = document.getElementById('changeReceivedCurrency');
+            const receivedField = document.getElementById('changeReceived');
+            
+            if (from === 'USD' && to === 'CDF') {
+                receivedCurrency.textContent = 'CDF';
+                receivedField.value = (amount * rate).toLocaleString();
+            } else if (from === 'CDF' && to === 'USD') {
+                receivedCurrency.textContent = 'USD';
+                receivedField.value = (amount / rate).toFixed(2);
+            }
+        }
+
+        function openEditRateModal() {
+            document.getElementById('newRate').value = config.exchangeRate;
+            document.getElementById('rateDate').value = new Date().toISOString().split('T')[0];
+            const modal = new bootstrap.Modal(document.getElementById('editRateModal'));
+            modal.show();
+        }
+
+        function updateExchangeRate() {
+            const newRate = parseFloat(document.getElementById('newRate').value);
+            if (newRate && newRate > 0) {
+                config.exchangeRate = newRate;
+                config.lastRateUpdate = document.getElementById('rateDate').value;
+                config.rateUpdatedBy = "Admin";
+                
+                document.getElementById('currentExchangeRate').textContent = newRate.toLocaleString();
+                document.getElementById('currentExchangeRateDisplay').textContent = newRate.toLocaleString();
+                document.getElementById('lastRateUpdate').textContent = new Date(config.lastRateUpdate).toLocaleDateString('fr-FR');
+                
+                alert('Taux de change mis à jour avec succès !');
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editRateModal'));
+                modal.hide();
+            }
+        }
+
+        function saveChange() {
+            const from = document.getElementById('changeFrom').value;
+            const to = document.getElementById('changeTo').value;
+            const sourceCashId = parseInt(document.getElementById('changeSourceCash').value);
+            const destCashId = parseInt(document.getElementById('changeDestCash').value);
+            const amount = parseFloat(document.getElementById('changeAmount').value);
+            const rate = parseFloat(document.getElementById('changeRate').value);
+            const date = document.getElementById('changeDate').value;
+            const description = document.getElementById('changeDescription').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+            
+            // Trouver les caisses
+            const sourceCaisse = caissesData.find(c => c.id == sourceCashId);
+            const destCaisse = caissesData.find(c => c.id == destCashId);
+            
+            if (!sourceCaisse || !destCaisse) return;
+            
+            // Vérifier la cohérence des devises
+            if ((from === 'USD' && sourceCaisse.devise !== 'USD') || (from === 'CDF' && sourceCaisse.devise !== 'CDF')) {
+                alert('La devise de la caisse source ne correspond pas à la devise de départ');
+                return;
+            }
+            
+            if ((to === 'USD' && destCaisse.devise !== 'USD') || (to === 'CDF' && destCaisse.devise !== 'CDF')) {
+                alert('La devise de la caisse destination ne correspond pas à la devise d\'arrivée');
+                return;
+            }
+            
+            // Vérifier le solde
+            if (sourceCaisse.solde < amount) {
+                alert('Solde insuffisant dans la caisse source');
+                return;
+            }
+            
+            let montantRecu;
+            if (from === 'USD' && to === 'CDF') {
+                montantRecu = amount * rate;
+            } else {
+                montantRecu = amount / rate;
+            }
+            
+            // Débiter la source
+            sourceCaisse.solde -= amount;
+            
+            // Créditer la destination
+            destCaisse.solde += montantRecu;
+            
+            // Enregistrer l'opération
+            const newChange = {
+                id: changeData.length + 1,
+                date: date,
+                from: from,
+                to: to,
+                montant_source: amount,
+                montant_recu: montantRecu,
+                taux: rate,
+                description: description || 'Opération de change',
+                source_caisse: sourceCaisse.site + ' - ' + sourceCaisse.devise,
+                dest_caisse: destCaisse.site + ' - ' + destCaisse.devise,
+                created_by: "Admin"
+            };
+            
+            changeData.push(newChange);
+            
+            // Ajouter les mouvements de caisse
+            cashMovementsData.push({
+                id: cashMovementsData.length + 1,
+                date: date,
+                caisse_id: sourceCaisse.id,
+                caisse: sourceCaisse.site + ' - ' + sourceCaisse.devise,
+                type: 'sortie',
+                category: 'change',
+                description: `Change vers ${destCaisse.devise} - ${description}`,
+                montant: amount,
+                solde_apres: sourceCaisse.solde,
+                reference: `CH-${changeData.length}`,
+                created_by: "Admin"
+            });
+            
+            cashMovementsData.push({
+                id: cashMovementsData.length + 1,
+                date: date,
+                caisse_id: destCaisse.id,
+                caisse: destCaisse.site + ' - ' + destCaisse.devise,
+                type: 'entree',
+                category: 'change',
+                description: `Change depuis ${sourceCaisse.devise} - ${description}`,
+                montant: montantRecu,
+                solde_apres: destCaisse.solde,
+                reference: `CH-${changeData.length}`,
+                created_by: "Admin"
+            });
+            
+            alert('Opération de change effectuée avec succès !');
+            
+            // Rafraîchir
+            loadChangeSelects();
+            renderChangeTable();
+            renderCaisses();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('changeAmount').value = 100;
+            document.getElementById('changeDescription').value = '';
+            updateChangeCalculation();
+        }
+
+        function renderChangeTable() {
+            const tbody = document.getElementById('changeTableBody');
+            
+            if (changeData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center p-4">Aucune opération de change trouvée</td></tr>';
+            } else {
+                let html = '';
+                changeData.forEach(c => {
+                    html += `
+                        <tr>
+                            <td>${new Date(c.date).toLocaleDateString('fr-FR')}</td>
+                            <td><span class="badge-info">${c.from}</span></td>
+                            <td><span class="badge-success">${c.to}</span></td>
+                            <td>${c.montant_source.toFixed(2)} ${c.from}</td>
+                            <td>${c.to === 'USD' ? c.montant_recu.toFixed(2) : c.montant_recu.toLocaleString()} ${c.to}</td>
+                            <td>${c.taux.toLocaleString()}</td>
+                            <td>${c.description}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewChange(${c.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+        }
+
+        function viewChange(id) {
+            const change = changeData.find(c => c.id === id);
+            if (!change) return;
+            
+            document.getElementById('viewChangeDate').textContent = new Date(change.date).toLocaleDateString('fr-FR');
+            document.getElementById('viewChangeFrom').textContent = change.from;
+            document.getElementById('viewChangeTo').textContent = change.to;
+            document.getElementById('viewChangeMontantSource').textContent = change.montant_source.toFixed(2) + ' ' + change.from;
+            document.getElementById('viewChangeMontantRecu').textContent = (change.to === 'USD' ? change.montant_recu.toFixed(2) : change.montant_recu.toLocaleString()) + ' ' + change.to;
+            document.getElementById('viewChangeTaux').textContent = change.taux.toLocaleString();
+            document.getElementById('viewChangeDescription').textContent = change.description;
+            document.getElementById('viewChangeCaisses').innerHTML = `Source: ${change.source_caisse}<br>Destination: ${change.dest_caisse}`;
+            
+            const modal = new bootstrap.Modal(document.getElementById('viewChangeModal'));
+            modal.show();
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES INVENTAIRES
+        // ================================================
+        
+        function loadInventaireSelects() {
+            const caisseSelect = document.getElementById('inventaireCaisse');
+            caisseSelect.innerHTML = '';
+            
+            const siteId = document.getElementById('inventaireSite').value;
+            const siteCaisses = caissesData.filter(c => c.site_id == siteId);
+            
+            siteCaisses.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.devise === 'USD' ? 'USD' : 'CDF'} - Solde: ${c.devise === 'USD' ? c.solde.toFixed(2) : c.solde.toLocaleString()}`;
+                caisseSelect.appendChild(option);
+            });
+            
+            loadCaisseTheorique();
+        }
+
+        function loadSiteCaisses() {
+            loadInventaireSelects();
+        }
+
+        function loadCaisseTheorique() {
+            const caisseId = document.getElementById('inventaireCaisse').value;
+            const caisse = caissesData.find(c => c.id == caisseId);
+            
+            if (caisse) {
+                document.getElementById('soldeTheorique').value = caisse.devise === 'USD' ? caisse.solde.toFixed(2) : caisse.solde.toLocaleString();
+                document.getElementById('theoriqueCurrency').textContent = caisse.devise;
+                document.getElementById('reelCurrency').textContent = caisse.devise;
+                document.getElementById('soldeReel').value = caisse.solde;
+            }
+        }
+
+        function calculerEcart() {
+            const theoriqueText = document.getElementById('soldeTheorique').value;
+            const reel = parseFloat(document.getElementById('soldeReel').value) || 0;
+            
+            const theorique = parseFloat(theoriqueText.replace(/,/g, '')) || 0;
+            const ecart = reel - theorique;
+            
+            const ecartElement = document.getElementById('ecartMontant');
+            const badgeElement = document.getElementById('ecartBadge');
+            
+            ecartElement.textContent = (ecart > 0 ? '+' : '') + ecart.toFixed(2) + ' ' + document.getElementById('theoriqueCurrency').textContent;
+            
+            if (Math.abs(ecart) < 0.01) {
+                badgeElement.className = 'badge badge-info';
+                badgeElement.textContent = 'Équilibre';
+            } else if (ecart > 0) {
+                badgeElement.className = 'badge badge-surplus';
+                badgeElement.textContent = 'Surplus';
+            } else {
+                badgeElement.className = 'badge badge-manquant';
+                badgeElement.textContent = 'Manquant';
+            }
+        }
+
+        function saveInventaire() {
+            const siteId = parseInt(document.getElementById('inventaireSite').value);
+            const caisseId = parseInt(document.getElementById('inventaireCaisse').value);
+            const date = document.getElementById('inventaireDate').value;
+            const reel = parseFloat(document.getElementById('soldeReel').value);
+            const observations = document.getElementById('inventaireObservations').value;
+            const compteur1 = document.getElementById('compteur1').value;
+            const compteur2 = document.getElementById('compteur2').value;
+            const compteur3 = document.getElementById('compteur3').value;
+            
+            if (!reel || reel < 0) {
+                alert('Veuillez entrer un solde réel valide');
+                return;
+            }
+            
+            const caisse = caissesData.find(c => c.id == caisseId);
+            if (!caisse) return;
+            
+            const siteMap = {
+                1: "Magasin Centre",
+                2: "Dépôt Nord",
+                3: "Bar Plage",
+                4: "Magasin Ouest",
+                5: "Boutique Express"
+            };
+            
+            const theorique = caisse.solde;
+            const ecart = reel - theorique;
+            let statut = 'ok';
+            if (ecart > 0.01) statut = 'surplus';
+            else if (ecart < -0.01) statut = 'manquant';
+            
+            const compteurs = [compteur1, compteur2, compteur3].filter(c => c).join(', ');
+            
+            const newInventaire = {
+                id: inventairesData.length + 1,
+                date: date,
+                site: siteMap[siteId],
+                caisse_id: caisseId,
+                caisse: caisse.site + ' - ' + (caisse.devise === 'USD' ? 'USD' : 'CDF'),
+                theorique: theorique,
+                reel: reel,
+                ecart: ecart,
+                statut: statut,
+                compteurs: compteurs || "Admin",
+                observations: observations
+            };
+            
+            inventairesData.push(newInventaire);
+            
+            // Mettre à jour le solde de la caisse si écart
+            if (Math.abs(ecart) > 0.01) {
+                caisse.solde = reel;
+                
+                // Ajouter un mouvement d'ajustement
+                cashMovementsData.push({
+                    id: cashMovementsData.length + 1,
+                    date: date,
+                    caisse_id: caisse.id,
+                    caisse: caisse.site + ' - ' + (caisse.devise === 'USD' ? 'USD' : 'CDF'),
+                    type: ecart > 0 ? 'entree' : 'sortie',
+                    category: 'ajustement',
+                    description: `Ajustement inventaire: ${observations}`,
+                    montant: Math.abs(ecart),
+                    solde_apres: reel,
+                    reference: `INV-${inventairesData.length}`,
+                    created_by: "Admin"
+                });
+            }
+            
+            alert('Inventaire enregistré avec succès !');
+            
+            // Rafraîchir
+            renderInventaires();
+            renderCaisses();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('inventaireObservations').value = '';
+            document.getElementById('compteur1').value = '';
+            document.getElementById('compteur2').value = '';
+            document.getElementById('compteur3').value = '';
+        }
+
+        function renderInventaires() {
+            const tbody = document.getElementById('inventairesTableBody');
+            
+            if (inventairesData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center p-4">Aucun inventaire trouvé</td></tr>';
+            } else {
+                let html = '';
+                inventairesData.forEach(i => {
+                    let statutClass = '';
+                    let statutText = '';
+                    
+                    if (i.statut === 'ok') {
+                        statutClass = 'badge-info';
+                        statutText = 'Équilibre';
+                    } else if (i.statut === 'surplus') {
+                        statutClass = 'badge-surplus';
+                        statutText = 'Surplus';
+                    } else {
+                        statutClass = 'badge-manquant';
+                        statutText = 'Manquant';
+                    }
+                    
+                    const devise = i.caisse.includes('USD') ? 'USD' : 'CDF';
+                    
+                    html += `
+                        <tr>
+                            <td>${new Date(i.date).toLocaleDateString('fr-FR')}</td>
+                            <td>${i.site}</td>
+                            <td>${i.caisse}</td>
+                            <td>${devise === 'USD' ? i.theorique.toFixed(2) : i.theorique.toLocaleString()} ${devise}</td>
+                            <td>${devise === 'USD' ? i.reel.toFixed(2) : i.reel.toLocaleString()} ${devise}</td>
+                            <td class="${i.ecart > 0 ? 'text-success' : i.ecart < 0 ? 'text-danger' : ''} fw-semibold">
+                                ${i.ecart > 0 ? '+' : ''}${i.ecart.toFixed(2)} ${devise}
+                            </td>
+                            <td><span class="${statutClass}">${statutText}</span></td>
+                            <td>${i.compteurs}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewInventaire(${i.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+        }
+
+        function viewInventaire(id) {
+            const inventaire = inventairesData.find(i => i.id === id);
+            if (!inventaire) return;
+            
+            document.getElementById('viewInventaireDate').textContent = new Date(inventaire.date).toLocaleDateString('fr-FR');
+            document.getElementById('viewInventaireSite').textContent = inventaire.site;
+            document.getElementById('viewInventaireCaisse').textContent = inventaire.caisse;
+            
+            const devise = inventaire.caisse.includes('USD') ? 'USD' : 'CDF';
+            document.getElementById('viewInventaireTheorique').textContent = (devise === 'USD' ? inventaire.theorique.toFixed(2) : inventaire.theorique.toLocaleString()) + ' ' + devise;
+            document.getElementById('viewInventaireReel').textContent = (devise === 'USD' ? inventaire.reel.toFixed(2) : inventaire.reel.toLocaleString()) + ' ' + devise;
+            document.getElementById('viewInventaireEcart').textContent = (inventaire.ecart > 0 ? '+' : '') + inventaire.ecart.toFixed(2) + ' ' + devise;
+            document.getElementById('viewInventaireObservations').textContent = inventaire.observations || '-';
+            document.getElementById('viewInventaireCompteurs').textContent = inventaire.compteurs || '-';
+            
+            const modal = new bootstrap.Modal(document.getElementById('viewInventaireModal'));
+            modal.show();
+        }
+
+        // ================================================
+        // FONCTIONS POUR LES RAPPORTS
+        // ================================================
+        
+        function generateReport(type) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Rapport', text: `Génération du rapport ${type}... (Simulation)`, confirmButtonColor: '#3454d1' });
+            } else { alert(`Génération du rapport ${type}... (Simulation)`); }
+        }
+
+        function generateCustomReport() {
+            const type = document.getElementById('reportType').value;
+            const from = document.getElementById('reportDateFrom').value;
+            const to = document.getElementById('reportDateTo').value;
+            const site = document.getElementById('reportSite').value;
+            
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Rapport personnalisé', text: `Génération: ${type} du ${from} au ${to} pour le site ${site}... (Simulation)`, confirmButtonColor: '#3454d1' });
+            } else { alert(`Génération du rapport personnalisé...`); }
+        }
+
+        // ================================================
+        // FONCTIONS D'EXPORT
+        // ================================================
+        
+        function exportData(type) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Export', text: `Export des données ${type} en cours... (Simulation)`, confirmButtonColor: '#3454d1' });
+            } else { alert(`Export des données ${type}...`); }
+        }
+
+        function printData(type) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Impression', text: `Impression des données ${type}... (Simulation)`, confirmButtonColor: '#3454d1' });
+            } else { alert(`Impression des données ${type}...`); }
+        }
+
+        // ================================================
+        // INITIALISATION AU CHARGEMENT DE LA PAGE
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la navigation
+            document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            
+            // Lire l'onglet depuis l'URL (?tab=rapports, etc.)
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            const validTabs = ['caisses', 'depenses', 'change', 'inventaires', 'rapports'];
+            const initialTab = validTabs.includes(tabParam) ? tabParam : 'caisses';
+            
+            showFinancesTab(initialTab);
+            
+            // Initialiser le taux de change
+            document.getElementById('currentExchangeRate').textContent = config.exchangeRate.toLocaleString();
+            document.getElementById('currentExchangeRateDisplay').textContent = config.exchangeRate.toLocaleString();
+            document.getElementById('lastRateUpdate').textContent = new Date(config.lastRateUpdate).toLocaleDateString('fr-FR');
+            
+            // Initialiser la date du jour
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('cashOperationDate').value = today;
+            document.getElementById('depenseDate').value = today;
+            document.getElementById('changeDate').value = today;
+            document.getElementById('inventaireDate').value = today;
+        });
+    </script>
+</body>
+
+</html>

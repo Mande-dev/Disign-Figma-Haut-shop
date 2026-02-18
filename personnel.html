@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion du Personnel" />
+    <meta name="keyword" content="gestion, employés, utilisateurs, personnel, rh, comptes" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Gestion du Personnel</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles généraux */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+
+        /* Badges de statut */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-cdi {
+            background-color: #e8f0fe;
+            color: #0d47a1;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-cdd {
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-stage {
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        /* Badges de rôles utilisateur */
+        .badge-admin {
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-gestionnaire {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-caissier {
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-comptable {
+            background-color: #e8f0fe;
+            color: #1a5f7a;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-auditeur {
+            background-color: #fce4e4;
+            color: #b71c1c;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        /* Badge compte */
+        .badge-compte-existent {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.25rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .badge-pas-compte {
+            background-color: #f5f5f5;
+            color: #9e9e9e;
+            padding: 0.25rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Pagination */
+        .pagination-custom {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination-custom .page-item .page-link {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+        }
+        .pagination-custom .page-item.disabled .page-link {
+            background-color: #f5f5f5;
+            color: #aaa;
+        }
+
+        /* Navigation */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        /* Onglets personnalisés */
+        .personnel-tabs {
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        .personnel-tabs .nav-link {
+            color: #666;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: none;
+            border-bottom: 2px solid transparent;
+        }
+        .personnel-tabs .nav-link:hover {
+            border-bottom-color: #3454d1;
+            color: #3454d1;
+        }
+        .personnel-tabs .nav-link.active {
+            border-bottom-color: #3454d1;
+            color: #3454d1;
+            background: transparent;
+        }
+
+        /* Indicateur de lien */
+        .link-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #f0f9ff;
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0369a1;
+            cursor: pointer;
+        }
+        .link-indicator i {
+            font-size: 0.8rem;
+        }
+        .link-indicator:hover {
+            background-color: #e0f2fe;
+        }
+
+        /* Cartes de statistiques */
+        .stats-card {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .stats-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion du Personnel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">5</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">3 employés</span> sans compte utilisateur
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">2 contrats</span> arrivent à expiration
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Gestion du Personnel</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPersonnelModal">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouvel Employé</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- [ Statistiques ] start -->
+            <div class="row">
+                <div class="col-xxl-3 col-md-6">
+                    <div class="card stats-card stretch stretch-full" onclick="filterData('statut', 'all')">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start justify-content-between mb-4">
+                                <div class="d-flex gap-4 align-items-center">
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-dark counter" id="totalEmployes">0</div>
+                                        <h3 class="fs-13 fw-semibold">Total Employés</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-12 text-muted">Actifs / Inactifs</span>
+                                <span class="fs-12 text-dark fw-semibold" id="statsActifs">0 / 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-6">
+                    <div class="card stats-card stretch stretch-full" onclick="filterData('compte', 'avec')">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start justify-content-between mb-4">
+                                <div class="d-flex gap-4 align-items-center">
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M15 3h4a2 2 0 0 1 2 2v4"></path>
+                                            <path d="M10 14l9-9"></path>
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-dark counter" id="totalAvecCompte">0</div>
+                                        <h3 class="fs-13 fw-semibold">Avec compte</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="fs-12 text-muted" id="statsSansCompte">0 sans accès</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-6">
+                    <div class="card stats-card stretch stretch-full" onclick="filterData('contrat', 'cdi')">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start justify-content-between mb-4">
+                                <div class="d-flex gap-4 align-items-center">
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5V7L16 2H6.5A2.5 2.5 0 0 0 4 4.5z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-dark counter" id="totalCDI">0</div>
+                                        <h3 class="fs-13 fw-semibold">CDI</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="fs-12 text-muted" id="statsTemporaires">0 temporaires</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-6">
+                    <div class="card stats-card stretch stretch-full" onclick="filterData('alerte', 'expiration')">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start justify-content-between mb-4">
+                                <div class="d-flex gap-4 align-items-center">
+                                    <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-dark counter" id="totalAlertes">2</div>
+                                        <h3 class="fs-13 fw-semibold">Alertes</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="fs-12 text-muted">Contrats à renouveler</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Statistiques ] end -->
+
+            <!-- [ Onglets ] start -->
+            <ul class="nav personnel-tabs" id="personnelTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab" onclick="switchView('all')">
+                        <i class="feather-list me-2"></i>Tous
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="employes-tab" data-bs-toggle="tab" data-bs-target="#employes" type="button" role="tab" onclick="switchView('employes')">
+                        <i class="feather-user me-2"></i>Employés
+                    </button>
+                </li>
+            <!--    <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="utilisateurs-tab" data-bs-toggle="tab" data-bs-target="#utilisateurs" type="button" role="tab" onclick="switchView('utilisateurs')">
+                        <i class="feather-users me-2"></i>Utilisateurs
+                    </button>
+                </li>  -->
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="sanscompte-tab" data-bs-toggle="tab" data-bs-target="#sanscompte" type="button" role="tab" onclick="switchView('sanscompte')">
+                        <i class="feather-user-x me-2"></i>Sans compte
+                    </button>
+                </li>
+            </ul>
+
+            <!-- [ Contenu des onglets ] start -->
+            <div class="tab-content">
+                <!-- Onglet Tous -->
+                <div class="tab-pane fade show active" id="all" role="tabpanel">
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Personnel (Employés et Utilisateurs)</h5>
+                                    <div class="card-header-action">
+                                        <div class="dropdown">
+                                            <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                                <i class="feather-more-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="exportData()">
+                                                    <i class="feather-download"></i>Exporter
+                                                </a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="printData()">
+                                                    <i class="feather-printer"></i>Imprimer
+                                                </a>
+                                                <div class="dropdown-divider"></div>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="generateRapport()">
+                                                    <i class="feather-bar-chart-2"></i>Générer rapport RH
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                                            <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                            <input type="text" class="form-control" placeholder="Rechercher un employé..." id="searchEmployesInput" onkeyup="handleSearch()" />
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <div class="dropdown filter-dropdown">
+                                                <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                    <i class="feather-filter me-2"></i>
+                                                    <span>Filtrer</span>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-end" style="max-height: 400px; overflow-y: auto;">
+                                                    <h6 class="dropdown-header">Par statut</h6>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('statut', 'all')">Tous</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('statut', 'actif')">Actifs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('statut', 'inactif')">Inactifs</a>
+                                                    
+                                                    <div class="dropdown-divider"></div>
+                                                    <h6 class="dropdown-header">Par type de contrat</h6>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('contrat', 'cdi')">CDI</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('contrat', 'cdd')">CDD</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('contrat', 'stage')">Stagiaires</a>
+                                                    
+                                                    <div class="dropdown-divider"></div>
+                                                    <h6 class="dropdown-header">Par rôle utilisateur</h6>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('role', 'admin')">Administrateurs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('role', 'gestionnaire')">Gestionnaires</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('role', 'caissier')">Caissiers</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('role', 'comptable')">Comptables</a>
+                                                    
+                                                    <div class="dropdown-divider"></div>
+                                                    <h6 class="dropdown-header">Par statut compte</h6>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('compte', 'avec')">Avec compte</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item" onclick="filterData('compte', 'sans')">Sans compte</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" id="allTable">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Personne</th>
+                                                    <th>Contact</th>
+                                                    <th>Site</th>
+                                                    <th>Type</th>
+                                                    <th>Statut</th>
+                                                    <th>Compte</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="allTableBody">
+                                                <!-- Données dynamiques -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="allPaginationInfo">Affichage 0-0 sur 0</p>
+                                        <ul class="pagination pagination-custom mb-0" id="allPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Employés uniquement -->
+                <div class="tab-pane fade" id="employes" role="tabpanel">
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Liste des employés</h5>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Employé</th>
+                                                    <th>Poste</th>
+                                                    <th>Contact</th>
+                                                    <th>Site</th>
+                                                    <th>Contrat</th>
+                                                    <th>Compte</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="employesTableBody">
+                                                <!-- Données dynamiques -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="employesPaginationInfo">Affichage 0-0 sur 0</p>
+                                        <ul class="pagination pagination-custom mb-0" id="employesPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Utilisateurs uniquement -->
+                <div class="tab-pane fade" id="utilisateurs" role="tabpanel">
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Liste des utilisateurs</h5>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Utilisateur</th>
+                                                    <th>Email</th>
+                                                    <th>Rôle</th>
+                                                    <th>Site</th>
+                                                    <th>Employé lié</th>
+                                                    <th>Dernière connexion</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="utilisateursTableBody">
+                                                <!-- Données dynamiques -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="utilisateursPaginationInfo">Affichage 0-0 sur 0</p>
+                                        <ul class="pagination pagination-custom mb-0" id="utilisateursPagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Sans compte -->
+                <div class="tab-pane fade" id="sanscompte" role="tabpanel">
+                    <div class="row">
+                        <div class="col-xxl-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-header">
+                                    <h5 class="card-title">Employés sans compte utilisateur</h5>
+                                    <div class="card-header-action">
+                                        <button class="btn btn-sm btn-success" onclick="creerComptesPourTous()">
+                                            <i class="feather-user-plus"></i> Créer des comptes
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr class="border-b">
+                                                    <th>Employé</th>
+                                                    <th>Poste</th>
+                                                    <th>Contact</th>
+                                                    <th>Site</th>
+                                                    <th>Contrat</th>
+                                                    <th class="text-end">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="sanscompteTableBody">
+                                                <!-- Données dynamiques -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="fs-12 text-muted mb-0" id="sanscomptePaginationInfo">Affichage 0-0 sur 0</p>
+                                        <ul class="pagination pagination-custom mb-0" id="sanscomptePagination">
+                                            <!-- Pagination -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Contenu des onglets ] end -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER/MODIFIER EMPLOYÉ -->
+    <div class="modal fade" id="addPersonnelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Ajouter un employé</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Stepper / Progress bar -->
+                    <div class="mb-4">
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary" id="formProgress" style="width: 50%;" role="progressbar"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span class="badge bg-primary" id="step1Badge">1. Infos personnelles</span>
+                            <span class="badge bg-light text-dark" id="step2Badge">2. Contrat & RH</span>
+                            <span class="badge bg-light text-dark" id="step3Badge">3. Compte utilisateur</span>
+                        </div>
+                    </div>
+
+                    <form id="personnelForm">
+                        <!-- Étape 1 : Infos personnelles -->
+                        <div id="step1">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nom complet <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="formNom" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Genre</label>
+                                    <select class="form-select" id="formGenre">
+                                        <option value="">Sélectionner...</option>
+                                        <option value="M">Masculin</option>
+                                        <option value="F">Féminin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date de naissance</label>
+                                    <input type="date" class="form-control" id="formDateNaissance">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Lieu de naissance</label>
+                                    <input type="text" class="form-control" id="formLieuNaissance" placeholder="Ex: Kinshasa">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Téléphone <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="formTelephone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email personnel</label>
+                                    <input type="email" class="form-control" id="formEmailPerso">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Adresse</label>
+                                <textarea class="form-control" id="formAdresse" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Étape 2 : Contrat & RH -->
+                        <div id="step2" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Site d'affectation <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="formSite" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Magasin Centre">Magasin Centre</option>
+                                        <option value="Dépôt Nord">Dépôt Nord</option>
+                                        <option value="Bar Plage">Bar Plage</option>
+                                        <option value="Boutique Express">Boutique Express</option>
+                                        <option value="Magasin Ouest">Magasin Ouest</option>
+                                        <option value="Bar Kalemie">Bar Kalemie</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Poste <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="formPoste" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="caissier">Caissier / Caissière</option>
+                                        <option value="vendeur">Vendeur / Vendeuse</option>
+                                        <option value="manutention">Manutentionnaire</option>
+                                        <option value="livreur">Livreur</option>
+                                        <option value="gestionnaire">Gestionnaire de site</option>
+                                        <option value="comptable">Comptable</option>
+                                        <option value="gardien">Gardien / Agent de sécurité</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Type de contrat <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="formContrat" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="cdi">CDI (Contrat à durée indéterminée)</option>
+                                        <option value="cdd">CDD (Contrat à durée déterminée)</option>
+                                        <option value="stage">Stage</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Salaire de base</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="formSalaire" placeholder="350000">
+                                        <span class="input-group-text">CDF</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date d'embauche</label>
+                                    <input type="date" class="form-control" id="formDateEmbauche">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date fin contrat</label>
+                                    <input type="date" class="form-control" id="formDateFin" placeholder="Si CDD/stage">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Numéro CNSS</label>
+                                    <input type="text" class="form-control" id="formCnss">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Numéro d'identification</label>
+                                    <input type="text" class="form-control" id="formIdNumber" placeholder="Généré automatiquement" readonly>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="formActif" checked>
+                                    <label class="form-check-label" for="formActif">Employé actif</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 3 : Compte utilisateur -->
+                        <div id="step3" style="display: none;">
+                            <div class="alert alert-info">
+                                <i class="feather-info"></i> Créez un compte pour permettre à cet employé de se connecter à l'application.
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="formCreerCompte" onchange="toggleCompteFields()">
+                                    <label class="form-check-label" for="formCreerCompte">Créer un compte utilisateur</label>
+                                </div>
+                            </div>
+
+                            <div id="compteFields" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email de connexion</label>
+                                        <input type="email" class="form-control" id="formEmailCompte" placeholder="connexion@hauteshop.cd">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Mot de passe</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="formPassword" placeholder="********">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="genererMotDePasse()">
+                                                <i class="feather-key"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Rôle</label>
+                                        <select class="form-select" id="formRole">
+                                            <option value="">Sélectionner...</option>
+                                            <option value="admin">Administrateur</option>
+                                            <option value="gestionnaire">Gestionnaire de site</option>
+                                            <option value="caissier">Caissier / Vendeur</option>
+                                            <option value="comptable">Comptable</option>
+                                            <option value="auditeur">Auditeur</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Confirmer mot de passe</label>
+                                        <input type="password" class="form-control" id="formPasswordConfirm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 p-3 bg-light rounded">
+                                <small class="text-muted">
+                                    <i class="feather-info"></i> 
+                                    Le rôle détermine les permissions dans l'application. 
+                                    <a href="#" onclick="voirRoles(); return false;">Voir détails des rôles</a>
+                                </small>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="formId">
+                        <input type="hidden" id="formType" value="employe"> <!-- employe ou utilisateur seul -->
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" id="prevStepBtn" onclick="prevStep()" style="display: none;">
+                        <i class="feather-arrow-left"></i> Précédent
+                    </button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="nextStepBtn" onclick="nextStep()">Suivant</button>
+                    <button type="button" class="btn btn-success" id="saveBtn" onclick="savePersonnel()" style="display: none;">
+                        <i class="feather-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR DÉTAILS -->
+    <div class="modal fade" id="viewPersonnelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fiche complète</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="assets/images/avatar/avatar-placeholder.png" alt="avatar" class="img-fluid rounded-circle mb-3" width="120" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                            <h5 id="viewNom">Jean Makambo</h5>
+                            <p class="text-muted" id="viewPoste">Caissier</p>
+                            <span id="viewStatutBadge" class="badge-actif">Actif</span>
+                            
+                            <hr>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editFromView()">
+                                    <i class="feather-edit-2"></i> Modifier
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" id="viewCreerCompteBtn" onclick="creerCompteFromView()" style="display: none;">
+                                    <i class="feather-user-plus"></i> Créer un compte
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <ul class="nav nav-tabs" id="viewTabs" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active" id="viewInfoTab" data-bs-toggle="tab" data-bs-target="#viewInfo">Informations</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="viewContratTab" data-bs-toggle="tab" data-bs-target="#viewContrat">Contrat & RH</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="viewCompteTab" data-bs-toggle="tab" data-bs-target="#viewCompte">Compte utilisateur</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="viewActiviteTab" data-bs-toggle="tab" data-bs-target="#viewActivite">Activité</button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content p-3">
+                                <!-- Info perso -->
+                                <div class="tab-pane fade show active" id="viewInfo">
+                                    <table class="table table-borderless">
+                                        <tr><td width="140">Nom complet</td><td><strong id="viewNomComplet">-</strong></td></tr>
+                                        <tr><td>Genre</td><td id="viewGenre">-</td></tr>
+                                        <tr><td>Date naissance</td><td id="viewDateNaiss">-</td></tr>
+                                        <tr><td>Lieu naissance</td><td id="viewLieuNaiss">-</td></tr>
+                                        <tr><td>Téléphone</td><td id="viewTel">-</td></tr>
+                                        <tr><td>Email personnel</td><td id="viewEmailPerso">-</td></tr>
+                                        <tr><td>Adresse</td><td id="viewAdresse">-</td></tr>
+                                    </table>
+                                </div>
+                                
+                                <!-- Contrat -->
+                                <div class="tab-pane fade" id="viewContrat">
+                                    <table class="table table-borderless">
+                                        <tr><td width="140">Site</td><td id="viewSite">-</td></tr>
+                                        <tr><td>Poste</td><td id="viewPosteContrat">-</td></tr>
+                                        <tr><td>Contrat</td><td><span id="viewContratType" class="badge-cdi">-</span></td></tr>
+                                        <tr><td>Salaire</td><td id="viewSalaire">-</td></tr>
+                                        <tr><td>Date embauche</td><td id="viewDateEmbauche">-</td></tr>
+                                        <tr><td>Date fin</td><td id="viewDateFin">-</td></tr>
+                                        <tr><td>CNSS</td><td id="viewCnss">-</td></tr>
+                                        <tr><td>ID Employé</td><td id="viewIdNumber">-</td></tr>
+                                    </table>
+                                </div>
+                                
+                                <!-- Compte -->
+                                <div class="tab-pane fade" id="viewCompte">
+                                    <div id="viewCompteContent">
+                                        <p class="text-muted">Chargement...</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Activité -->
+                                <div class="tab-pane fade" id="viewActivite">
+                                    <table class="table table-borderless">
+                                        <tr><td width="140">Dernière connexion</td><td id="viewLastLogin">-</td></tr>
+                                        <tr><td>Ventes (mois)</td><td id="viewVentes">-</td></tr>
+                                        <tr><td>CA généré</td><td id="viewCA">-</td></tr>
+                                        <tr><td>Présence</td><td id="viewPresence">-</td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // DONNÉES
+        // ================================================
+        
+        // Employés
+        let employesData = [
+            { 
+                id: 1, 
+                nom: "Jean Makambo", 
+                genre: "M",
+                date_naissance: "1990-05-15",
+                lieu_naissance: "Kinshasa",
+                telephone: "+243 81 234 5678", 
+                email_perso: "jean.makambo@email.com",
+                adresse: "Av. Lumumba, 123, Kinshasa",
+                site: "Magasin Centre",
+                poste: "caissier",
+                poste_label: "Caissier",
+                contrat: "cdi",
+                contrat_label: "CDI",
+                salaire: 350000,
+                date_embauche: "2024-01-15",
+                date_fin: null,
+                cnss: "123456789",
+                id_number: "EMP-001",
+                statut: "actif",
+                date_creation: "2024-01-15"
+            },
+            { 
+                id: 2, 
+                nom: "Pierre Kalala", 
+                genre: "M",
+                date_naissance: "1988-03-22",
+                lieu_naissance: "Lubumbashi",
+                telephone: "+243 82 345 6789", 
+                email_perso: "pierre.kalala@email.com",
+                adresse: "Av. du Commerce, 45, Goma",
+                site: "Dépôt Nord",
+                poste: "gestionnaire",
+                poste_label: "Gestionnaire",
+                contrat: "cdi",
+                contrat_label: "CDI",
+                salaire: 550000,
+                date_embauche: "2023-10-01",
+                date_fin: null,
+                cnss: "987654321",
+                id_number: "EMP-002",
+                statut: "actif",
+                date_creation: "2023-10-01"
+            },
+            { 
+                id: 3, 
+                nom: "Marie Kapinga", 
+                genre: "F",
+                date_naissance: "1995-11-10",
+                lieu_naissance: "Bukavu",
+                telephone: "+243 83 456 7890", 
+                email_perso: "marie.kapinga@email.com",
+                adresse: "Plage de Kivu, Bukavu",
+                site: "Bar Plage",
+                poste: "caissier",
+                poste_label: "Caissière",
+                contrat: "cdi",
+                contrat_label: "CDI",
+                salaire: 350000,
+                date_embauche: "2024-02-20",
+                date_fin: null,
+                cnss: "456789123",
+                id_number: "EMP-003",
+                statut: "actif",
+                date_creation: "2024-02-20"
+            },
+            { 
+                id: 4, 
+                nom: "Pauline Kahindo", 
+                genre: "F",
+                date_naissance: "1992-07-30",
+                lieu_naissance: "Goma",
+                telephone: "+243 84 567 8901", 
+                email_perso: "pauline.kahindo@email.com",
+                adresse: "Av. des Oliviers, Lubumbashi",
+                site: "Boutique Express",
+                poste: "vendeur",
+                poste_label: "Vendeuse",
+                contrat: "stage",
+                contrat_label: "Stage",
+                salaire: 150000,
+                date_embauche: "2024-03-10",
+                date_fin: "2024-06-10",
+                cnss: "",
+                id_number: "EMP-004",
+                statut: "actif",
+                date_creation: "2024-03-10"
+            },
+            { 
+                id: 5, 
+                nom: "Joseph Lumbu", 
+                genre: "M",
+                date_naissance: "1975-09-05",
+                lieu_naissance: "Matadi",
+                telephone: "+243 85 678 9012", 
+                email_perso: "",
+                adresse: "Quartier Mvuzi, Matadi",
+                site: "Magasin Ouest",
+                poste: "gardien",
+                poste_label: "Gardien",
+                contrat: "cdi",
+                contrat_label: "CDI",
+                salaire: 200000,
+                date_embauche: "2023-05-10",
+                date_fin: null,
+                cnss: "321654987",
+                id_number: "EMP-005",
+                statut: "actif",
+                date_creation: "2023-05-10"
+            },
+            { 
+                id: 6, 
+                nom: "Alice Mbuyi", 
+                genre: "F",
+                date_naissance: "1985-12-18",
+                lieu_naissance: "Kinshasa",
+                telephone: "+243 86 789 0123", 
+                email_perso: "alice.mbuyi@email.com",
+                adresse: "Av. de la Poste, Kinshasa",
+                site: "Magasin Centre",
+                poste: "gestionnaire",
+                poste_label: "Gestionnaire",
+                contrat: "cdi",
+                contrat_label: "CDI",
+                salaire: 550000,
+                date_embauche: "2022-10-01",
+                date_fin: null,
+                cnss: "159753456",
+                id_number: "EMP-006",
+                statut: "actif",
+                date_creation: "2022-10-01"
+            }
+        ];
+
+        // Utilisateurs
+        let utilisateursData = [
+            { 
+                id: 101, 
+                employe_id: 1,
+                nom: "Jean Makambo",
+                email: "jean.makambo@hauteshop.cd", 
+                password: "hashed_pwd",
+                role: "caissier", 
+                role_label: "Caissier",
+                site: "Magasin Centre",
+                statut: "actif",
+                derniere_connexion: "2024-06-10 14:30",
+                date_creation: "2024-01-15"
+            },
+            { 
+                id: 102, 
+                employe_id: 2,
+                nom: "Pierre Kalala",
+                email: "pierre.kalala@hauteshop.cd", 
+                password: "hashed_pwd",
+                role: "gestionnaire", 
+                role_label: "Gestionnaire",
+                site: "Dépôt Nord",
+                statut: "actif",
+                derniere_connexion: "2024-06-09 09:15",
+                date_creation: "2023-10-01"
+            },
+            { 
+                id: 103, 
+                employe_id: 3,
+                nom: "Marie Kapinga",
+                email: "marie.kapinga@hauteshop.cd", 
+                password: "hashed_pwd",
+                role: "caissier", 
+                role_label: "Caissière",
+                site: "Bar Plage",
+                statut: "actif",
+                derniere_connexion: "2024-06-10 11:00",
+                date_creation: "2024-02-20"
+            },
+            { 
+                id: 104, 
+                employe_id: 6,
+                nom: "Alice Mbuyi",
+                email: "alice.mbuyi@hauteshop.cd", 
+                password: "hashed_pwd",
+                role: "gestionnaire", 
+                role_label: "Gestionnaire",
+                site: "Magasin Centre",
+                statut: "actif",
+                derniere_connexion: "2024-06-10 08:45",
+                date_creation: "2022-10-01"
+            },
+            { 
+                id: 105, 
+                employe_id: null,
+                nom: "Sophie Kabeya",
+                email: "sophie.kabeya@consultant.cd", 
+                password: "hashed_pwd",
+                role: "auditeur", 
+                role_label: "Auditeur",
+                site: "",
+                statut: "actif",
+                derniere_connexion: "2024-06-08 10:00",
+                date_creation: "2024-05-05"
+            }
+        ];
+
+        // Variables globales
+        let currentView = 'all'; // all, employes, utilisateurs, sanscompte
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let currentItemId = null;
+        let formStep = 1;
+
+        // ================================================
+        // FONCTIONS DE NAVIGATION
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // STATISTIQUES
+        // ================================================
+        function updateStatistics() {
+            const total = employesData.length;
+            const actifs = employesData.filter(e => e.statut === 'actif').length;
+            const inactifs = total - actifs;
+            
+            const avecCompte = employesData.filter(e => 
+                utilisateursData.some(u => u.employe_id === e.id)
+            ).length;
+            
+            const cdi = employesData.filter(e => e.contrat === 'cdi').length;
+            const temporaires = employesData.filter(e => ['cdd', 'stage'].includes(e.contrat)).length;
+            
+            document.getElementById('totalEmployes').textContent = total;
+            document.getElementById('statsActifs').textContent = `${actifs} / ${inactifs}`;
+            document.getElementById('totalAvecCompte').textContent = avecCompte;
+            document.getElementById('statsSansCompte').textContent = `${total - avecCompte} sans accès`;
+            document.getElementById('totalCDI').textContent = cdi;
+            document.getElementById('statsTemporaires').textContent = `${temporaires} temporaires`;
+        }
+
+        // ================================================
+        // FONCTIONS DE FILTRAGE
+        // ================================================
+        function filterData(type, value) {
+            console.log(`Filtrage par ${type}: ${value}`);
+            // Réinitialiser la page
+            currentPage = 1;
+            
+            // Appliquer le filtre selon la vue actuelle
+            if (currentView === 'all') {
+                renderAllTable();
+            } else if (currentView === 'employes') {
+                renderEmployesTable();
+            } else if (currentView === 'utilisateurs') {
+                renderUtilisateursTable();
+            } else if (currentView === 'sanscompte') {
+                renderSansCompteTable();
+            }
+        }
+
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            console.log(`Recherche: ${searchTerm}`);
+            // Implémenter la recherche
+        }
+
+        // ================================================
+        // CHANGEMENT DE VUE
+        // ================================================
+        function switchView(view) {
+            currentView = view;
+            currentPage = 1;
+            
+            // Mettre à jour les tableaux
+            if (view === 'all') {
+                renderAllTable();
+            } else if (view === 'employes') {
+                renderEmployesTable();
+            } else if (view === 'utilisateurs') {
+                renderUtilisateursTable();
+            } else if (view === 'sanscompte') {
+                renderSansCompteTable();
+            }
+        }
+
+        // ================================================
+        // RENDU DES TABLEAUX
+        // ================================================
+        
+        // Tableau "Tous" (fusion employés + utilisateurs sans employé)
+        function renderAllTable() {
+            const tbody = document.getElementById('allTableBody');
+            
+            // Fusionner les données : tous les employés + utilisateurs sans employé
+            let allItems = [];
+            
+            // Ajouter tous les employés
+            employesData.forEach(emp => {
+                const compte = utilisateursData.find(u => u.employe_id === emp.id);
+                allItems.push({
+                    type: 'employe',
+                    id: emp.id,
+                    nom: emp.nom,
+                    telephone: emp.telephone,
+                    email: compte ? compte.email : emp.email_perso || '-',
+                    site: emp.site,
+                    poste: emp.poste_label,
+                    statut: emp.statut,
+                    aCompte: !!compte,
+                    compteInfo: compte
+                });
+            });
+            
+            // Ajouter les utilisateurs sans employé
+            utilisateursData.forEach(user => {
+                if (!user.employe_id) {
+                    allItems.push({
+                        type: 'utilisateur',
+                        id: user.id,
+                        nom: user.nom,
+                        telephone: '-',
+                        email: user.email,
+                        site: user.site || 'Tous les sites',
+                        role: user.role_label,
+                        statut: user.statut,
+                        aCompte: true,
+                        compteInfo: user
+                    });
+                }
+            });
+            
+            // Pagination
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = allItems.slice(start, end);
+            
+            if (paginatedItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucune donnée</td></tr>';
+            } else {
+                let html = '';
+                paginatedItems.forEach(item => {
+                    const statutClass = item.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    
+                    if (item.type === 'employe') {
+                        html += `
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="assets/images/avatar/avatar-placeholder.png" class="avatar-sm rounded-circle" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                                        <div>
+                                            <a href="javascript:void(0);" class="fw-semibold" onclick="viewPersonnel('employe', ${item.id})">${item.nom}</a>
+                                            <span class="fs-11 text-muted d-block">${item.poste}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>${item.telephone}<br><small>${item.email}</small></td>
+                                <td>${item.site}</td>
+                                <td><span class="badge bg-light text-dark">Employé</span></td>
+                                <td><span class="${statutClass}">${item.statut === 'actif' ? 'Actif' : 'Inactif'}</span></td>
+                                <td>
+                                    ${item.aCompte ? 
+                                        '<span class="badge-compte-existent"><i class="feather-check"></i> Compte</span>' : 
+                                        '<span class="badge-pas-compte"><i class="feather-user-x"></i> Pas de compte</span>'}
+                                </td>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                            <i class="feather-more-vertical"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="viewPersonnel('employe', ${item.id})">
+                                                <i class="feather-eye"></i>Voir
+                                            </a>
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="editPersonnel('employe', ${item.id})">
+                                                <i class="feather-edit-2"></i>Modifier
+                                            </a>
+                                            ${!item.aCompte ? 
+                                                `<a href="javascript:void(0);" class="dropdown-item text-success" onclick="creerCompte(${item.id})">
+                                                    <i class="feather-user-plus"></i>Créer compte
+                                                </a>` : ''
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        html += `
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="assets/images/avatar/avatar-placeholder.png" class="avatar-sm rounded-circle" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                                        <div>
+                                            <a href="javascript:void(0);" class="fw-semibold" onclick="viewPersonnel('utilisateur', ${item.id})">${item.nom}</a>
+                                            <span class="fs-11 text-muted d-block">${item.role}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>-<br><small>${item.email}</small></td>
+                                <td>${item.site}</td>
+                                <td><span class="badge bg-primary bg-opacity-10 text-primary">Utilisateur seul</span></td>
+                                <td><span class="${statutClass}">${item.statut === 'actif' ? 'Actif' : 'Inactif'}</span></td>
+                                <td><span class="badge-compte-existent"><i class="feather-check"></i> Compte</span></td>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                            <i class="feather-more-vertical"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="viewPersonnel('utilisateur', ${item.id})">
+                                                <i class="feather-eye"></i>Voir
+                                            </a>
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="editPersonnel('utilisateur', ${item.id})">
+                                                <i class="feather-edit-2"></i>Modifier
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Pagination
+            document.getElementById('allPaginationInfo').textContent = 
+                `Affichage ${start+1}-${Math.min(end, allItems.length)} sur ${allItems.length}`;
+        }
+
+        // Tableau Employés
+        function renderEmployesTable() {
+            const tbody = document.getElementById('employesTableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = employesData.slice(start, end);
+            
+            if (paginated.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucun employé</td></tr>';
+            } else {
+                let html = '';
+                paginated.forEach(emp => {
+                    const aCompte = utilisateursData.some(u => u.employe_id === emp.id);
+                    const statutClass = emp.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    
+                    let contratClass = '';
+                    switch(emp.contrat) {
+                        case 'cdi': contratClass = 'badge-cdi'; break;
+                        case 'cdd': contratClass = 'badge-cdd'; break;
+                        case 'stage': contratClass = 'badge-stage'; break;
+                    }
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="assets/images/avatar/avatar-placeholder.png" class="avatar-sm rounded-circle" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewPersonnel('employe', ${emp.id})">${emp.nom}</a>
+                                        <span class="fs-11 text-muted d-block">${emp.id_number}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${emp.poste_label}</td>
+                            <td>${emp.telephone}<br><small>${emp.email_perso || '-'}</small></td>
+                            <td>${emp.site}</td>
+                            <td><span class="${contratClass}">${emp.contrat_label}</span></td>
+                            <td>
+                                ${aCompte ? 
+                                    '<span class="badge-compte-existent"><i class="feather-check"></i> Oui</span>' : 
+                                    '<span class="badge-pas-compte"><i class="feather-x"></i> Non</span>'}
+                            </td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewPersonnel('employe', ${emp.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editPersonnel('employe', ${emp.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        ${!aCompte ? 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-success" onclick="creerCompte(${emp.id})">
+                                                <i class="feather-user-plus"></i>Créer compte
+                                            </a>` : 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-info" onclick="voirCompte(${emp.id})">
+                                                <i class="feather-user-check"></i>Voir compte
+                                            </a>`
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            document.getElementById('employesPaginationInfo').textContent = 
+                `Affichage ${start+1}-${Math.min(end, employesData.length)} sur ${employesData.length}`;
+        }
+
+        // Tableau Utilisateurs
+        function renderUtilisateursTable() {
+            const tbody = document.getElementById('utilisateursTableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = utilisateursData.slice(start, end);
+            
+            if (paginated.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-4">Aucun utilisateur</td></tr>';
+            } else {
+                let html = '';
+                paginated.forEach(user => {
+                    const employeLie = employesData.find(e => e.id === user.employe_id);
+                    
+                    let roleClass = '';
+                    switch(user.role) {
+                        case 'admin': roleClass = 'badge-admin'; break;
+                        case 'gestionnaire': roleClass = 'badge-gestionnaire'; break;
+                        case 'caissier': roleClass = 'badge-caissier'; break;
+                        case 'comptable': roleClass = 'badge-comptable'; break;
+                        case 'auditeur': roleClass = 'badge-auditeur'; break;
+                    }
+                    
+                    const statutClass = user.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="assets/images/avatar/avatar-placeholder.png" class="avatar-sm rounded-circle" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewPersonnel('utilisateur', ${user.id})">${user.nom}</a>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${user.email}</td>
+                            <td><span class="badge-role ${roleClass}">${user.role_label}</span></td>
+                            <td>${user.site || 'Tous les sites'}</td>
+                            <td>${employeLie ? 
+                                `<span class="link-indicator" onclick="viewPersonnel('employe', ${employeLie.id})">
+                                    <i class="feather-user"></i> ${employeLie.nom}
+                                </span>` : 
+                                '<span class="text-muted">Aucun</span>'}
+                            </td>
+                            <td>${user.derniere_connexion || 'Jamais'}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewPersonnel('utilisateur', ${user.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editPersonnel('utilisateur', ${user.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="resetUserPassword(${user.id})">
+                                            <i class="feather-key"></i>Réinit. mot de passe
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            document.getElementById('utilisateursPaginationInfo').textContent = 
+                `Affichage ${start+1}-${Math.min(end, utilisateursData.length)} sur ${utilisateursData.length}`;
+        }
+
+        // Tableau Sans compte
+        function renderSansCompteTable() {
+            const tbody = document.getElementById('sanscompteTableBody');
+            const sansCompte = employesData.filter(emp => 
+                !utilisateursData.some(u => u.employe_id === emp.id)
+            );
+            
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = sansCompte.slice(start, end);
+            
+            if (paginated.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4">Tous les employés ont un compte</td></tr>';
+            } else {
+                let html = '';
+                paginated.forEach(emp => {
+                    let contratClass = '';
+                    switch(emp.contrat) {
+                        case 'cdi': contratClass = 'badge-cdi'; break;
+                        case 'cdd': contratClass = 'badge-cdd'; break;
+                        case 'stage': contratClass = 'badge-stage'; break;
+                    }
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="assets/images/avatar/avatar-placeholder.png" class="avatar-sm rounded-circle" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';"
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewPersonnel('employe', ${emp.id})">${emp.nom}</a>
+                                        <span class="fs-11 text-muted d-block">${emp.id_number}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${emp.poste_label}</td>
+                            <td>${emp.telephone}</td>
+                            <td>${emp.site}</td>
+                            <td><span class="${contratClass}">${emp.contrat_label}</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-success" onclick="creerCompte(${emp.id})">
+                                    <i class="feather-user-plus"></i> Créer compte
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            document.getElementById('sanscomptePaginationInfo').textContent = 
+                `Affichage ${start+1}-${Math.min(end, sansCompte.length)} sur ${sansCompte.length}`;
+        }
+
+        // ================================================
+        // GESTION DU FORMULAIRE MULTI-ÉTAPES
+        // ================================================
+        function nextStep() {
+            if (formStep === 1) {
+                // Valider étape 1
+                const nom = document.getElementById('formNom').value;
+                const tel = document.getElementById('formTelephone').value;
+                
+                if (!nom || !tel) {
+                    alert('Veuillez remplir les champs obligatoires');
+                    return;
+                }
+                
+                // Passer à l'étape 2
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+                document.getElementById('step1Badge').className = 'badge bg-success';
+                document.getElementById('step2Badge').className = 'badge bg-primary';
+                document.getElementById('formProgress').style.width = '75%';
+                document.getElementById('prevStepBtn').style.display = 'inline-block';
+                formStep = 2;
+                
+            } else if (formStep === 2) {
+                // Valider étape 2
+                const site = document.getElementById('formSite').value;
+                const poste = document.getElementById('formPoste').value;
+                const contrat = document.getElementById('formContrat').value;
+                
+                if (!site || !poste || !contrat) {
+                    alert('Veuillez remplir les champs obligatoires');
+                    return;
+                }
+                
+                // Générer ID employé si nécessaire
+                if (!document.getElementById('formIdNumber').value) {
+                    const newId = employesData.length + 1;
+                    document.getElementById('formIdNumber').value = `EMP-${newId.toString().padStart(3, '0')}`;
+                }
+                
+                // Passer à l'étape 3
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('step3').style.display = 'block';
+                document.getElementById('step2Badge').className = 'badge bg-success';
+                document.getElementById('step3Badge').className = 'badge bg-primary';
+                document.getElementById('formProgress').style.width = '100%';
+                document.getElementById('nextStepBtn').style.display = 'none';
+                document.getElementById('saveBtn').style.display = 'inline-block';
+                formStep = 3;
+            }
+        }
+
+        function prevStep() {
+            if (formStep === 2) {
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('step1').style.display = 'block';
+                document.getElementById('step1Badge').className = 'badge bg-primary';
+                document.getElementById('step2Badge').className = 'badge bg-light text-dark';
+                document.getElementById('formProgress').style.width = '50%';
+                document.getElementById('prevStepBtn').style.display = 'none';
+                formStep = 1;
+                
+            } else if (formStep === 3) {
+                document.getElementById('step3').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+                document.getElementById('step2Badge').className = 'badge bg-primary';
+                document.getElementById('step3Badge').className = 'badge bg-light text-dark';
+                document.getElementById('formProgress').style.width = '75%';
+                document.getElementById('nextStepBtn').style.display = 'inline-block';
+                document.getElementById('saveBtn').style.display = 'none';
+                formStep = 2;
+            }
+        }
+
+        function toggleCompteFields() {
+            const createCompte = document.getElementById('formCreerCompte').checked;
+            document.getElementById('compteFields').style.display = createCompte ? 'block' : 'none';
+        }
+
+        function genererMotDePasse() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$';
+            let password = '';
+            for (let i = 0; i < 10; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('formPassword').value = password;
+            document.getElementById('formPasswordConfirm').value = password;
+        }
+
+        // ================================================
+        // FONCTIONS CRUD
+        // ================================================
+        
+        function savePersonnel() {
+            const nom = document.getElementById('formNom').value;
+            const telephone = document.getElementById('formTelephone').value;
+            
+            // Créer l'employé
+            const newEmploye = {
+                id: employesData.length + 1,
+                nom: nom,
+                genre: document.getElementById('formGenre').value,
+                date_naissance: document.getElementById('formDateNaissance').value,
+                lieu_naissance: document.getElementById('formLieuNaissance').value,
+                telephone: telephone,
+                email_perso: document.getElementById('formEmailPerso').value,
+                adresse: document.getElementById('formAdresse').value,
+                site: document.getElementById('formSite').value,
+                poste: document.getElementById('formPoste').value,
+                poste_label: document.getElementById('formPoste').options[
+                    document.getElementById('formPoste').selectedIndex
+                ].text,
+                contrat: document.getElementById('formContrat').value,
+                contrat_label: document.getElementById('formContrat').options[
+                    document.getElementById('formContrat').selectedIndex
+                ].text,
+                salaire: document.getElementById('formSalaire').value || 0,
+                date_embauche: document.getElementById('formDateEmbauche').value || new Date().toISOString().split('T')[0],
+                date_fin: document.getElementById('formDateFin').value || null,
+                cnss: document.getElementById('formCnss').value || '',
+                id_number: document.getElementById('formIdNumber').value,
+                statut: document.getElementById('formActif').checked ? 'actif' : 'inactif',
+                date_creation: new Date().toISOString().split('T')[0]
+            };
+            
+            employesData.push(newEmploye);
+            
+            // Créer le compte si demandé
+            if (document.getElementById('formCreerCompte').checked) {
+                const roleSelect = document.getElementById('formRole');
+                const role = roleSelect.value || 'caissier';
+                const roleLabel = roleSelect.options[roleSelect.selectedIndex]?.text || 'Caissier';
+                
+                const newUser = {
+                    id: utilisateursData.length + 101,
+                    employe_id: newEmploye.id,
+                    nom: nom,
+                    email: document.getElementById('formEmailCompte').value || 
+                           `${nom.toLowerCase().replace(/\s+/g, '.')}@hauteshop.cd`,
+                    password: "hashed_" + (document.getElementById('formPassword').value || 'password123'),
+                    role: role,
+                    role_label: roleLabel,
+                    site: newEmploye.site,
+                    statut: 'actif',
+                    derniere_connexion: 'Jamais',
+                    date_creation: new Date().toISOString().split('T')[0]
+                };
+                
+                utilisateursData.push(newUser);
+            }
+            
+            // Réinitialiser le formulaire
+            document.getElementById('personnelForm').reset();
+            document.getElementById('formIdNumber').value = '';
+            document.getElementById('compteFields').style.display = 'none';
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addPersonnelModal'));
+            modal.hide();
+            
+            // Mettre à jour les affichages
+            formStep = 1;
+            updateStatistics();
+            renderAllTable();
+            
+            alert('Employé ajouté avec succès !');
+        }
+
+        function viewPersonnel(type, id) {
+            currentItemId = id;
+            
+            if (type === 'employe') {
+                const emp = employesData.find(e => e.id === id);
+                const compte = utilisateursData.find(u => u.employe_id === id);
+                
+                if (emp) {
+                    // Remplir les infos
+                    document.getElementById('viewNom').textContent = emp.nom;
+                    document.getElementById('viewPoste').textContent = emp.poste_label;
+                    
+                    document.getElementById('viewStatutBadge').className = 
+                        emp.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    document.getElementById('viewStatutBadge').textContent = 
+                        emp.statut === 'actif' ? 'Actif' : 'Inactif';
+                    
+                    // Info perso
+                    document.getElementById('viewNomComplet').textContent = emp.nom;
+                    document.getElementById('viewGenre').textContent = emp.genre === 'M' ? 'Masculin' : emp.genre === 'F' ? 'Féminin' : '-';
+                    document.getElementById('viewDateNaiss').textContent = emp.date_naissance || '-';
+                    document.getElementById('viewLieuNaiss').textContent = emp.lieu_naissance || '-';
+                    document.getElementById('viewTel').textContent = emp.telephone;
+                    document.getElementById('viewEmailPerso').textContent = emp.email_perso || '-';
+                    document.getElementById('viewAdresse').textContent = emp.adresse || '-';
+                    
+                    // Contrat
+                    document.getElementById('viewSite').textContent = emp.site;
+                    document.getElementById('viewPosteContrat').textContent = emp.poste_label;
+                    
+                    const contratSpan = document.getElementById('viewContratType');
+                    contratSpan.className = '';
+                    switch(emp.contrat) {
+                        case 'cdi': contratSpan.className = 'badge-cdi'; break;
+                        case 'cdd': contratSpan.className = 'badge-cdd'; break;
+                        case 'stage': contratSpan.className = 'badge-stage'; break;
+                    }
+                    contratSpan.textContent = emp.contrat_label;
+                    
+                    document.getElementById('viewSalaire').textContent = 
+                        emp.salaire ? `${emp.salaire.toLocaleString()} CDF` : '-';
+                    document.getElementById('viewDateEmbauche').textContent = emp.date_embauche || '-';
+                    document.getElementById('viewDateFin').textContent = emp.date_fin || '-';
+                    document.getElementById('viewCnss').textContent = emp.cnss || '-';
+                    document.getElementById('viewIdNumber').textContent = emp.id_number;
+                    
+                    // Compte
+                    const compteDiv = document.getElementById('viewCompteContent');
+                    if (compte) {
+                        let roleClass = '';
+                        switch(compte.role) {
+                            case 'admin': roleClass = 'badge-admin'; break;
+                            case 'gestionnaire': roleClass = 'badge-gestionnaire'; break;
+                            case 'caissier': roleClass = 'badge-caissier'; break;
+                            case 'comptable': roleClass = 'badge-comptable'; break;
+                        }
+                        
+                        compteDiv.innerHTML = `
+                            <div class="alert alert-success">
+                                <i class="feather-check-circle"></i> Compte actif
+                            </div>
+                            <table class="table table-borderless">
+                                <tr><td>Email</td><td><strong>${compte.email}</strong></td></tr>
+                                <tr><td>Rôle</td><td><span class="badge-role ${roleClass}">${compte.role_label}</span></td></tr>
+                                <tr><td>Dernière connexion</td><td>${compte.derniere_connexion || 'Jamais'}</td></tr>
+                                <tr><td>Date création</td><td>${compte.date_creation || '-'}</td></tr>
+                            </table>
+                        `;
+                        document.getElementById('viewCreerCompteBtn').style.display = 'none';
+                    } else {
+                        compteDiv.innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="feather-alert-triangle"></i> Cet employé n'a pas de compte
+                            </div>
+                        `;
+                        document.getElementById('viewCreerCompteBtn').style.display = 'block';
+                    }
+                    
+                    // Activité
+                    document.getElementById('viewLastLogin').textContent = compte?.derniere_connexion || '-';
+                    document.getElementById('viewVentes').textContent = emp.poste === 'caissier' ? '234' : '-';
+                    document.getElementById('viewCA').textContent = emp.poste === 'caissier' ? '3 250 000 CDF' : '-';
+                    document.getElementById('viewPresence').textContent = '22/24 jours';
+                }
+                
+            } else {
+                // Utilisateur seul
+                const user = utilisateursData.find(u => u.id === id);
+                
+                if (user) {
+                    document.getElementById('viewNom').textContent = user.nom;
+                    document.getElementById('viewPoste').textContent = user.role_label;
+                    document.getElementById('viewStatutBadge').className = 
+                        user.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    document.getElementById('viewStatutBadge').textContent = 
+                        user.statut === 'actif' ? 'Actif' : 'Inactif';
+                    
+                    // Info perso (pas de données RH)
+                    document.getElementById('viewNomComplet').textContent = user.nom;
+                    document.getElementById('viewGenre').textContent = '-';
+                    document.getElementById('viewDateNaiss').textContent = '-';
+                    document.getElementById('viewLieuNaiss').textContent = '-';
+                    document.getElementById('viewTel').textContent = '-';
+                    document.getElementById('viewEmailPerso').textContent = user.email;
+                    document.getElementById('viewAdresse').textContent = '-';
+                    
+                    // Contrat (pas applicable)
+                    document.getElementById('viewSite').textContent = user.site || 'Tous';
+                    document.getElementById('viewPosteContrat').textContent = user.role_label;
+                    document.getElementById('viewContratType').className = 'badge bg-secondary';
+                    document.getElementById('viewContratType').textContent = 'N/A';
+                    document.getElementById('viewSalaire').textContent = '-';
+                    document.getElementById('viewDateEmbauche').textContent = '-';
+                    document.getElementById('viewDateFin').textContent = '-';
+                    document.getElementById('viewCnss').textContent = '-';
+                    document.getElementById('viewIdNumber').textContent = `UID-${user.id}`;
+                    
+                    // Compte (c'est lui-même)
+                    let roleClass = '';
+                    switch(user.role) {
+                        case 'admin': roleClass = 'badge-admin'; break;
+                        case 'gestionnaire': roleClass = 'badge-gestionnaire'; break;
+                        case 'caissier': roleClass = 'badge-caissier'; break;
+                        case 'comptable': roleClass = 'badge-comptable'; break;
+                    }
+                    
+                    document.getElementById('viewCompteContent').innerHTML = `
+                        <div class="alert alert-info">
+                            <i class="feather-user"></i> Utilisateur sans employé lié
+                        </div>
+                        <table class="table table-borderless">
+                            <tr><td>Email</td><td><strong>${user.email}</strong></td></tr>
+                            <tr><td>Rôle</td><td><span class="badge-role ${roleClass}">${user.role_label}</span></td></tr>
+                            <tr><td>Dernière connexion</td><td>${user.derniere_connexion || 'Jamais'}</td></tr>
+                            <tr><td>Date création</td><td>${user.date_creation || '-'}</td></tr>
+                        </table>
+                    `;
+                    document.getElementById('viewCreerCompteBtn').style.display = 'none';
+                    
+                    // Activité
+                    document.getElementById('viewLastLogin').textContent = user.derniere_connexion || '-';
+                    document.getElementById('viewVentes').textContent = '-';
+                    document.getElementById('viewCA').textContent = '-';
+                    document.getElementById('viewPresence').textContent = '-';
+                }
+            }
+            
+            const modal = new bootstrap.Modal(document.getElementById('viewPersonnelModal'));
+            modal.show();
+        }
+
+        function editPersonnel(type, id) {
+            // Réinitialiser le formulaire
+            document.getElementById('personnelForm').reset();
+            formStep = 1;
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'none';
+            document.getElementById('step1Badge').className = 'badge bg-primary';
+            document.getElementById('step2Badge').className = 'badge bg-light text-dark';
+            document.getElementById('step3Badge').className = 'badge bg-light text-dark';
+            document.getElementById('formProgress').style.width = '50%';
+            document.getElementById('prevStepBtn').style.display = 'none';
+            document.getElementById('nextStepBtn').style.display = 'inline-block';
+            document.getElementById('saveBtn').style.display = 'none';
+            
+            document.getElementById('modalTitle').textContent = 'Modifier';
+            
+            if (type === 'employe') {
+                const emp = employesData.find(e => e.id === id);
+                if (emp) {
+                    document.getElementById('formNom').value = emp.nom;
+                    document.getElementById('formGenre').value = emp.genre || '';
+                    document.getElementById('formDateNaissance').value = emp.date_naissance || '';
+                    document.getElementById('formLieuNaissance').value = emp.lieu_naissance || '';
+                    document.getElementById('formTelephone').value = emp.telephone;
+                    document.getElementById('formEmailPerso').value = emp.email_perso || '';
+                    document.getElementById('formAdresse').value = emp.adresse || '';
+                    document.getElementById('formSite').value = emp.site;
+                    document.getElementById('formPoste').value = emp.poste;
+                    document.getElementById('formContrat').value = emp.contrat;
+                    document.getElementById('formSalaire').value = emp.salaire;
+                    document.getElementById('formDateEmbauche').value = emp.date_embauche || '';
+                    document.getElementById('formDateFin').value = emp.date_fin || '';
+                    document.getElementById('formCnss').value = emp.cnss || '';
+                    document.getElementById('formIdNumber').value = emp.id_number;
+                    document.getElementById('formActif').checked = emp.statut === 'actif';
+                }
+            } else {
+                // Utilisateur seul (simplifié)
+                const user = utilisateursData.find(u => u.id === id);
+                if (user) {
+                    document.getElementById('formNom').value = user.nom;
+                    document.getElementById('formEmailPerso').value = user.email;
+                    document.getElementById('formSite').value = user.site || '';
+                    document.getElementById('formType').value = 'utilisateur';
+                    // etc.
+                }
+            }
+            
+            const modal = new bootstrap.Modal(document.getElementById('addPersonnelModal'));
+            modal.show();
+        }
+
+        function editFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewPersonnelModal'));
+            viewModal.hide();
+            
+            setTimeout(() => {
+                // Déterminer le type à partir du contexte
+                editPersonnel('employe', currentItemId);
+            }, 500);
+        }
+
+        function creerCompte(employeId) {
+            const emp = employesData.find(e => e.id === employeId);
+            
+            if (emp && confirm(`Voulez-vous créer un compte pour ${emp.nom} ?`)) {
+                const newId = utilisateursData.length + 101;
+                
+                const newUser = {
+                    id: newId,
+                    employe_id: emp.id,
+                    nom: emp.nom,
+                    email: `${emp.nom.toLowerCase().replace(/\s+/g, '.')}@hauteshop.cd`,
+                    password: "hashed_temp123",
+                    role: emp.poste === 'caissier' ? 'caissier' : 
+                           emp.poste === 'gestionnaire' ? 'gestionnaire' : 'auditeur',
+                    role_label: emp.poste === 'caissier' ? 'Caissier' : 
+                                emp.poste === 'gestionnaire' ? 'Gestionnaire' : 'Auditeur',
+                    site: emp.site,
+                    statut: 'actif',
+                    derniere_connexion: 'Jamais',
+                    date_creation: new Date().toISOString().split('T')[0]
+                };
+                
+                utilisateursData.push(newUser);
+                
+                alert(`Compte créé avec succès !\nEmail: ${newUser.email}\nMot de passe temporaire: temp123`);
+                
+                // Rafraîchir les vues
+                renderAllTable();
+                renderEmployesTable();
+                renderSansCompteTable();
+            }
+        }
+
+        function creerCompteFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewPersonnelModal'));
+            viewModal.hide();
+            
+            setTimeout(() => {
+                creerCompte(currentItemId);
+            }, 500);
+        }
+
+        function creerComptesPourTous() {
+            const sansCompte = employesData.filter(emp => 
+                !utilisateursData.some(u => u.employe_id === emp.id)
+            );
+            
+            if (sansCompte.length === 0) {
+                alert('Tous les employés ont déjà un compte');
+                return;
+            }
+            
+            if (confirm(`Voulez-vous créer des comptes pour les ${sansCompte.length} employés sans accès ?`)) {
+                sansCompte.forEach(emp => {
+                    const newId = utilisateursData.length + 101;
+                    
+                    utilisateursData.push({
+                        id: newId,
+                        employe_id: emp.id,
+                        nom: emp.nom,
+                        email: `${emp.nom.toLowerCase().replace(/\s+/g, '.')}@hauteshop.cd`,
+                        password: "hashed_temp123",
+                        role: emp.poste === 'caissier' ? 'caissier' : 
+                               emp.poste === 'gestionnaire' ? 'gestionnaire' : 'auditeur',
+                        role_label: emp.poste === 'caissier' ? 'Caissier' : 
+                                    emp.poste === 'gestionnaire' ? 'Gestionnaire' : 'Auditeur',
+                        site: emp.site,
+                        statut: 'actif',
+                        derniere_connexion: 'Jamais',
+                        date_creation: new Date().toISOString().split('T')[0]
+                    });
+                });
+                
+                alert(`${sansCompte.length} comptes créés avec succès !`);
+                renderSansCompteTable();
+                renderAllTable();
+            }
+        }
+
+        function resetUserPassword(userId) {
+            const user = utilisateursData.find(u => u.id === userId);
+            if (user && confirm(`Réinitialiser le mot de passe de ${user.nom} ?`)) {
+                alert(`Nouveau mot de passe: Temp${Math.floor(Math.random() * 1000)}!`);
+            }
+        }
+
+        // ================================================
+        // FONCTIONS UTILITAIRES
+        // ================================================
+        function exportData() {
+            alert('Export des données...');
+        }
+
+        function printData() {
+            alert('Impression...');
+        }
+
+        function generateRapport() {
+            alert('Génération du rapport RH...');
+        }
+
+        function voirRoles() {
+            alert('Administrateur: Tous droits\nGestionnaire: Gestion site\nCaissier: Ventes uniquement\nComptable: Finance\nAuditeur: Lecture seule');
+        }
+
+        // ================================================
+        // INITIALISATION
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatistics();
+            renderAllTable();
+            renderEmployesTable();
+            renderUtilisateursTable();
+            renderSansCompteTable();
+            
+            if (document.querySelector('.b-brand .logo-sm')) {
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

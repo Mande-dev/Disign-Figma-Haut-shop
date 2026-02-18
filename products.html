@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion des Produits" />
+    <meta name="keyword" content="gestion, produits, stocks, inventaire" />
+    <meta name="author" content="Haute Shop" />
+    <title>Haute Shop || Gestion des Produits</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        /* Styles existants (conservés) */
+        .modal-content { border-radius: 12px; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .modal-header { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1.5rem; }
+        .modal-body { padding: 1.5rem; }
+        .modal-footer { border-top: 1px solid rgba(0,0,0,0.05); padding: 1.5rem; }
+        .form-control, .form-select { border-radius: 8px; padding: 0.6rem 1rem; border: 1px solid #e0e0e0; }
+        .form-control:focus, .form-select:focus { border-color: #3454d1; box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1); }
+        .badge-actif { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-inactif { background-color: #ffebee; color: #c62828; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-stock-normal { background-color: #e8f5e9; color: #2e7d32; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-stock-faible { background-color: #fff3e0; color: #e65100; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .badge-stock-rupture { background-color: #ffebee; color: #c62828; padding: 0.35rem 0.8rem; border-radius: 30px; font-weight: 500; font-size: 0.75rem; }
+        .pagination-custom { display: flex; gap: 5px; }
+        .pagination-custom .page-item .page-link { border-radius: 8px; border: 1px solid #e0e0e0; color: #555; padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+        .pagination-custom .page-item.active .page-link { background-color: #3454d1; border-color: #3454d1; color: white; }
+        .nxl-navigation.mini-nav { width: 80px; }
+        .nav-tabs-custom { border-bottom: 1px solid #e0e0e0; margin-bottom: 1.5rem; }
+        .nav-tabs-custom .nav-link { border: none; color: #6c757d; font-weight: 500; padding: 0.75rem 1.5rem; background: transparent; }
+        .nav-tabs-custom .nav-link.active { color: #3454d1; border-bottom: 2px solid #3454d1; background: transparent; }
+        .detail-label { font-weight: 600; color: #555; width: 120px; }
+        .variante-item { background-color: #f8f9fa; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation (identique à ton design) -->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption"><label>Navigation</label></li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="sites.html">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active" id="nav-produits-catalogue"><a class="nxl-link" href="products.html?tab=catalogue">Catalogue</a></li>
+                            <li class="nxl-item" id="nav-produits-stock"><a class="nxl-link" href="products.html?tab=stock">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header (identique à ton design) -->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box"><div class="hamburger-inner"></div></div>
+                    </div>
+                </a>
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion des Produits</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button"><i class="feather-moon"></i></a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none"><i class="feather-sun"></i></a>
+                    </div>
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3"><span class="fw-semibold text-dark">Stock faible</span> pour Coca-Cola (33cl)</div>
+                            <div class="notifications-item p-3"><span class="fw-semibold text-dark">Rupture</span> pour Primus (72cl)</div>
+                        </div>
+                    </div>
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item"><i class="feather-user"></i><span>Mon Profil</span></a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item"><i class="feather-log-out"></i><span>Déconnexion</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Gestion des Produits & Stocks</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouveau Produit</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Statistiques -->
+                <div class="row">
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalProducts">0</div>
+                                            <h3 class="fs-13 fw-semibold">Total Produits</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                                <polyline points="2 17 12 22 22 17"></polyline>
+                                                <polyline points="2 12 12 17 22 12"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalCategories">0</div>
+                                            <h3 class="fs-13 fw-semibold">Catégories</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="lowStockProducts">0</div>
+                                            <h3 class="fs-13 fw-semibold">Stock Faible</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="outOfStockProducts">0</div>
+                                            <h3 class="fs-13 fw-semibold">En Rupture</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglets Catalogue / Stock -->
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <ul class="nav nav-tabs-custom" id="productTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <button class="nav-link active" id="catalogue-tab" data-bs-toggle="tab" data-bs-target="#catalogue" type="button" role="tab">Catalogue Produits</button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" id="stock-tab" data-bs-toggle="tab" data-bs-target="#stock" type="button" role="tab">Stock par Site</button>
+                                    </li>
+                                </ul>
+                                <div class="card-header-action">
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                            <i class="feather-more-vertical"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="exportData()"><i class="feather-download"></i>Exporter</a>
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="printData()"><i class="feather-printer"></i>Imprimer</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body custom-card-action p-0">
+                                <div class="tab-content">
+                                    <!-- ONGLET CATALOGUE -->
+                                    <div class="tab-pane fade show active" id="catalogue" role="tabpanel">
+                                        <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                            <div class="input-group input-group-sm" style="max-width: 260px;">
+                                                <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                                <input type="text" class="form-control" placeholder="Rechercher un produit..." id="searchProductInput" onkeyup="searchProducts()" />
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <div class="dropdown filter-dropdown">
+                                                    <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                        <i class="feather-filter me-2"></i>
+                                                        <span>Filtrer par catégorie</span>
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-end" id="categoryFilterDropdown">
+                                                        <a href="javascript:void(0);" class="dropdown-item" onclick="filterByCategory('all')">Toutes les catégories</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0" id="productsTable">
+                                                <thead>
+                                                    <tr class="border-b">
+                                                        <th>Produit & Variantes</th>
+                                                        <th>Catégorie</th>
+                                                        <th>Prix de vente</th>
+                                                        <th>Prix d'achat</th>
+                                                        <th>Seuil d'alerte</th>
+                                                        <th class="text-end">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="productsTableBody"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <!-- ONGLET STOCK PAR SITE -->
+                                    <div class="tab-pane fade" id="stock" role="tabpanel">
+                                        <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                            <div class="input-group input-group-sm" style="max-width: 260px;">
+                                                <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                                <input type="text" class="form-control" placeholder="Rechercher par produit..." id="stockSearchInput" onkeyup="handleStockSearch()" />
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <select class="form-select form-select-sm" id="stockSiteFilter" onchange="loadStockBySite()">
+                                                    <option value="">Tous les sites</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0" id="stockTable">
+                                                <thead>
+                                                    <tr class="border-b">
+                                                        <th>Produit / Variante</th>
+                                                        <th>Site</th>
+                                                        <th>Stock Actuel</th>
+                                                        <th>Statut</th>
+                                                        <th class="text-end">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="stockTableBody"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="fs-12 text-muted mb-0" id="paginationInfo">Affichage 1-5 sur 0 produits</p>
+                                    <ul class="pagination pagination-custom mb-0" id="paginationControls"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+    </main>
+
+    <!-- ================================================ -->
+    <!-- MODALS - TOUTES LES ACTIONS FONCTIONNELLES -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER UN PRODUIT -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter un nouveau produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du produit <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addProductNom" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie <span class="text-danger">*</span></label>
+                            <select class="form-select" id="addProductCategorie" required>
+                                <option value="">Sélectionner...</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix de vente ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="addProductPrixVente">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix d'achat ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="addProductPrixAchat">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Seuil d'alerte stock</label>
+                            <input type="number" class="form-control" id="addProductSeuil" value="5">
+                        </div>
+                        <hr>
+                        <h6>Variantes</h6>
+                        <div id="variantesContainer">
+                            <div class="row mb-2 variante-row">
+                                <div class="col-md-5">
+                                    <input type="text" class="form-control" placeholder="Nom variante (ex: 33cl)" name="variante_nom[]">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" placeholder="Code-barres" name="variante_code[]">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="number" class="form-control" placeholder="Stock initial" name="variante_stock[]" value="0">
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" class="btn btn-light" onclick="removeVariante(this)"><i class="feather-trash-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-light" onclick="addVariante()">
+                            <i class="feather-plus me-1"></i> Ajouter une variante
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProduct()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN PRODUIT -->
+    <div class="modal fade" id="viewProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr><td class="detail-label">Nom :</td><td id="viewNom">-</td></tr>
+                                <tr><td class="detail-label">Catégorie :</td><td id="viewCategorie">-</td></tr>
+                                <tr><td class="detail-label">Prix vente :</td><td id="viewPrixVente">-</td></tr>
+                                <tr><td class="detail-label">Prix achat :</td><td id="viewPrixAchat">-</td></tr>
+                                <tr><td class="detail-label">Seuil d'alerte :</td><td id="viewSeuil">-</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Variantes</h6>
+                            <div id="viewVariantes" class="mb-3"></div>
+                            <h6>Stock total</h6>
+                            <div id="viewStockTotal" class="fs-3 fw-bold text-primary">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editProductFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER UN PRODUIT -->
+    <div class="modal fade" id="editProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProductForm">
+                        <input type="hidden" id="editProductId">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du produit <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editProductNom" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie <span class="text-danger">*</span></label>
+                            <select class="form-select" id="editProductCategorie" required></select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix de vente ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="editProductPrixVente">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix d'achat ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="editProductPrixAchat">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Seuil d'alerte stock</label>
+                            <input type="number" class="form-control" id="editProductSeuil">
+                        </div>
+                        <hr>
+                        <h6>Variantes</h6>
+                        <div id="editVariantesContainer"></div>
+                        <button type="button" class="btn btn-sm btn-light mt-2" onclick="addEditVariante()">
+                            <i class="feather-plus me-1"></i> Ajouter une variante
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateProduct()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJUSTER LE STOCK -->
+    <div class="modal fade" id="adjustStockModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajuster le stock</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="adjustStockForm">
+                        <input type="hidden" id="adjustVarianteId">
+                        <input type="hidden" id="adjustSiteId">
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Produit / Variante</label>
+                            <p class="form-control-static fw-bold" id="adjustProductInfo"></p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Site</label>
+                            <p class="form-control-static" id="adjustSiteInfo"></p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Stock actuel</label>
+                            <p class="form-control-static" id="adjustCurrentStock"></p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nouvelle quantité <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="adjustNewQuantity" required min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Motif de l'ajustement</label>
+                            <select class="form-select" id="adjustReason">
+                                <option value="inventaire">Inventaire / Comptage</option>
+                                <option value="casse">Casse / Perte</option>
+                                <option value="transfert">Transfert interne</option>
+                                <option value="correction">Correction d'erreur</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Commentaire</label>
+                            <textarea class="form-control" id="adjustComment" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmAdjustStock()">
+                        <i class="feather-save me-2"></i>Confirmer l'ajustement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMATION SUPPRESSION -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <div class="avatar-text avatar-lg bg-danger bg-opacity-10 text-danger mx-auto mb-4">
+                        <i class="feather-alert-triangle fs-3"></i>
+                    </div>
+                    <h5>Confirmer la suppression</h5>
+                    <p class="text-muted mb-4" id="deleteConfirmMessage">Voulez-vous vraiment supprimer ce produit ?</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // GESTION DES ONGLETS PRODUITS (Catalogue / Stock)
+        // ================================================
+        function showProductsTab(tab) {
+            const catalogueTabBtn = document.getElementById('catalogue-tab');
+            const stockTabBtn = document.getElementById('stock-tab');
+            const cataloguePane = document.getElementById('catalogue');
+            const stockPane = document.getElementById('stock');
+
+            if (!catalogueTabBtn || !stockTabBtn || !cataloguePane || !stockPane) return;
+
+            // Réinitialiser les états des onglets
+            catalogueTabBtn.classList.remove('active');
+            stockTabBtn.classList.remove('active');
+            catalogueTabBtn.setAttribute('aria-selected', 'false');
+            stockTabBtn.setAttribute('aria-selected', 'false');
+
+            cataloguePane.classList.remove('show', 'active');
+            stockPane.classList.remove('show', 'active');
+
+            // Appliquer l'onglet demandé
+            if (tab === 'stock') {
+                stockTabBtn.classList.add('active');
+                stockTabBtn.setAttribute('aria-selected', 'true');
+                stockPane.classList.add('show', 'active');
+
+                // Charger le stock par site quand on arrive sur cet onglet
+                if (typeof loadStockBySite === 'function') {
+                    loadStockBySite();
+                }
+
+                const navCatalogue = document.getElementById('nav-produits-catalogue');
+                const navStock = document.getElementById('nav-produits-stock');
+                if (navCatalogue && navStock) {
+                    navCatalogue.classList.remove('active');
+                    navStock.classList.add('active');
+                }
+            } else {
+                // Par défaut : catalogue
+                tab = 'catalogue';
+                catalogueTabBtn.classList.add('active');
+                catalogueTabBtn.setAttribute('aria-selected', 'true');
+                cataloguePane.classList.add('show', 'active');
+
+                const navCatalogue = document.getElementById('nav-produits-catalogue');
+                const navStock = document.getElementById('nav-produits-stock');
+                if (navCatalogue && navStock) {
+                    navCatalogue.classList.add('active');
+                    navStock.classList.remove('active');
+                }
+            }
+
+            // Mettre à jour le paramètre ?tab= dans l'URL (sans recharger)
+            const url = new URL(window.location);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url);
+        }
+
+        // ================================================
+        // DONNÉES
+        // ================================================
+        let categories = [
+            { id: 1, nom: "Boissons gazeuses" },
+            { id: 2, nom: "Bières" },
+            { id: 3, nom: "Eaux" },
+            { id: 4, nom: "Snacks" },
+            { id: 5, nom: "Alcools" }
+        ];
+
+        let sites = [
+            { id: 1, nom: "Magasin Centre" },
+            { id: 2, nom: "Dépôt Nord" },
+            { id: 3, nom: "Bar Plage" },
+            { id: 4, nom: "Boutique Express" }
+        ];
+
+        let products = [
+            { 
+                id: 1, 
+                nom: "Coca-Cola", 
+                categorie_id: 1, 
+                prix_vente: 1.50, 
+                prix_achat: 1.00, 
+                seuil: 10, 
+                variantes: [
+                    { id: 101, nom: "33cl Canette", code_barre: "123456001" },
+                    { id: 102, nom: "1.5L Bouteille", code_barre: "123456002" }
+                ]
+            },
+            { 
+                id: 2, 
+                nom: "Primus", 
+                categorie_id: 2, 
+                prix_vente: 2.00, 
+                prix_achat: 1.40, 
+                seuil: 20, 
+                variantes: [
+                    { id: 201, nom: "72cl Bouteille", code_barre: "123456201" }
+                ]
+            },
+            { 
+                id: 3, 
+                nom: "Eau Minérale", 
+                categorie_id: 3, 
+                prix_vente: 0.80, 
+                prix_achat: 0.50, 
+                seuil: 15, 
+                variantes: [
+                    { id: 301, nom: "1.5L Bouteille", code_barre: "123456301" },
+                    { id: 302, nom: "50cl Bouteille", code_barre: "123456302" }
+                ]
+            },
+            { 
+                id: 4, 
+                nom: "Chips", 
+                categorie_id: 4, 
+                prix_vente: 1.00, 
+                prix_achat: 0.60, 
+                seuil: 8, 
+                variantes: [
+                    { id: 401, nom: "100g", code_barre: "123456401" }
+                ]
+            }
+        ];
+
+        // Stock par site
+        let stockParSite = [
+            { product_variante_id: 101, site_id: 1, quantite: 20 },
+            { product_variante_id: 101, site_id: 2, quantite: 30 },
+            { product_variante_id: 102, site_id: 1, quantite: 10 },
+            { product_variante_id: 201, site_id: 1, quantite: 80 },
+            { product_variante_id: 201, site_id: 3, quantite: 15 },
+            { product_variante_id: 301, site_id: 1, quantite: 150 },
+            { product_variante_id: 301, site_id: 2, quantite: 50 },
+            { product_variante_id: 302, site_id: 1, quantite: 100 },
+            { product_variante_id: 401, site_id: 1, quantite: 10 },
+            { product_variante_id: 401, site_id: 4, quantite: 15 }
+        ];
+
+        // Variables globales
+        let currentPage = 1;
+        let itemsPerPage = 5;
+        let currentCategoryFilter = 'all';
+        let filteredProductIds = products.map(p => p.id);
+        let searchTerm = '';
+        let currentProductId = null;
+        let currentVarianteId = null;
+        let currentSiteId = null;
+
+        // ================================================
+        // INITIALISATION
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategories();
+            loadSites();
+            loadCategoryFilter();
+            updateStatistics();
+            renderProductsTable();
+
+            // Lire l'onglet depuis l'URL (?tab=catalogue ou ?tab=stock)
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            const initialTab = tabParam === 'stock' ? 'stock' : 'catalogue';
+            showProductsTab(initialTab);
+
+            // Quand on clique sur les onglets en haut de page,
+            // on garde la logique synchronisée avec la barre latérale + URL
+            const catalogueTabBtn = document.getElementById('catalogue-tab');
+            const stockTabBtn = document.getElementById('stock-tab');
+
+            if (catalogueTabBtn) {
+                catalogueTabBtn.addEventListener('click', function () {
+                    showProductsTab('catalogue');
+                });
+            }
+            if (stockTabBtn) {
+                stockTabBtn.addEventListener('click', function () {
+                    showProductsTab('stock');
+                });
+            }
+        });
+
+        function loadCategories() {
+            let selectAdd = document.getElementById('addProductCategorie');
+            let selectEdit = document.getElementById('editProductCategorie');
+            
+            categories.forEach(cat => {
+                selectAdd.innerHTML += `<option value="${cat.id}">${cat.nom}</option>`;
+                selectEdit.innerHTML += `<option value="${cat.id}">${cat.nom}</option>`;
+            });
+        }
+
+        function loadCategoryFilter() {
+            let filterDropdown = document.getElementById('categoryFilterDropdown');
+            categories.forEach(cat => {
+                filterDropdown.innerHTML += `<a href="javascript:void(0);" class="dropdown-item" onclick="filterByCategory(${cat.id})">${cat.nom}</a>`;
+            });
+        }
+
+        function loadSites() {
+            let siteFilter = document.getElementById('stockSiteFilter');
+            siteFilter.innerHTML = '<option value="">Tous les sites</option>';
+            sites.forEach(site => {
+                siteFilter.innerHTML += `<option value="${site.id}">${site.nom}</option>`;
+            });
+        }
+
+        // ================================================
+        // STATISTIQUES
+        // ================================================
+        function updateStatistics() {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalCategories').textContent = categories.length;
+            
+            let lowStock = 0;
+            let outOfStock = 0;
+            
+            products.forEach(product => {
+                product.variantes.forEach(variante => {
+                    const stocks = stockParSite.filter(s => s.product_variante_id === variante.id);
+                    const totalStock = stocks.reduce((acc, s) => acc + s.quantite, 0);
+                    
+                    if (totalStock === 0) {
+                        outOfStock++;
+                    } else if (totalStock <= product.seuil) {
+                        lowStock++;
+                    }
+                });
+            });
+            
+            document.getElementById('lowStockProducts').textContent = lowStock;
+            document.getElementById('outOfStockProducts').textContent = outOfStock;
+        }
+
+        // ================================================
+        // RECHERCHE ET FILTRES
+        // ================================================
+        function searchProducts() {
+            searchTerm = document.getElementById('searchProductInput').value.toLowerCase();
+            applyFilters();
+        }
+
+        function filterByCategory(categoryId) {
+            currentCategoryFilter = categoryId;
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            if (currentCategoryFilter === 'all') {
+                filteredProductIds = products.map(p => p.id);
+            } else {
+                filteredProductIds = products.filter(p => p.categorie_id == currentCategoryFilter).map(p => p.id);
+            }
+            
+            if (searchTerm) {
+                filteredProductIds = filteredProductIds.filter(id => {
+                    const product = products.find(p => p.id === id);
+                    return product && product.nom.toLowerCase().includes(searchTerm);
+                });
+            }
+            
+            renderProductsTable();
+        }
+
+        // ================================================
+        // RENDU TABLEAU CATALOGUE
+        // ================================================
+        function renderProductsTable() {
+            const tbody = document.getElementById('productsTableBody');
+            const filteredProducts = products.filter(p => filteredProductIds.includes(p.id));
+            
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedProducts = filteredProducts.slice(start, end);
+            
+            if (paginatedProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4">Aucun produit trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginatedProducts.forEach(product => {
+                    const categorie = categories.find(c => c.id === product.categorie_id)?.nom || '-';
+                    const variantesHtml = product.variantes.map(v => v.nom).join('<br>');
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">${product.nom}</div>
+                                <small class="text-muted">${variantesHtml || 'Aucune variante'}</small>
+                            </td>
+                            <td>${categorie}</td>
+                            <td>$${product.prix_vente?.toFixed(2) || '-'}</td>
+                            <td>$${product.prix_achat?.toFixed(2) || '-'}</td>
+                            <td>${product.seuil}</td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewProduct(${product.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editProduct(${product.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item text-danger" onclick="confirmDeleteProduct(${product.id})">
+                                            <i class="feather-trash-2"></i>Supprimer
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            updatePagination(filteredProducts.length);
+        }
+
+        // ================================================
+        // RENDU TABLEAU STOCK
+        // ================================================
+        function handleStockSearch() {
+            loadStockBySite();
+        }
+
+        function loadStockBySite() {
+            const tbody = document.getElementById('stockTableBody');
+            const siteFilter = document.getElementById('stockSiteFilter').value;
+            const searchValue = (document.getElementById('stockSearchInput')?.value || '').toLowerCase();
+            
+            let filteredStock = [...stockParSite];
+            if (siteFilter) {
+                filteredStock = filteredStock.filter(s => s.site_id == siteFilter);
+            }
+            
+            // Filtre texte sur le nom du produit / variante
+            if (searchValue) {
+                filteredStock = filteredStock.filter(stock => {
+                    let variante = null;
+                    let product = null;
+                    for (let p of products) {
+                        variante = p.variantes.find(v => v.id === stock.product_variante_id);
+                        if (variante) {
+                            product = p;
+                            break;
+                        }
+                    }
+                    if (!product || !variante) return false;
+                    const label = (product.nom + ' ' + variante.nom).toLowerCase();
+                    return label.includes(searchValue);
+                });
+            }
+            
+            if (filteredStock.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center p-4">Aucun stock trouvé</td></tr>';
+                return;
+            }
+            
+            let html = '';
+            filteredStock.forEach(stock => {
+                let variante = null;
+                let product = null;
+                for (let p of products) {
+                    variante = p.variantes.find(v => v.id === stock.product_variante_id);
+                    if (variante) {
+                        product = p;
+                        break;
+                    }
+                }
+                if (!variante || !product) return;
+                
+                const site = sites.find(s => s.id === stock.site_id)?.nom || '-';
+                
+                let badgeClass = 'badge-stock-normal';
+                let statutText = 'Normal';
+                if (stock.quantite <= 0) {
+                    badgeClass = 'badge-stock-rupture';
+                    statutText = 'Rupture';
+                } else if (stock.quantite <= product.seuil) {
+                    badgeClass = 'badge-stock-faible';
+                    statutText = 'Stock faible';
+                }
+                
+                html += `
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">${product.nom}</div>
+                            <small class="text-muted">${variante.nom}</small>
+                        </td>
+                        <td>${site}</td>
+                        <td>${stock.quantite}</td>
+                        <td><span class="${badgeClass}">${statutText}</span></td>
+                        <td class="text-end">
+                            <div class="dropdown d-inline-block">
+                                <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                    <i class="feather-more-vertical"></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <a href="javascript:void(0);" class="dropdown-item" onclick="viewProduct(${product.id})">
+                                        <i class="feather-eye"></i>Voir le produit
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item" onclick="editProduct(${product.id})">
+                                        <i class="feather-edit-2"></i>Modifier le produit
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="javascript:void(0);" class="dropdown-item" onclick="openAdjustStockModal(${stock.product_variante_id}, ${stock.site_id})">
+                                        <i class="feather-edit"></i>Ajuster le stock
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // ================================================
+        // PAGINATION
+        // ================================================
+        function updatePagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = (currentPage - 1) * itemsPerPage + 1;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            
+            document.getElementById('paginationInfo').textContent = 
+                totalItems > 0 ? `Affichage ${startItem}-${endItem} sur ${totalItems} produits` : 'Aucun produit';
+            
+            renderPaginationControls(totalPages);
+        }
+
+        function renderPaginationControls(totalPages) {
+            const pagination = document.getElementById('paginationControls');
+            let html = '';
+            
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changePage(${currentPage - 1})"><i class="bi bi-chevron-left"></i></a>
+                    </li>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                                <a class="page-link" href="javascript:void(0);" onclick="changePage(${i})">${i}</a>
+                            </li>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<li class="page-item disabled"><a class="page-link">...</a></li>`;
+                }
+            }
+            
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0);" onclick="changePage(${currentPage + 1})"><i class="bi bi-chevron-right"></i></a>
+                    </li>`;
+            
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            const filteredProducts = products.filter(p => filteredProductIds.includes(p.id));
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderProductsTable();
+            }
+        }
+
+        // ================================================
+        // GESTION DES VARIANTES
+        // ================================================
+        function addVariante() {
+            const container = document.getElementById('variantesContainer');
+            const row = document.createElement('div');
+            row.className = 'row mb-2 variante-row';
+            row.innerHTML = `
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Nom variante" name="variante_nom[]">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="Code-barres" name="variante_code[]">
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" placeholder="Stock initial" name="variante_stock[]" value="0">
+                </div>
+                <div class="col-md-1">
+                    <button type="button" class="btn btn-light" onclick="removeVariante(this)"><i class="feather-trash-2"></i></button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeVariante(btn) {
+            if (document.querySelectorAll('.variante-row').length > 1) {
+                btn.closest('.variante-row').remove();
+            } else {
+                alert('Vous devez garder au moins une variante');
+            }
+        }
+
+        function addEditVariante() {
+            const container = document.getElementById('editVariantesContainer');
+            const newId = 'new_' + Date.now();
+            const row = document.createElement('div');
+            row.className = 'row mb-2 edit-variante-row';
+            row.dataset.varianteId = newId;
+            row.innerHTML = `
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Nom variante" value="">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="Code-barres" value="">
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" placeholder="Stock initial" value="0">
+                </div>
+                <div class="col-md-1">
+                    <button type="button" class="btn btn-light" onclick="removeEditVariante(this)"><i class="feather-trash-2"></i></button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeEditVariante(btn) {
+            if (document.querySelectorAll('.edit-variante-row').length > 1) {
+                btn.closest('.edit-variante-row').remove();
+            } else {
+                alert('Vous devez garder au moins une variante');
+            }
+        }
+
+        // ================================================
+        // CRUD - AJOUTER
+        // ================================================
+        function saveProduct() {
+            const nom = document.getElementById('addProductNom').value;
+            const categorie_id = document.getElementById('addProductCategorie').value;
+            
+            if (!nom || !categorie_id) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            const varianteNoms = document.getElementsByName('variante_nom[]');
+            const varianteCodes = document.getElementsByName('variante_code[]');
+            const varianteStocks = document.getElementsByName('variante_stock[]');
+            
+            let variantes = [];
+            let hasVariante = false;
+            
+            for (let i = 0; i < varianteNoms.length; i++) {
+                if (varianteNoms[i].value) {
+                    hasVariante = true;
+                    variantes.push({
+                        id: parseInt(Date.now().toString() + i.toString()),
+                        nom: varianteNoms[i].value,
+                        code_barre: varianteCodes[i].value
+                    });
+                }
+            }
+            
+            if (!hasVariante) {
+                variantes.push({
+                    id: Date.now(),
+                    nom: "Défaut",
+                    code_barre: ""
+                });
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                nom: nom,
+                categorie_id: parseInt(categorie_id),
+                prix_vente: parseFloat(document.getElementById('addProductPrixVente').value) || null,
+                prix_achat: parseFloat(document.getElementById('addProductPrixAchat').value) || null,
+                seuil: parseInt(document.getElementById('addProductSeuil').value) || 5,
+                variantes: variantes
+            };
+            
+            products.push(newProduct);
+            
+            // Ajouter les stocks initiaux
+            for (let i = 0; i < varianteNoms.length; i++) {
+                if (varianteNoms[i].value && parseInt(varianteStocks[i].value) > 0) {
+                    stockParSite.push({
+                        product_variante_id: variantes[i].id,
+                        site_id: 1,
+                        quantite: parseInt(varianteStocks[i].value) || 0
+                    });
+                }
+            }
+            
+            filterByCategory('all');
+            updateStatistics();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+            modal.hide();
+            resetAddForm();
+            
+            alert('✅ Produit ajouté avec succès !');
+        }
+
+        function resetAddForm() {
+            document.getElementById('addProductForm').reset();
+            document.getElementById('variantesContainer').innerHTML = `
+                <div class="row mb-2 variante-row">
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" placeholder="Nom variante" name="variante_nom[]">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" placeholder="Code-barres" name="variante_code[]">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" placeholder="Stock initial" name="variante_stock[]" value="0">
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" class="btn btn-light" onclick="removeVariante(this)"><i class="feather-trash-2"></i></button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================================================
+        // CRUD - VOIR
+        // ================================================
+        function viewProduct(id) {
+            // S'assurer que l'ID est bien comparé même si string/number
+            const product = products.find(p => p.id == id);
+            if (!product) {
+                alert("Produit introuvable pour l'action 'Voir'.");
+                return;
+            }
+            
+            currentProductId = id;
+            
+            document.getElementById('viewNom').textContent = product.nom;
+            document.getElementById('viewCategorie').textContent = categories.find(c => c.id === product.categorie_id)?.nom || '-';
+            document.getElementById('viewPrixVente').textContent = product.prix_vente ? '$' + product.prix_vente.toFixed(2) : '-';
+            document.getElementById('viewPrixAchat').textContent = product.prix_achat ? '$' + product.prix_achat.toFixed(2) : '-';
+            document.getElementById('viewSeuil').textContent = product.seuil;
+            
+            // Afficher les variantes
+            let variantesHtml = '';
+            let stockTotal = 0;
+            
+            product.variantes.forEach(v => {
+                const stocks = stockParSite.filter(s => s.product_variante_id === v.id);
+                const totalParVariante = stocks.reduce((acc, s) => acc + s.quantite, 0);
+                stockTotal += totalParVariante;
+                
+                variantesHtml += `
+                    <div class="variante-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-semibold">${v.nom}</span>
+                            <span class="badge bg-primary">${totalParVariante} unités</span>
+                        </div>
+                        <small class="text-muted">Code: ${v.code_barre || 'Non défini'}</small>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('viewVariantes').innerHTML = variantesHtml || '<p class="text-muted">Aucune variante</p>';
+            document.getElementById('viewStockTotal').textContent = stockTotal;
+            
+            const modalEl = document.getElementById('viewProductModal');
+            if (window.bootstrap && bootstrap.Modal) {
+                new bootstrap.Modal(modalEl).show();
+            } else {
+                modalEl.style.display = 'block';
+                modalEl.classList.add('show');
+            }
+        }
+
+        function editProductFromView() {
+            bootstrap.Modal.getInstance(document.getElementById('viewProductModal')).hide();
+            setTimeout(() => editProduct(currentProductId), 500);
+        }
+
+        // ================================================
+        // CRUD - MODIFIER
+        // ================================================
+        function editProduct(id) {
+            const product = products.find(p => p.id == id);
+            if (!product) {
+                alert("Produit introuvable pour l'action 'Modifier'.");
+                return;
+            }
+            
+            currentProductId = id;
+            
+            document.getElementById('editProductId').value = product.id;
+            document.getElementById('editProductNom').value = product.nom;
+            document.getElementById('editProductCategorie').value = product.categorie_id;
+            document.getElementById('editProductPrixVente').value = product.prix_vente || '';
+            document.getElementById('editProductPrixAchat').value = product.prix_achat || '';
+            document.getElementById('editProductSeuil').value = product.seuil;
+            
+            // Afficher les variantes existantes
+            const container = document.getElementById('editVariantesContainer');
+            container.innerHTML = '';
+            
+            product.variantes.forEach(v => {
+                const row = document.createElement('div');
+                row.className = 'row mb-2 edit-variante-row';
+                row.dataset.varianteId = v.id;
+                row.innerHTML = `
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" placeholder="Nom variante" value="${v.nom}">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" placeholder="Code-barres" value="${v.code_barre || ''}">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" placeholder="Stock actuel" value="0" disabled>
+                        <small class="text-muted">Modifiable dans l'onglet Stock</small>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" class="btn btn-light" onclick="removeEditVariante(this)"><i class="feather-trash-2"></i></button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            
+            const modalEl = document.getElementById('editProductModal');
+            if (window.bootstrap && bootstrap.Modal) {
+                new bootstrap.Modal(modalEl).show();
+            } else {
+                modalEl.style.display = 'block';
+                modalEl.classList.add('show');
+            }
+        }
+
+        function updateProduct() {
+            const id = parseInt(document.getElementById('editProductId').value);
+            const productIndex = products.findIndex(p => p.id === id);
+            
+            if (productIndex === -1) return;
+            
+            const newNom = document.getElementById('editProductNom').value;
+            const newCategorie = document.getElementById('editProductCategorie').value;
+            
+            if (!newNom || !newCategorie) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            // Récupérer les variantes modifiées
+            const varianteRows = document.querySelectorAll('.edit-variante-row');
+            let nouvellesVariantes = [];
+            
+            varianteRows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const nom = inputs[0].value;
+                if (nom) {
+                    const varianteId = row.dataset.varianteId;
+                    // Si c'est une nouvelle variante (commence par 'new_'), générer un nouvel ID
+                    const id = varianteId && varianteId.toString().startsWith('new_') ? 
+                               parseInt(Date.now().toString() + Math.random().toString()) : 
+                               parseInt(varianteId);
+                    
+                    nouvellesVariantes.push({
+                        id: id,
+                        nom: nom,
+                        code_barre: inputs[1].value
+                    });
+                }
+            });
+            
+            if (nouvellesVariantes.length === 0) {
+                alert('Ajoutez au moins une variante');
+                return;
+            }
+            
+            // Mettre à jour le produit
+            products[productIndex] = {
+                ...products[productIndex],
+                nom: newNom,
+                categorie_id: parseInt(newCategorie),
+                prix_vente: parseFloat(document.getElementById('editProductPrixVente').value) || null,
+                prix_achat: parseFloat(document.getElementById('editProductPrixAchat').value) || null,
+                seuil: parseInt(document.getElementById('editProductSeuil').value) || 5,
+                variantes: nouvellesVariantes
+            };
+            
+            filterByCategory('all');
+            updateStatistics();
+            
+            bootstrap.Modal.getInstance(document.getElementById('editProductModal')).hide();
+            alert('✅ Produit modifié avec succès !');
+        }
+
+        // ================================================
+        // CRUD - SUPPRIMER
+        // ================================================
+        function confirmDeleteProduct(id) {
+            currentProductId = id;
+            const product = products.find(p => p.id === id);
+            
+            document.getElementById('deleteConfirmMessage').textContent = 
+                `Voulez-vous vraiment supprimer "${product?.nom}" ? Cette action supprimera également tout son stock.`;
+            
+            document.getElementById('confirmDeleteBtn').onclick = function() {
+                deleteProduct(currentProductId);
+            };
+            
+            new bootstrap.Modal(document.getElementById('deleteConfirmModal')).show();
+        }
+
+        function deleteProduct(id) {
+            const product = products.find(p => p.id === id);
+            
+            // Supprimer les stocks associés
+            if (product) {
+                product.variantes.forEach(v => {
+                    stockParSite = stockParSite.filter(s => s.product_variante_id !== v.id);
+                });
+            }
+            
+            // Supprimer le produit
+            products = products.filter(p => p.id !== id);
+            
+            filterByCategory('all');
+            updateStatistics();
+            
+            bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal')).hide();
+            alert('✅ Produit supprimé avec succès !');
+        }
+
+        // ================================================
+        // AJUSTEMENT DE STOCK
+        // ================================================
+        function openAdjustStockModal(varianteId, siteId) {
+            currentVarianteId = varianteId;
+            currentSiteId = siteId;
+            
+            // Trouver les infos
+            let variante = null;
+            let product = null;
+            for (let p of products) {
+                variante = p.variantes.find(v => v.id === varianteId);
+                if (variante) {
+                    product = p;
+                    break;
+                }
+            }
+            
+            if (!variante || !product) return;
+            
+            const site = sites.find(s => s.id === siteId);
+            const stockActuel = stockParSite.find(s => s.product_variante_id === varianteId && s.site_id === siteId)?.quantite || 0;
+            
+            document.getElementById('adjustVarianteId').value = varianteId;
+            document.getElementById('adjustSiteId').value = siteId;
+            document.getElementById('adjustProductInfo').textContent = `${product.nom} - ${variante.nom}`;
+            document.getElementById('adjustSiteInfo').textContent = site?.nom || '-';
+            document.getElementById('adjustCurrentStock').textContent = stockActuel;
+            document.getElementById('adjustNewQuantity').value = stockActuel;
+            document.getElementById('adjustReason').value = 'inventaire';
+            document.getElementById('adjustComment').value = '';
+            
+            new bootstrap.Modal(document.getElementById('adjustStockModal')).show();
+        }
+
+        function confirmAdjustStock() {
+            const varianteId = parseInt(document.getElementById('adjustVarianteId').value);
+            const siteId = parseInt(document.getElementById('adjustSiteId').value);
+            const newQuantity = parseInt(document.getElementById('adjustNewQuantity').value);
+            const reason = document.getElementById('adjustReason').value;
+            const comment = document.getElementById('adjustComment').value;
+            
+            if (isNaN(newQuantity) || newQuantity < 0) {
+                alert('Veuillez entrer une quantité valide');
+                return;
+            }
+            
+            // Mettre à jour le stock
+            const stockIndex = stockParSite.findIndex(s => 
+                s.product_variante_id === varianteId && s.site_id === siteId
+            );
+            
+            if (stockIndex !== -1) {
+                stockParSite[stockIndex].quantite = newQuantity;
+            } else {
+                stockParSite.push({
+                    product_variante_id: varianteId,
+                    site_id: siteId,
+                    quantite: newQuantity
+                });
+            }
+            
+            // Recharger l'affichage
+            loadStockBySite();
+            updateStatistics();
+            
+            bootstrap.Modal.getInstance(document.getElementById('adjustStockModal')).hide();
+            
+            // Afficher un message avec les détails
+            alert(`✅ Stock ajusté avec succès !\nMotif: ${reason}\nNouvelle quantité: ${newQuantity}`);
+        }
+
+        // ================================================
+        // UTILITAIRES
+        // ================================================
+        function exportData() {
+            alert('📥 Export des données en cours... (simulation)');
+        }
+
+        function printData() {
+            alert('🖨️ Préparation de l\'impression... (simulation)');
+        }
+    </script>
+</body>
+</html>

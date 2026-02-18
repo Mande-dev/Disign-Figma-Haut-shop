@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Haute Shop - Gestion des Sites" />
+    <meta name="keyword" content="gestion, sites, magasins, dépôts, bars" />
+    <meta name="author" content="Haute Shop" />
+    <!--! BEGIN: Apps Title-->
+    <title>Haute Shop || Gestion des Sites</title>
+    <!--! END:  Apps Title-->
+    <!--! BEGIN: Favicon-->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <!--! END: Favicon-->
+    <!--! BEGIN: Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <!--! END: Bootstrap CSS-->
+    <!--! BEGIN: Vendors CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <!--! END: Vendors CSS-->
+    <!--! BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/nav-common.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <!--! END: Custom CSS-->
+    <style>
+        /* Styles pour les modals */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3454d1;
+            box-shadow: 0 0 0 0.2rem rgba(52,84,209,0.1);
+        }
+        /* Badges de statut améliorés */
+        .badge-actif {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .badge-inactif {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        /* Pagination personnalisée */
+        .pagination-custom {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination-custom .page-item .page-link {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: #3454d1;
+            border-color: #3454d1;
+            color: white;
+        }
+        .pagination-custom .page-item.disabled .page-link {
+            background-color: #f5f5f5;
+            color: #aaa;
+        }
+        /* Styles pour la navigation */
+        .nxl-navigation.mini-nav {
+            width: 80px;
+        }
+        .nxl-navigation.mini-nav .nxl-mtext,
+        .nxl-navigation.mini-nav .nxl-arrow,
+        .nxl-navigation.mini-nav .card {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .nxl-micon {
+            margin-right: 0;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-lg {
+            display: none;
+        }
+        .nxl-navigation.mini-nav .b-brand .logo-sm {
+            display: block;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!--! ================================================================ !-->
+    <!--! [Start] Navigation Manu !-->
+    <!--! ================================================================ !-->
+    <nav class="nxl-navigation" id="mainNav">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="dashboard.html" class="b-brand">
+                    <img src="assets/images/logo-full.svg" alt="HAUT-SHOP" class="logo logo-lg" style="height: 32px; width: auto;" />
+                    <img src="assets/images/logo-abbr.svg" alt="H-S" class="logo logo-sm" style="display: none; height: 28px; width: auto;" />
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-airplay"></i></span>
+                            <span class="nxl-mtext">Tableau de bord</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="dashboard.html">Global</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Analytique</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu active">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Sites</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item active"><a class="nxl-link" href="#" onclick="loadAllSites(); return false;">Tous les sites</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="#" data-bs-toggle="modal" data-bs-target="#addSiteModal">Ajouter un site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-box"></i></span>
+                            <span class="nxl-mtext">Produits & Stocks</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="products.html">Catalogue</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="auth-404-minimal.html">Stock par site</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-shopping-cart"></i></span>
+                            <span class="nxl-mtext">Achats</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Tous les achats</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="achats.html">Fournisseurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Ventes</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Point de vente</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="ventes.html">Clients</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Finances</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=caisses">Caisses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=depenses">Dépenses</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=change">Change</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=inventaires">Inventaires</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="finances.html?tab=rapports">Rapports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Personnel</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="personnel.html">Gestion du personnel</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Paramètres</span><span class="nxl-arrow"><i class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Général</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="settings.html">Utilisateurs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nav-logout-link">
+                        <a class="nxl-link" href="login.html">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--! ================================================================ !-->
+    <!--! [End]  Navigation Manu !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Header !-->
+    <!--! ================================================================ !-->
+    <header class="nxl-header">
+        <div class="header-wrapper">
+            <div class="header-left d-flex align-items-center gap-4">
+                <!-- Les 3 barres (hamburger menu) pour réduire/agrandir la navigation -->
+                <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                    <div class="hamburger hamburger--arrowturn">
+                        <div class="hamburger-box">
+                            <div class="hamburger-inner"></div>
+                        </div>
+                    </div>
+                </a>
+                <!-- Bouton pour réduire la navigation (version desktop) -->
+                <div class="nxl-navigation-toggle">
+                    <a href="javascript:void(0);" id="menu-mini-button" onclick="toggleNavigation()">
+                        <i class="feather-align-left"></i>
+                    </a>
+                    <a href="javascript:void(0);" id="menu-expend-button" style="display: none;" onclick="toggleNavigation()">
+                        <i class="feather-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="page-header">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                        <li class="breadcrumb-item active">Gestion des Sites</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right ms-auto">
+                <div class="d-flex align-items-center">
+                    <div class="nxl-h-item dark-light-theme">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 dark-button">
+                            <i class="feather-moon"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="nxl-head-link me-0 light-button" style="display: none">
+                            <i class="feather-sun"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" class="nxl-head-link me-0" data-bs-toggle="dropdown">
+                            <i class="feather-bell"></i>
+                            <span class="badge bg-danger nxl-h-badge">3</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Stock faible</span> au Magasin Centre
+                            </div>
+                            <div class="notifications-item p-3">
+                                <span class="fw-semibold text-dark">Inventaire</span> à valider pour le Dépôt Nord
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown nxl-h-item">
+                        <a href="javascript:void(0);" data-bs-toggle="dropdown">
+                            <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar me-0" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/images/avatar/1.png" alt="user" class="img-fluid user-avtar" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%233454d1%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22%3EA%3C/text%3E%3C/svg%3E';" />
+                                    <div>
+                                        <h6 class="text-dark mb-0">Admin Haute Shop</h6>
+                                        <span class="fs-12 fw-medium text-muted">admin@hauteshop.cd</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profil.html" class="dropdown-item">
+                                <i class="feather-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item">
+                                <i class="feather-log-out"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--! ================================================================ !-->
+    <!--! [End] Header !-->
+
+    <!--! ================================================================ !-->
+    <!--! [Start] Main Content !-->
+    <!--! ================================================================ !-->
+    <main class="nxl-container">
+        <div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Gestion des Sites</h5>
+                    </div>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSiteModal">
+                                <i class="feather-plus me-2"></i>
+                                <span>Nouveau Site</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content" id="mainContent">
+                <!-- Statistiques des sites -->
+                <div class="row">
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3454d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalSites">12</div>
+                                            <h3 class="fs-13 fw-semibold">Total Sites</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span class="fs-12 text-muted">Actifs / Inactifs</span>
+                                    <span class="fs-12 text-dark fw-semibold" id="actifInactif">10 / 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalMagasins">5</div>
+                                            <h3 class="fs-13 fw-semibold">Magasins</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="21 8 21 12 3 12 3 8"></polyline>
+                                                <rect x="1" y="3" width="22" height="5"></rect>
+                                                <line x1="10" y1="12" x2="10" y2="21"></line>
+                                                <line x1="14" y1="12" x2="14" y2="21"></line>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalDepots">3</div>
+                                            <h3 class="fs-13 fw-semibold">Dépôts</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="card stretch stretch-full">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-4">
+                                    <div class="d-flex gap-4 align-items-center">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="fs-4 fw-bold text-dark counter" id="totalBars">4</div>
+                                            <h3 class="fs-13 fw-semibold">Bars</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des sites avec pagination -->
+                <div class="row">
+                    <div class="col-xxl-12">
+                        <div class="card stretch stretch-full">
+                            <div class="card-header">
+                                <h5 class="card-title">Liste des sites d'exploitation</h5>
+                                <div class="card-header-action">
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                            <i class="feather-more-vertical"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="exportSites()">
+                                                <i class="feather-download"></i>Exporter
+                                            </a>
+                                            <a href="javascript:void(0);" class="dropdown-item" onclick="printSites()">
+                                                <i class="feather-printer"></i>Imprimer
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body custom-card-action p-0">
+                                <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                                    <div class="input-group input-group-sm" style="max-width: 260px;">
+                                        <span class="input-group-text"><i class="feather-search fs-6 text-muted"></i></span>
+                                        <input type="text" class="form-control" placeholder="Rechercher un site..." id="searchSiteInput" onkeyup="searchSites()" />
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <div class="dropdown filter-dropdown">
+                                            <a class="btn btn-sm btn-light-brand" data-bs-toggle="dropdown">
+                                                <i class="feather-filter me-2"></i>
+                                                <span>Filtrer</span>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('all')">Tous les sites</a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('magasin')">Magasins</a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('depot')">Dépôts</a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('bar')">Bars</a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('boutique')">Boutiques</a>
+                                                <div class="dropdown-divider"></div>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('actif')">Actifs</a>
+                                                <a href="javascript:void(0);" class="dropdown-item" onclick="filterSites('inactif')">Inactifs</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0" id="sitesTable">
+                                        <thead>
+                                            <tr class="border-b">
+                                                <th>Nom du site</th>
+                                                <th>Type</th>
+                                                <th>Adresse</th>
+                                                <th>Responsable</th>
+                                                <th>Statut</th>
+                                                <th class="text-end">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sitesTableBody">
+                                            <!-- Les sites seront chargés ici dynamiquement -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="fs-12 text-muted mb-0" id="paginationInfo">Affichage 1-5 sur 12 sites</p>
+                                    <ul class="pagination pagination-custom mb-0" id="paginationControls">
+                                        <!-- La pagination sera générée ici dynamiquement -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>document.write(new Date().getFullYear());</script> Haute Shop
+            </p>
+        </footer>
+        <!-- [ Footer ] end -->
+    </main>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <!-- ================================================ -->
+    <!-- MODALS - Toutes les fonctionnalités demandées -->
+    <!-- ================================================ -->
+
+    <!-- MODAL AJOUTER UN SITE -->
+    <div class="modal fade" id="addSiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter un nouveau site</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSiteForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du site <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addNom" placeholder="Ex: Magasin Centre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type de site <span class="text-danger">*</span></label>
+                            <select class="form-select" id="addType" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="magasin">Magasin</option>
+                                <option value="depot">Dépôt</option>
+                                <option value="bar">Bar</option>
+                                <option value="boutique">Boutique</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" id="addAdresse" rows="2" placeholder="Adresse complète"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="addVille" placeholder="Ex: Kinshasa">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="addQuartier" placeholder="Ex: Gombe">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Responsable</label>
+                            <select class="form-select" id="addResponsable">
+                                <option value="">Sélectionner un responsable...</option>
+                                <option value="Jean Makambo">Jean Makambo</option>
+                                <option value="Alice Mbuyi">Alice Mbuyi</option>
+                                <option value="Pauline Kahindo">Pauline Kahindo</option>
+                                <option value="Pierre Kalala">Pierre Kalala</option>
+                                <option value="Marie Kapinga">Marie Kapinga</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone du site</label>
+                            <input type="tel" class="form-control" id="addTelephone" placeholder="+243 XXX XXX XXX">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="addActif" checked>
+                                <label class="form-check-label" for="addActif">Site actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSite()">
+                        <i class="feather-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR UN SITE -->
+    <div class="modal fade" id="viewSiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du site</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Nom :</td>
+                                    <td id="viewNom">Magasin Centre</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Type :</td>
+                                    <td id="viewType">Magasin</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Adresse :</td>
+                                    <td id="viewAdresse">Av. Lumumba, 123, Kinshasa</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Ville :</td>
+                                    <td id="viewVille">Kinshasa</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Quartier :</td>
+                                    <td id="viewQuartier">Gombe</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-semibold">Responsable :</td>
+                                    <td id="viewResponsable">Jean Makambo</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Téléphone :</td>
+                                    <td id="viewTelephone">+243 81 234 5678</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Statut :</td>
+                                    <td id="viewStatut"><span class="badge-actif">Actif</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Date création :</td>
+                                    <td id="viewDate">15/01/2024</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="mb-3">Résumé des activités</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Stock total</span>
+                                <h5 class="mt-2 mb-0" id="viewStock">2,450</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Ventes (mois)</span>
+                                <h5 class="mt-2 mb-0" id="viewVentes">3,250,000 CDF</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded p-3 text-center">
+                                <span class="fs-12 text-muted">Employés</span>
+                                <h5 class="mt-2 mb-0" id="viewEmployes">8</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="editSiteFromView()">
+                        <i class="feather-edit-2 me-2"></i>Modifier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFIER UN SITE -->
+    <div class="modal fade" id="editSiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier le site</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editSiteForm">
+                        <input type="hidden" id="editId">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du site <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editNom" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type de site <span class="text-danger">*</span></label>
+                            <select class="form-select" id="editType" required>
+                                <option value="magasin">Magasin</option>
+                                <option value="depot">Dépôt</option>
+                                <option value="bar">Bar</option>
+                                <option value="boutique">Boutique</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" rows="2" id="editAdresse"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-control" id="editVille">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quartier</label>
+                                <input type="text" class="form-control" id="editQuartier">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Responsable</label>
+                            <select class="form-select" id="editResponsable">
+                                <option value="Jean Makambo">Jean Makambo</option>
+                                <option value="Alice Mbuyi">Alice Mbuyi</option>
+                                <option value="Pauline Kahindo">Pauline Kahindo</option>
+                                <option value="Pierre Kalala">Pierre Kalala</option>
+                                <option value="Marie Kapinga">Marie Kapinga</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone du site</label>
+                            <input type="tel" class="form-control" id="editTelephone">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="editActif">
+                                <label class="form-check-label" for="editActif">Site actif</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="updateSite()">
+                        <i class="feather-save me-2"></i>Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMATION DESACTIVATION/ACTIVATION -->
+    <div class="modal fade" id="confirmToggleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <div class="avatar-text avatar-lg bg-warning bg-opacity-10 text-warning mx-auto mb-4">
+                        <i class="feather-alert-triangle fs-3"></i>
+                    </div>
+                    <h5 id="toggleModalTitle">Confirmation</h5>
+                    <p id="toggleModalMessage" class="text-muted mb-4">Voulez-vous vraiment désactiver ce site ?</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-danger" id="confirmToggleBtn" onclick="confirmToggleAction()">Oui, désactiver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts pour les fonctionnalités -->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/alert-to-swal.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dark-mode-toggle.js"></script>
+    <script>
+        // ================================================
+        // DONNÉES EXEMPLES (simulation de base de données)
+        // ================================================
+        let sitesData = [
+            { id: 1, nom: "Magasin Centre", type: "magasin", type_label: "Magasin", adresse: "Av. Lumumba, 123", ville: "Kinshasa", quartier: "Gombe", responsable: "Jean Makambo", telephone: "+243 81 234 5678", statut: "actif", date_creation: "15/01/2024", stock: 2450, ventes: "3,250,000 CDF", employes: 8 },
+            { id: 2, nom: "Dépôt Nord", type: "depot", type_label: "Dépôt", adresse: "Av. du Commerce, 45", ville: "Goma", quartier: "Himbi", responsable: "Alice Mbuyi", telephone: "+243 82 345 6789", statut: "actif", date_creation: "03/02/2024", stock: 5600, ventes: "1,850,000 CDF", employes: 4 },
+            { id: 3, nom: "Bar Plage", type: "bar", type_label: "Bar", adresse: "Plage de Kivu", ville: "Bukavu", quartier: "Nguba", responsable: "Pauline Kahindo", telephone: "+243 83 456 7890", statut: "actif", date_creation: "20/02/2024", stock: 890, ventes: "4,520,000 CDF", employes: 6 },
+            { id: 4, nom: "Boutique Express", type: "boutique", type_label: "Boutique", adresse: "Av. des Oliviers", ville: "Lubumbashi", quartier: "Golf", responsable: "Pierre Kalala", telephone: "+243 84 567 8901", statut: "inactif", date_creation: "10/03/2024", stock: 320, ventes: "980,000 CDF", employes: 2 },
+            { id: 5, nom: "Magasin Ouest", type: "magasin", type_label: "Magasin", adresse: "Av. de la Libération", ville: "Matadi", quartier: "Mvuzi", responsable: "Marie Kapinga", telephone: "+243 85 678 9012", statut: "actif", date_creation: "05/04/2024", stock: 1870, ventes: "2,150,000 CDF", employes: 5 },
+            { id: 6, nom: "Dépôt Sud", type: "depot", type_label: "Dépôt", adresse: "Route de l'aéroport", ville: "Lubumbashi", quartier: "Karavia", responsable: "Jean Makambo", telephone: "+243 86 789 0123", statut: "actif", date_creation: "12/04/2024", stock: 4200, ventes: "1,200,000 CDF", employes: 3 },
+            { id: 7, nom: "Bar Centre-ville", type: "bar", type_label: "Bar", adresse: "Av. de la Poste", ville: "Kinshasa", quartier: "Gombe", responsable: "Pauline Kahindo", telephone: "+243 87 890 1234", statut: "actif", date_creation: "18/04/2024", stock: 650, ventes: "3,890,000 CDF", employes: 7 },
+            { id: 8, nom: "Magasin Est", type: "magasin", type_label: "Magasin", adresse: "Av. des Palmiers", ville: "Kisangani", quartier: "Makiso", responsable: "Alice Mbuyi", telephone: "+243 88 901 2345", statut: "inactif", date_creation: "22/04/2024", stock: 0, ventes: "0 CDF", employes: 0 },
+            { id: 9, nom: "Dépôt Est", type: "depot", type_label: "Dépôt", adresse: "Quartier industriel", ville: "Kisangani", quartier: "Lubunga", responsable: "Pierre Kalala", telephone: "+243 89 012 3456", statut: "actif", date_creation: "30/04/2024", stock: 3100, ventes: "850,000 CDF", employes: 3 },
+            { id: 10, nom: "Bar Kalemie", type: "bar", type_label: "Bar", adresse: "Plage de Tanganyika", ville: "Kalemie", quartier: "Lac", responsable: "Marie Kapinga", telephone: "+243 90 123 4567", statut: "actif", date_creation: "05/05/2024", stock: 420, ventes: "1,750,000 CDF", employes: 4 },
+            { id: 11, nom: "Boutique Aéroport", type: "boutique", type_label: "Boutique", adresse: "Aéroport international", ville: "Kinshasa", quartier: "Ndjili", responsable: "Jean Makambo", telephone: "+243 91 234 5678", statut: "actif", date_creation: "10/05/2024", stock: 580, ventes: "2,340,000 CDF", employes: 3 },
+            { id: 12, nom: "Magasin Nord", type: "magasin", type_label: "Magasin", adresse: "Av. du Lac", ville: "Goma", quartier: "Himbi", responsable: "Alice Mbuyi", telephone: "+243 92 345 6789", statut: "actif", date_creation: "15/05/2024", stock: 1650, ventes: "1,980,000 CDF", employes: 4 }
+        ];
+
+        // Variables globales
+        let currentSiteId = null;
+        let currentAction = null;
+        let currentPage = 1;
+        let itemsPerPage = 5;
+        let filteredSites = [...sitesData];
+        let currentFilter = 'all';
+
+        // ================================================
+        // FONCTIONNALITÉ DE NAVIGATION (3 BARRES)
+        // ================================================
+        function toggleNavigation() {
+            const nav = document.getElementById('mainNav');
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            nav.classList.toggle('mini-nav');
+            
+            if (nav.classList.contains('mini-nav')) {
+                menuMiniBtn.style.display = 'none';
+                menuExpendBtn.style.display = 'block';
+                document.querySelector('.b-brand .logo-lg').style.display = 'none';
+                document.querySelector('.b-brand .logo-sm').style.display = 'block';
+            } else {
+                menuMiniBtn.style.display = 'block';
+                menuExpendBtn.style.display = 'none';
+                document.querySelector('.b-brand .logo-lg').style.display = 'block';
+                document.querySelector('.b-brand .logo-sm').style.display = 'none';
+            }
+        }
+
+        // ================================================
+        // FONCTIONNALITÉ "TOUS LES SITES" (chargement)
+        // ================================================
+        function loadAllSites() {
+            currentFilter = 'all';
+            filteredSites = [...sitesData];
+            currentPage = 1;
+            updateStatistics();
+            renderSitesTable();
+            
+            // Mettre à jour le titre
+            document.querySelector('.page-header-title h5').textContent = 'Tous les sites';
+            
+            // Simulation de chargement
+            console.log('Chargement de tous les sites');
+        }
+
+        // ================================================
+        // FONCTIONNALITÉS DE FILTRAGE
+        // ================================================
+        function filterSites(filterType) {
+            currentFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredSites = [...sitesData];
+            } else if (filterType === 'actif') {
+                filteredSites = sitesData.filter(site => site.statut === 'actif');
+            } else if (filterType === 'inactif') {
+                filteredSites = sitesData.filter(site => site.statut === 'inactif');
+            } else {
+                filteredSites = sitesData.filter(site => site.type === filterType);
+            }
+            
+            currentPage = 1;
+            updateStatistics();
+            renderSitesTable();
+        }
+
+        // ================================================
+        // FONCTIONNALITÉ DE RECHERCHE
+        // ================================================
+        function searchSites() {
+            const searchTerm = document.getElementById('searchSiteInput').value.toLowerCase();
+            
+            if (searchTerm === '') {
+                // Si recherche vide, revenir au filtre actuel
+                filterSites(currentFilter);
+            } else {
+                // Filtrer par terme de recherche
+                filteredSites = sitesData.filter(site => 
+                    site.nom.toLowerCase().includes(searchTerm) ||
+                    site.ville.toLowerCase().includes(searchTerm) ||
+                    site.responsable.toLowerCase().includes(searchTerm)
+                );
+                currentPage = 1;
+                updateStatistics();
+                renderSitesTable();
+            }
+        }
+
+        // ================================================
+        // MISE À JOUR DES STATISTIQUES
+        // ================================================
+        function updateStatistics() {
+            document.getElementById('totalSites').textContent = sitesData.length;
+            
+            const actifs = sitesData.filter(s => s.statut === 'actif').length;
+            const inactifs = sitesData.filter(s => s.statut === 'inactif').length;
+            document.getElementById('actifInactif').textContent = actifs + ' / ' + inactifs;
+            
+            document.getElementById('totalMagasins').textContent = sitesData.filter(s => s.type === 'magasin').length;
+            document.getElementById('totalDepots').textContent = sitesData.filter(s => s.type === 'depot').length;
+            document.getElementById('totalBars').textContent = sitesData.filter(s => s.type === 'bar').length;
+        }
+
+        // ================================================
+        // AFFICHAGE DU TABLEAU AVEC PAGINATION
+        // ================================================
+        function renderSitesTable() {
+            const tbody = document.getElementById('sitesTableBody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedSites = filteredSites.slice(start, end);
+            
+            if (paginatedSites.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4">Aucun site trouvé</td></tr>';
+            } else {
+                let html = '';
+                paginatedSites.forEach(site => {
+                    const statutClass = site.statut === 'actif' ? 'badge-actif' : 'badge-inactif';
+                    const statutText = site.statut === 'actif' ? 'Actif' : 'Inactif';
+                    
+                    let typeClass = '';
+                    switch(site.type) {
+                        case 'magasin': typeClass = 'bg-primary bg-opacity-10 text-primary'; break;
+                        case 'depot': typeClass = 'bg-warning bg-opacity-10 text-warning'; break;
+                        case 'bar': typeClass = 'bg-danger bg-opacity-10 text-danger'; break;
+                        case 'boutique': typeClass = 'bg-success bg-opacity-10 text-success'; break;
+                    }
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-text avatar-sm ${typeClass}">
+                                        <i class="feather-${site.type === 'magasin' ? 'briefcase' : site.type === 'depot' ? 'archive' : site.type === 'bar' ? 'coffee' : 'shopping-bag'}"></i>
+                                    </div>
+                                    <div>
+                                        <a href="javascript:void(0);" class="fw-semibold" onclick="viewSite(${site.id})">${site.nom}</a>
+                                        <span class="fs-11 text-muted d-block">ID: ${site.id.toString().padStart(3, '0')}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge ${typeClass}">${site.type_label}</span></td>
+                            <td>${site.adresse}, ${site.ville}</td>
+                            <td>${site.responsable}</td>
+                            <td><span class="${statutClass}">${statutText}</span></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" class="avatar-text avatar-sm" data-bs-toggle="dropdown">
+                                        <i class="feather-more-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="viewSite(${site.id})">
+                                            <i class="feather-eye"></i>Voir
+                                        </a>
+                                        <a href="javascript:void(0);" class="dropdown-item" onclick="editSite(${site.id})">
+                                            <i class="feather-edit-2"></i>Modifier
+                                        </a>
+                                        ${site.statut === 'actif' ? 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-danger" onclick="toggleSiteStatus(${site.id}, 'désactiver')">
+                                                <i class="feather-power"></i>Désactiver
+                                            </a>` : 
+                                            `<a href="javascript:void(0);" class="dropdown-item text-success" onclick="toggleSiteStatus(${site.id}, 'activer')">
+                                                <i class="feather-check-circle"></i>Activer
+                                            </a>`
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+            
+            // Mettre à jour les informations de pagination
+            const totalItems = filteredSites.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const startItem = (currentPage - 1) * itemsPerPage + 1;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            
+            document.getElementById('paginationInfo').textContent = 
+                `Affichage ${startItem}-${endItem} sur ${totalItems} sites`;
+            
+            // Générer les contrôles de pagination
+            renderPagination(totalPages);
+        }
+
+        // ================================================
+        // GÉNÉRATION DE LA PAGINATION
+        // ================================================
+        function renderPagination(totalPages) {
+            const pagination = document.getElementById('paginationControls');
+            let html = '';
+            
+            // Bouton précédent
+            html += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0);" onclick="changePage(${currentPage - 1})">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+            `;
+            
+            // Numéros de page
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="javascript:void(0);" onclick="changePage(${i})">${i}</a>
+                        </li>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `
+                        <li class="page-item disabled">
+                            <a class="page-link" href="javascript:void(0);">...</a>
+                        </li>
+                    `;
+                }
+            }
+            
+            // Bouton suivant
+            html += `
+                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0);" onclick="changePage(${currentPage + 1})">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            `;
+            
+            pagination.innerHTML = html;
+        }
+
+        // ================================================
+        // CHANGEMENT DE PAGE
+        // ================================================
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredSites.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderSitesTable();
+            }
+        }
+
+        // ================================================
+        // FONCTIONS CRUD (AJOUTER, VOIR, MODIFIER, DÉSACTIVER)
+        // ================================================
+
+        // Ajouter un site
+        function saveSite() {
+            const nom = document.getElementById('addNom').value;
+            const type = document.getElementById('addType').value;
+            
+            if (!nom || !type) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            // Créer un nouvel ID
+            const newId = Math.max(...sitesData.map(s => s.id)) + 1;
+            
+            // Créer le nouveau site
+            const newSite = {
+                id: newId,
+                nom: nom,
+                type: type,
+                type_label: document.getElementById('addType').options[document.getElementById('addType').selectedIndex].text,
+                adresse: document.getElementById('addAdresse').value,
+                ville: document.getElementById('addVille').value,
+                quartier: document.getElementById('addQuartier').value,
+                responsable: document.getElementById('addResponsable').value || 'Non assigné',
+                telephone: document.getElementById('addTelephone').value,
+                statut: document.getElementById('addActif').checked ? 'actif' : 'inactif',
+                date_creation: new Date().toLocaleDateString('fr-FR'),
+                stock: 0,
+                ventes: '0 CDF',
+                employes: 0
+            };
+            
+            // Ajouter aux données
+            sitesData.push(newSite);
+            
+            // Mettre à jour l'affichage
+            filterSites(currentFilter);
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addSiteModal'));
+            modal.hide();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('addSiteForm').reset();
+            
+            alert('Site ajouté avec succès !');
+        }
+
+        // Voir un site
+        function viewSite(id) {
+            currentSiteId = id;
+            const site = sitesData.find(s => s.id === id);
+            
+            if (site) {
+                document.getElementById('viewNom').textContent = site.nom;
+                document.getElementById('viewType').textContent = site.type_label;
+                document.getElementById('viewAdresse').textContent = site.adresse;
+                document.getElementById('viewVille').textContent = site.ville;
+                document.getElementById('viewQuartier').textContent = site.quartier || '-';
+                document.getElementById('viewResponsable').textContent = site.responsable;
+                document.getElementById('viewTelephone').textContent = site.telephone || '-';
+                document.getElementById('viewDate').textContent = site.date_creation;
+                document.getElementById('viewStock').textContent = site.stock;
+                document.getElementById('viewVentes').textContent = site.ventes;
+                document.getElementById('viewEmployes').textContent = site.employes;
+                
+                const statutSpan = document.getElementById('viewStatut');
+                statutSpan.innerHTML = site.statut === 'actif' ? 
+                    '<span class="badge-actif">Actif</span>' : 
+                    '<span class="badge-inactif">Inactif</span>';
+                
+                const modal = new bootstrap.Modal(document.getElementById('viewSiteModal'));
+                modal.show();
+            }
+        }
+
+        // Modifier un site
+        function editSite(id) {
+            currentSiteId = id;
+            const site = sitesData.find(s => s.id === id);
+            
+            if (site) {
+                document.getElementById('editId').value = site.id;
+                document.getElementById('editNom').value = site.nom;
+                document.getElementById('editType').value = site.type;
+                document.getElementById('editAdresse').value = site.adresse;
+                document.getElementById('editVille').value = site.ville;
+                document.getElementById('editQuartier').value = site.quartier || '';
+                document.getElementById('editResponsable').value = site.responsable;
+                document.getElementById('editTelephone').value = site.telephone || '';
+                document.getElementById('editActif').checked = site.statut === 'actif';
+                
+                const modal = new bootstrap.Modal(document.getElementById('editSiteModal'));
+                modal.show();
+            }
+        }
+
+        // Mettre à jour un site
+        function updateSite() {
+            const id = parseInt(document.getElementById('editId').value);
+            const siteIndex = sitesData.findIndex(s => s.id === id);
+            
+            if (siteIndex !== -1) {
+                sitesData[siteIndex] = {
+                    ...sitesData[siteIndex],
+                    nom: document.getElementById('editNom').value,
+                    type: document.getElementById('editType').value,
+                    type_label: document.getElementById('editType').options[document.getElementById('editType').selectedIndex].text,
+                    adresse: document.getElementById('editAdresse').value,
+                    ville: document.getElementById('editVille').value,
+                    quartier: document.getElementById('editQuartier').value,
+                    responsable: document.getElementById('editResponsable').value,
+                    telephone: document.getElementById('editTelephone').value,
+                    statut: document.getElementById('editActif').checked ? 'actif' : 'inactif'
+                };
+                
+                // Mettre à jour l'affichage
+                filterSites(currentFilter);
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editSiteModal'));
+                modal.hide();
+                
+                alert('Site modifié avec succès !');
+            }
+        }
+
+        // Activer/Désactiver un site
+        function toggleSiteStatus(id, action) {
+            currentSiteId = id;
+            currentAction = action;
+            
+            const title = document.getElementById('toggleModalTitle');
+            const message = document.getElementById('toggleModalMessage');
+            const confirmBtn = document.getElementById('confirmToggleBtn');
+            
+            if (action === 'désactiver') {
+                title.textContent = 'Désactiver le site';
+                message.textContent = 'Voulez-vous vraiment désactiver ce site ? Il ne sera plus visible dans les listes actives.';
+                confirmBtn.className = 'btn btn-danger';
+                confirmBtn.innerHTML = 'Oui, désactiver';
+            } else {
+                title.textContent = 'Activer le site';
+                message.textContent = 'Voulez-vous vraiment activer ce site ? Il réapparaîtra dans les listes actives.';
+                confirmBtn.className = 'btn btn-success';
+                confirmBtn.innerHTML = 'Oui, activer';
+            }
+            
+            const modal = new bootstrap.Modal(document.getElementById('confirmToggleModal'));
+            modal.show();
+        }
+
+        // Confirmation activation/désactivation
+        function confirmToggleAction() {
+            const siteIndex = sitesData.findIndex(s => s.id === currentSiteId);
+            
+            if (siteIndex !== -1) {
+                sitesData[siteIndex].statut = currentAction === 'désactiver' ? 'inactif' : 'actif';
+                
+                // Mettre à jour l'affichage
+                filterSites(currentFilter);
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('confirmToggleModal'));
+                modal.hide();
+                
+                alert(`Site ${currentAction === 'désactiver' ? 'désactivé' : 'activé'} avec succès !`);
+            }
+        }
+
+        // Modifier depuis la vue
+        function editSiteFromView() {
+            const viewModal = bootstrap.Modal.getInstance(document.getElementById('viewSiteModal'));
+            viewModal.hide();
+            
+            setTimeout(() => {
+                editSite(currentSiteId);
+            }, 500);
+        }
+
+        // Export (simulation)
+        function exportSites() {
+            alert('Export des sites en cours... (Simulation)');
+        }
+
+        // Impression (simulation)
+        function printSites() {
+            alert('Impression de la liste des sites... (Simulation)');
+        }
+
+        // ================================================
+        // INITIALISATION AU CHARGEMENT DE LA PAGE
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger tous les sites au démarrage
+            loadAllSites();
+            
+            // Initialiser la navigation
+            const menuMiniBtn = document.getElementById('menu-mini-button');
+            const menuExpendBtn = document.getElementById('menu-expend-button');
+            
+            // Cacher le logo réduit au démarrage
+            document.querySelector('.b-brand .logo-sm').style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
